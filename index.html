@@ -379,10 +379,13 @@
         <div class="col-md-7">
           <div class="card card-stat p-4 h-100">
             <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-1">
-              <h6 class="fw-bold mb-0">📦 Input Delivery Order (DO) Baru</h6>
+              <div>
+                <h6 class="fw-bold mb-0">📦 Input Delivery Order (DO) Baru</h6>
+                <small class="text-muted" id="wmsHandoffBanner">Handoff WMS: MENU, NAMA CUSTOMER, NO SO/DO (sisanya mengikuti aturan TMS)</small>
+              </div>
               <span class="badge bg-info text-dark">Aturan Ongkir: Maks. 1% Nilai Muatan</span>
             </div>
-            <form id="formCreateDO" onsubmit="handleCreateDO(event)">
+            <form id="formCreateDO" data-wms-menu="WMS_CHECKOUT" onsubmit="handleCreateDO(event)">
               <div class="row g-2">
                 <div class="col-md-6">
                   <label class="form-label small fw-semibold">Nama Customer / No Customer</label>
@@ -1600,6 +1603,46 @@
       if (kmEl) kmEl.innerText = `${Number(kpi.totalKm || 0).toFixed(2)} km`;
     }
 
+    // ================= WMS HANDOFF AUTO-FILL (3 FIELD INTI) =================
+    function applyWmsHandoffParamsToForm(forceOverwrite) {
+      let params;
+      try {
+        params = new URLSearchParams(window.location.search);
+      } catch (e) {
+        return;
+      }
+
+      const wmsMenu = (params.get('menu') || params.get('wmsMenu') || 'WMS_CHECKOUT').trim() || 'WMS_CHECKOUT';
+      const wmsCustomer = (params.get('customer') || params.get('customerName') || '').trim();
+      const wmsDoc = (params.get('wmsDoc') || params.get('no_so') || params.get('no_do') || '').trim();
+
+      const formEl = document.getElementById('formCreateDO');
+      const custEl = document.getElementById('doCustomer');
+      const soEl = document.getElementById('doNoSO');
+      const addrEl = document.getElementById('doAlamat');
+      const bannerEl = document.getElementById('wmsHandoffBanner');
+
+      if (formEl) formEl.dataset.wmsMenu = wmsMenu;
+
+      let customerApplied = false;
+      if (custEl && wmsCustomer && (forceOverwrite || !custEl.value.trim())) {
+        custEl.value = wmsCustomer;
+        customerApplied = true;
+      }
+
+      if (soEl && wmsDoc && (forceOverwrite || !soEl.value.trim())) {
+        soEl.value = wmsDoc;
+      }
+
+      if (customerApplied || (wmsCustomer && addrEl && !addrEl.value.trim())) {
+        autofillCustomerDetails();
+      }
+
+      if (bannerEl && (wmsCustomer || wmsDoc)) {
+        bannerEl.innerText = `Handoff WMS aktif: MENU=${wmsMenu} | CUSTOMER=${wmsCustomer || '-'} | NO SO/DO=${wmsDoc || '-'} (sisanya mengikuti aturan TMS)`;
+      }
+    }
+
     window.onload = function() {
       completeModal = new bootstrap.Modal(document.getElementById('modalCompleteDO'));
       startModal = new bootstrap.Modal(document.getElementById('modalStartTrip'));
@@ -1619,6 +1662,7 @@
 
       applyUserIdentityUI('Mr Arip Hidayat', 'Super Admin');
       updateShippingPolicyUI();
+      applyWmsHandoffParamsToForm(true);
       initApp();
     };
 
@@ -3263,6 +3307,7 @@
           latestGpsPositions = data.gpsPositions || [];
           allAdminOrders = rawOrders.map(enrichOrderWithCoords);
           populateCustomerMasterList(data.customers || []);
+          applyWmsHandoffParamsToForm(false);
           renderAdminDriverKpiTable(data.driverKpi || []);
           updateFilterCardUI();
           renderDriverSummary();
@@ -3358,7 +3403,9 @@
       if (pct > MAX_SHIPPING_PCT && (!kasusKhusus || !alasanKhusus)) return alert('Lengkapi persetujuan kasus khusus untuk ongkir > 1%.');
 
       isRequestBusy = true; showLoader('Menyimpan DO baru...');
+      const wmsMenu = document.getElementById('formCreateDO')?.dataset?.wmsMenu || 'WMS_CHECKOUT';
       const form = {
+        menu_sumber: wmsMenu,
         customer: document.getElementById('doCustomer').value,
         no_so: document.getElementById('doNoSO').value,
         armada: document.getElementById('doArmada').value,
@@ -3371,7 +3418,15 @@
         email_supir: document.getElementById('doSupirSelect').value
       };
       tmsBackend.createDO(form, getSavedAuth())
-        .withSuccessHandler(res => { hideLoader(); isRequestBusy = false; alert(res.message); document.getElementById('formCreateDO').reset(); updateShippingPolicyUI(); loadAdminData(); })
+        .withSuccessHandler(res => {
+          hideLoader();
+          isRequestBusy = false;
+          alert(res.message);
+          document.getElementById('formCreateDO').reset();
+          updateShippingPolicyUI();
+          autofillCustomerDetails();
+          loadAdminData();
+        })
         .withFailureHandler(err => { hideLoader(); isRequestBusy = false; alert('Gagal menyimpan DO: ' + err.message); });
     }
 
