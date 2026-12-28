@@ -42,10 +42,7 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .user-meta-box {
-      line-height: 1.2;
-      text-align: right;
-    }
+    .user-meta-box { line-height: 1.2; text-align: right; }
 
     .dashboard-hero {
       background: rgba(255, 255, 255, 0.95);
@@ -91,9 +88,7 @@
       z-index: 1;
     }
 
-    #mapDriver, #mapCustomer {
-      height: 330px;
-    }
+    #mapDriver, #mapCustomer { height: 330px; }
 
     .trip-telemetry-box {
       background: #f8fafc;
@@ -195,61 +190,46 @@
       <!-- Statistik DO -->
       <div class="row g-3 mb-4 no-print">
         <div class="col-6 col-md">
-          <div class="card card-stat p-3 filter-card is-active" id="cardFilterAll" role="button" tabindex="0" onclick="setOrderFilter('ALL')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setOrderFilter('ALL');}">
+          <div class="card card-stat p-3 filter-card is-active" id="cardFilterAll" role="button" tabindex="0" onclick="setOrderFilter('ALL')">
             <div class="d-flex justify-content-between align-items-start">
-              <div>
-                <small class="text-muted d-block fw-semibold">Total DO</small>
-                <h3 class="fw-bold mb-0 mt-1" id="admTotalDO">0</h3>
-              </div>
-              <span class="filter-icon-btn" title="Filter: Total DO">📦</span>
+              <div><small class="text-muted d-block fw-semibold">Total DO</small><h3 class="fw-bold mb-0 mt-1" id="admTotalDO">0</h3></div>
+              <span class="filter-icon-btn">📦</span>
             </div>
             <small class="text-muted mt-2 d-block" style="font-size: 0.72rem;">Klik: Total DO</small>
           </div>
         </div>
         <div class="col-6 col-md">
-          <div class="card card-stat p-3 bg-info text-dark filter-card" id="cardFilterMenunggu" role="button" tabindex="0" onclick="setOrderFilter('MENUNGGU_KIRIM')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setOrderFilter('MENUNGGU_KIRIM');}">
+          <div class="card card-stat p-3 bg-info text-dark filter-card" id="cardFilterMenunggu" role="button" tabindex="0" onclick="setOrderFilter('MENUNGGU_KIRIM')">
             <div class="d-flex justify-content-between align-items-start">
-              <div>
-                <small class="d-block fw-semibold">DO Nunggu Kirim</small>
-                <h3 class="fw-bold mb-0 mt-1" id="admMenungguKirim">0</h3>
-              </div>
-              <span class="filter-icon-btn" title="Filter: DO Nunggu Kirim">🕒</span>
+              <div><small class="d-block fw-semibold">DO Nunggu Kirim</small><h3 class="fw-bold mb-0 mt-1" id="admMenungguKirim">0</h3></div>
+              <span class="filter-icon-btn">🕒</span>
             </div>
             <small class="mt-2 d-block" style="font-size: 0.72rem; opacity: 0.9;">Klik: DO Nunggu Kirim</small>
           </div>
         </div>
         <div class="col-6 col-md">
-          <div class="card card-stat p-3 bg-warning text-dark filter-card" id="cardFilterProses" role="button" tabindex="0" onclick="setOrderFilter('PROSES_KIRIM')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setOrderFilter('PROSES_KIRIM');}">
+          <div class="card card-stat p-3 bg-warning text-dark filter-card" id="cardFilterProses" role="button" tabindex="0" onclick="setOrderFilter('PROSES_KIRIM')">
             <div class="d-flex justify-content-between align-items-start">
-              <div>
-                <small class="d-block fw-semibold">DO Proses Kirim</small>
-                <h3 class="fw-bold mb-0 mt-1" id="admProsesKirim">0</h3>
-              </div>
-              <span class="filter-icon-btn" title="Filter: DO Proses Kirim">🚚</span>
+              <div><small class="d-block fw-semibold">DO Proses Kirim</small><h3 class="fw-bold mb-0 mt-1" id="admProsesKirim">0</h3></div>
+              <span class="filter-icon-btn">🚚</span>
             </div>
             <small class="mt-2 d-block" style="font-size: 0.72rem; opacity: 0.9;">Klik: DO Proses Kirim</small>
           </div>
         </div>
         <div class="col-6 col-md">
-          <div class="card card-stat p-3 bg-danger text-white filter-card" id="cardFilterGagal" role="button" tabindex="0" onclick="setOrderFilter('TIDAK_TERKIRIM')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setOrderFilter('TIDAK_TERKIRIM');}">
+          <div class="card card-stat p-3 bg-danger text-white filter-card" id="cardFilterGagal" role="button" tabindex="0" onclick="setOrderFilter('TIDAK_TERKIRIM')">
             <div class="d-flex justify-content-between align-items-start">
-              <div>
-                <small class="d-block fw-semibold">DO Tidak Terkirim</small>
-                <h3 class="fw-bold mb-0 mt-1" id="admTidakTerkirim">0</h3>
-              </div>
-              <span class="filter-icon-btn" title="Filter: DO Tidak Terkirim">❌</span>
+              <div><small class="d-block fw-semibold">DO Tidak Terkirim</small><h3 class="fw-bold mb-0 mt-1" id="admTidakTerkirim">0</h3></div>
+              <span class="filter-icon-btn">❌</span>
             </div>
             <small class="mt-2 d-block" style="font-size: 0.72rem; opacity: 0.9;">Klik: DO Tidak Terkirim</small>
           </div>
         </div>
         <div class="col-6 col-md">
-          <div class="card card-stat p-3 bg-success text-white filter-card" id="cardFilterDone" role="button" tabindex="0" onclick="setOrderFilter('TERKIRIM')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setOrderFilter('TERKIRIM');}">
+          <div class="card card-stat p-3 bg-success text-white filter-card" id="cardFilterDone" role="button" tabindex="0" onclick="setOrderFilter('TERKIRIM')">
             <div class="d-flex justify-content-between align-items-start">
-              <div>
-                <small class="d-block fw-semibold">DO Terkirim</small>
-                <h3 class="fw-bold mb-0 mt-1" id="admTerkirim">0</h3>
-              </div>
-              <span class="filter-icon-btn" title="Filter: DO Terkirim">✅</span>
+              <div><small class="d-block fw-semibold">DO Terkirim</small><h3 class="fw-bold mb-0 mt-1" id="admTerkirim">0</h3></div>
+              <span class="filter-icon-btn">✅</span>
             </div>
             <small class="mt-2 d-block" style="font-size: 0.72rem; opacity: 0.9;">Klik: DO Terkirim</small>
           </div>
@@ -286,7 +266,7 @@
         </div>
       </div>
 
-      <!-- Peta Monitoring GPS, Titik GPS Toko, Rute Tercepat & Efisien -->
+      <!-- Peta Monitoring GPS -->
       <div class="card card-stat p-3 mb-4 no-print">
         <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
           <div>
@@ -310,17 +290,12 @@
               <input class="form-check-input" type="checkbox" id="toggleReportMarkers" checked onchange="renderMapLayers()">
               <label class="form-check-label" for="toggleReportMarkers">Titik Foto & GPS</label>
             </div>
-            <button type="button" class="btn btn-sm btn-success fw-semibold" onclick="calculateEfficientStoreRoute()">
-              ⚡ Rute Tercepat & Efisien
-            </button>
-            <button type="button" class="btn btn-sm btn-outline-secondary d-none" id="btnClearOptimalRoute" onclick="clearOptimalRoute()">
-              ✕ Reset Rute
-            </button>
+            <button type="button" class="btn btn-sm btn-success fw-semibold" onclick="calculateEfficientStoreRoute()">⚡ Rute Tercepat & Efisien</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary d-none" id="btnClearOptimalRoute" onclick="clearOptimalRoute()">✕ Reset Rute</button>
           </div>
         </div>
 
         <div id="mapAdmin"></div>
-
         <div id="missingStoreCoordsAlert" class="alert alert-warning mt-2 mb-0 py-2 px-3 small d-none"></div>
 
         <div id="optimalRoutePanel" class="alert alert-success mt-2 mb-2 py-2 px-3 d-none">
@@ -452,17 +427,11 @@
               </div>
 
               <div id="shippingOverLimitBox" class="alert alert-danger mt-3 mb-0 p-2 d-none">
-                <div class="small fw-bold mb-1">
-                  ⚠️ Biaya pengiriman melebihi batas maksimal 1% dari total muatan!
-                </div>
-                <div class="small mb-2">
-                  Kebijakan standar: biaya kirim tidak boleh lebih dari <b>1%</b>. Jika tetap harus dikirim, centang opsi kasus tertentu di bawah ini:
-                </div>
+                <div class="small fw-bold mb-1">⚠️ Biaya pengiriman melebihi batas maksimal 1% dari total muatan!</div>
+                <div class="small mb-2">Kebijakan standar: biaya kirim tidak boleh lebih dari <b>1%</b>. Jika tetap harus dikirim, centang opsi kasus tertentu di bawah ini:</div>
                 <div class="form-check mb-2">
                   <input class="form-check-input" type="checkbox" id="doKasusKhusus" onchange="toggleKasusKhususReason()">
-                  <label class="form-check-label small fw-bold" for="doKasusKhusus">
-                    Tetap kirim (Hanya untuk kasus tertentu)
-                  </label>
+                  <label class="form-check-label small fw-bold" for="doKasusKhusus">Tetap kirim (Hanya untuk kasus tertentu)</label>
                 </div>
                 <div id="doAlasanKhususWrapper" class="d-none">
                   <label class="form-label small fw-semibold mb-1">Alasan Kasus Tertentu *</label>
@@ -509,19 +478,15 @@
               <div class="mb-3">
                 <label class="form-label small fw-semibold mb-1">Sharelock GPS Toko (Link Maps / Koordinat Lat, Lng) *</label>
                 <input type="text" class="form-control form-control-sm" id="mcGps" placeholder="Paste link maps.app.goo.gl / @lat,lng atau -6.7320, 108.5523" required>
-                <div class="form-text" style="font-size: 0.72rem;">
-                  Langsung tersimpan ke Master Customer & muncul di dropdown Input DO Baru.
-                </div>
+                <div class="form-text" style="font-size: 0.72rem;">Langsung tersimpan ke Master Customer & muncul di dropdown Input DO Baru.</div>
               </div>
-              <button type="submit" id="btnSaveMasterCustomer" class="btn btn-dark btn-sm w-100 fw-semibold">
-                + Simpan ke Master Customer
-              </button>
+              <button type="submit" id="btnSaveMasterCustomer" class="btn btn-dark btn-sm w-100 fw-semibold">+ Simpan ke Master Customer</button>
             </form>
           </div>
         </div>
       </div>
 
-      <!-- Summary Laporan Harian, Mingguan & Bulanan per Supir -->
+      <!-- Summary Laporan -->
       <div class="card card-stat p-4 mb-4" id="summaryReportCard">
         <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
           <div>
@@ -529,7 +494,7 @@
             <small class="text-muted" id="summaryPeriodDesc">Periode: Harian</small>
           </div>
           <div class="d-flex align-items-center gap-2 flex-wrap no-print">
-            <div class="btn-group btn-group-sm" role="group" aria-label="Pilih Periode Summary">
+            <div class="btn-group btn-group-sm" role="group">
               <button type="button" class="btn btn-primary active" id="btnPeriodDaily" onclick="setSummaryPeriod('DAILY')">Harian</button>
               <button type="button" class="btn btn-outline-primary" id="btnPeriodWeekly" onclick="setSummaryPeriod('WEEKLY')">Mingguan</button>
               <button type="button" class="btn btn-outline-primary" id="btnPeriodMonthly" onclick="setSummaryPeriod('MONTHLY')">Bulanan</button>
@@ -544,63 +509,18 @@
         </div>
 
         <div class="row g-2 mb-2 text-center">
-          <div class="col-6 col-md-2">
-            <div class="p-2 rounded bg-white bg-opacity-75 border h-100">
-              <small class="text-muted d-block">Total Nilai Muatan</small>
-              <span class="fw-bold text-primary small" id="sumTotalNilai">Rp 0</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-2">
-            <div class="p-2 rounded bg-white bg-opacity-75 border h-100">
-              <small class="text-muted d-block">Total Biaya Kirim</small>
-              <span class="fw-bold text-dark small" id="sumTotalOngkir">Rp 0</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-2">
-            <div class="p-2 rounded bg-white bg-opacity-75 border h-100">
-              <small class="text-muted d-block">Rasio Ongkir (≤1%)</small>
-              <span class="fw-bold small" id="sumAvgRasio">0.00%</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-2">
-            <div class="p-2 rounded bg-white bg-opacity-75 border h-100">
-              <small class="text-muted d-block">DO Dibawa</small>
-              <span class="fw-bold text-dark small" id="sumTotalDibawa">0 DO</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-2">
-            <div class="p-2 rounded bg-success-subtle border border-success-subtle h-100">
-              <small class="text-success-emphasis d-block">DO Terkirim</small>
-              <span class="fw-bold text-success small" id="sumTotalTerkirim">0 DO</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-2">
-            <div class="p-2 rounded bg-danger-subtle border border-danger-subtle h-100">
-              <small class="text-danger-emphasis d-block">DO Tidak Terkirim</small>
-              <span class="fw-bold text-danger small" id="sumTotalGagal">0 DO</span>
-            </div>
-          </div>
+          <div class="col-6 col-md-2"><div class="p-2 rounded bg-white bg-opacity-75 border h-100"><small class="text-muted d-block">Total Nilai Muatan</small><span class="fw-bold text-primary small" id="sumTotalNilai">Rp 0</span></div></div>
+          <div class="col-6 col-md-2"><div class="p-2 rounded bg-white bg-opacity-75 border h-100"><small class="text-muted d-block">Total Biaya Kirim</small><span class="fw-bold text-dark small" id="sumTotalOngkir">Rp 0</span></div></div>
+          <div class="col-6 col-md-2"><div class="p-2 rounded bg-white bg-opacity-75 border h-100"><small class="text-muted d-block">Rasio Ongkir (≤1%)</small><span class="fw-bold small" id="sumAvgRasio">0.00%</span></div></div>
+          <div class="col-6 col-md-2"><div class="p-2 rounded bg-white bg-opacity-75 border h-100"><small class="text-muted d-block">DO Dibawa</small><span class="fw-bold text-dark small" id="sumTotalDibawa">0 DO</span></div></div>
+          <div class="col-6 col-md-2"><div class="p-2 rounded bg-success-subtle border border-success-subtle h-100"><small class="text-success-emphasis d-block">DO Terkirim</small><span class="fw-bold text-success small" id="sumTotalTerkirim">0 DO</span></div></div>
+          <div class="col-6 col-md-2"><div class="p-2 rounded bg-danger-subtle border border-danger-subtle h-100"><small class="text-danger-emphasis d-block">DO Tidak Terkirim</small><span class="fw-bold text-danger small" id="sumTotalGagal">0 DO</span></div></div>
         </div>
 
         <div class="row g-2 mb-3 text-center">
-          <div class="col-6 col-md-4">
-            <div class="p-2 rounded bg-white bg-opacity-75 border h-100">
-              <small class="text-muted d-block">🛣️ Estimasi KM Ditempuh</small>
-              <span class="fw-bold text-primary small" id="sumTotalKm">0.00 km</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-4">
-            <div class="p-2 rounded bg-white bg-opacity-75 border h-100">
-              <small class="text-muted d-block">⛽ Kebutuhan Solar (Liter)</small>
-              <span class="fw-bold text-warning-emphasis small" id="sumTotalLiter">0.00 L</span>
-            </div>
-          </div>
-          <div class="col-12 col-md-4">
-            <div class="p-2 rounded bg-white bg-opacity-75 border h-100">
-              <small class="text-muted d-block">💸 Estimasi Biaya Solar</small>
-              <span class="fw-bold text-danger small" id="sumTotalBiayaSolar">Rp 0</span>
-            </div>
-          </div>
+          <div class="col-6 col-md-4"><div class="p-2 rounded bg-white bg-opacity-75 border h-100"><small class="text-muted d-block">🛣️ Estimasi KM Ditempuh</small><span class="fw-bold text-primary small" id="sumTotalKm">0.00 km</span></div></div>
+          <div class="col-6 col-md-4"><div class="p-2 rounded bg-white bg-opacity-75 border h-100"><small class="text-muted d-block">⛽ Kebutuhan Solar (Liter)</small><span class="fw-bold text-warning-emphasis small" id="sumTotalLiter">0.00 L</span></div></div>
+          <div class="col-12 col-md-4"><div class="p-2 rounded bg-white bg-opacity-75 border h-100"><small class="text-muted d-block">💸 Estimasi Biaya Solar</small><span class="fw-bold text-danger small" id="sumTotalBiayaSolar">Rp 0</span></div></div>
         </div>
 
         <div class="table-responsive">
@@ -644,7 +564,7 @@
         </div>
       </div>
 
-      <!-- Tabel Monitoring DO + Filter Rentang Tanggal -->
+      <!-- Tabel Monitoring DO -->
       <div class="card card-stat p-4 no-print">
         <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
           <div>
@@ -655,15 +575,12 @@
             <div class="date-filter-toolbar d-flex align-items-center gap-2 flex-wrap">
               <label for="monStartDate" class="small fw-semibold text-secondary mb-0">Dari Tanggal:</label>
               <input type="date" class="form-control form-control-sm" id="monStartDate" style="width: auto;" onchange="renderAdminOrderTable()">
-
               <label for="monEndDate" class="small fw-semibold text-secondary mb-0">Sampai Tanggal:</label>
               <input type="date" class="form-control form-control-sm" id="monEndDate" style="width: auto;" onchange="renderAdminOrderTable()">
-
               <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="applyQuickDatePreset('TODAY')">Hari Ini</button>
               <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="applyQuickDatePreset('7D')">7 Hari</button>
               <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="resetMonitoringDateFilter()">Reset Tgl</button>
             </div>
-
             <button type="button" class="btn btn-sm btn-outline-danger" onclick="openResendPickerModal()">↩️ Kirim Ulang DO Tidak Terkirim</button>
             <span class="badge bg-secondary" id="activeFilterLabel">Filter: Total DO</span>
           </div>
@@ -689,41 +606,18 @@
     <div id="viewDriver" class="d-none">
       <div class="dashboard-hero d-flex justify-content-between align-items-center mb-3">
         <div>
-          <div class="mb-1">
-            <span class="badge bg-primary" id="drvJabatanBadge">Supir</span>
-          </div>
+          <div class="mb-1"><span class="badge bg-primary" id="drvJabatanBadge">Supir</span></div>
           <h5 class="fw-bold mb-0">Hello, <span id="drvGreeting">Mr Arip Hidayat</span></h5>
           <small class="text-success" id="gpsStatusText">📡 Mengunci titik GPS perangkat...</small>
         </div>
         <button type="button" class="btn btn-sm btn-outline-secondary" onclick="loadDriverData()">🔄 Refresh</button>
       </div>
 
-      <!-- KPI Pribadi Supir -->
       <div class="row g-2 mb-3 text-center">
-        <div class="col-6 col-md-3">
-          <div class="card card-stat p-2">
-            <small class="text-muted d-block">OTIF Rate</small>
-            <strong class="fs-5 text-success" id="drvKpiOtif">0%</strong>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="card card-stat p-2">
-            <small class="text-muted d-block">Avg Rating</small>
-            <strong class="fs-5 text-warning-emphasis" id="drvKpiRating">-</strong>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="card card-stat p-2">
-            <small class="text-muted d-block">Trip Selesai</small>
-            <strong class="fs-5 text-primary" id="drvKpiTrips">0</strong>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="card card-stat p-2">
-            <small class="text-muted d-block">Total KM</small>
-            <strong class="fs-5 text-dark" id="drvKpiKm">0.00 km</strong>
-          </div>
-        </div>
+        <div class="col-6 col-md-3"><div class="card card-stat p-2"><small class="text-muted d-block">OTIF Rate</small><strong class="fs-5 text-success" id="drvKpiOtif">0%</strong></div></div>
+        <div class="col-6 col-md-3"><div class="card card-stat p-2"><small class="text-muted d-block">Avg Rating</small><strong class="fs-5 text-warning-emphasis" id="drvKpiRating">-</strong></div></div>
+        <div class="col-6 col-md-3"><div class="card card-stat p-2"><small class="text-muted d-block">Trip Selesai</small><strong class="fs-5 text-primary" id="drvKpiTrips">0</strong></div></div>
+        <div class="col-6 col-md-3"><div class="card card-stat p-2"><small class="text-muted d-block">Total KM</small><strong class="fs-5 text-dark" id="drvKpiKm">0.00 km</strong></div></div>
       </div>
 
       <div class="card card-stat p-3 mb-3">
@@ -735,20 +629,11 @@
           <span class="badge bg-secondary" id="tripStatusBadge">BELUM START</span>
         </div>
         <div class="row g-2">
-          <div class="col-6">
-            <button type="button" class="btn btn-success btn-sm w-100 fw-semibold" id="btnStartTrip" onclick="openStartModal()">
-              🚀 START (Berangkat Gudang)
-            </button>
-          </div>
-          <div class="col-6">
-            <button type="button" class="btn btn-dark btn-sm w-100 fw-semibold" id="btnFinishTrip" onclick="openFinishModal()">
-              🏁 FINISH (Kembali Gudang)
-            </button>
-          </div>
+          <div class="col-6"><button type="button" class="btn btn-success btn-sm w-100 fw-semibold" id="btnStartTrip" onclick="openStartModal()">🚀 START (Berangkat Gudang)</button></div>
+          <div class="col-6"><button type="button" class="btn btn-dark btn-sm w-100 fw-semibold" id="btnFinishTrip" onclick="openFinishModal()">🏁 FINISH (Kembali Gudang)</button></div>
         </div>
       </div>
 
-      <!-- Peta Rute Tercepat & Efisien di Dashboard Supir -->
       <div class="card card-stat p-3 mb-3">
         <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
           <div>
@@ -756,17 +641,11 @@
             <small class="text-muted" id="drvRouteSubInfo">Menampilkan seluruh titik GPS toko DO Anda (10+ titik didukung)</small>
           </div>
           <div class="d-flex gap-2">
-            <button type="button" class="btn btn-sm btn-success fw-semibold" onclick="calculateDriverEfficientRoute()">
-              ⚡ Hitung Rute Tercepat
-            </button>
-            <button type="button" class="btn btn-sm btn-outline-secondary d-none" id="btnClearDriverRoute" onclick="clearDriverOptimalRoute()">
-              ✕ Reset
-            </button>
+            <button type="button" class="btn btn-sm btn-success fw-semibold" onclick="calculateDriverEfficientRoute()">⚡ Hitung Rute Tercepat</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary d-none" id="btnClearDriverRoute" onclick="clearDriverOptimalRoute()">✕ Reset</button>
           </div>
         </div>
-
         <div id="mapDriver"></div>
-
         <div id="drvOptimalRoutePanel" class="alert alert-success mt-2 mb-0 py-2 px-3 d-none">
           <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
             <div>
@@ -781,36 +660,11 @@
       </div>
 
       <div class="row g-2 mb-3 text-center">
-        <div class="col-6 col-md">
-          <div class="card card-stat p-2 filter-card is-active" id="drvFilterAll" role="button" tabindex="0" onclick="setDriverOrderFilter('ALL')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setDriverOrderFilter('ALL');}">
-            <small class="text-muted d-block">Total DO</small>
-            <h4 class="fw-bold mb-0" id="drvTotalDO">0</h4>
-          </div>
-        </div>
-        <div class="col-6 col-md">
-          <div class="card card-stat p-2 bg-info text-dark filter-card" id="drvFilterMenunggu" role="button" tabindex="0" onclick="setDriverOrderFilter('MENUNGGU_KIRIM')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setDriverOrderFilter('MENUNGGU_KIRIM');}">
-            <small class="d-block">DO Nunggu Kirim</small>
-            <h4 class="fw-bold mb-0" id="drvMenungguDO">0</h4>
-          </div>
-        </div>
-        <div class="col-6 col-md">
-          <div class="card card-stat p-2 bg-warning text-dark filter-card" id="drvFilterProses" role="button" tabindex="0" onclick="setDriverOrderFilter('PROSES_KIRIM')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setDriverOrderFilter('PROSES_KIRIM');}">
-            <small class="d-block">DO Proses Kirim</small>
-            <h4 class="fw-bold mb-0" id="drvProsesDO">0</h4>
-          </div>
-        </div>
-        <div class="col-6 col-md">
-          <div class="card card-stat p-2 bg-danger text-white filter-card" id="drvFilterGagal" role="button" tabindex="0" onclick="setDriverOrderFilter('TIDAK_TERKIRIM')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setDriverOrderFilter('TIDAK_TERKIRIM');}">
-            <small class="d-block">DO Tidak Terkirim</small>
-            <h4 class="fw-bold mb-0" id="drvGagalDO">0</h4>
-          </div>
-        </div>
-        <div class="col-6 col-md">
-          <div class="card card-stat p-2 bg-success text-white filter-card" id="drvFilterDone" role="button" tabindex="0" onclick="setDriverOrderFilter('TERKIRIM')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setDriverOrderFilter('TERKIRIM');}">
-            <small class="d-block">DO Terkirim</small>
-            <h4 class="fw-bold mb-0" id="drvDoneDO">0</h4>
-          </div>
-        </div>
+        <div class="col-6 col-md"><div class="card card-stat p-2 filter-card is-active" id="drvFilterAll" role="button" tabindex="0" onclick="setDriverOrderFilter('ALL')"><small class="text-muted d-block">Total DO</small><h4 class="fw-bold mb-0" id="drvTotalDO">0</h4></div></div>
+        <div class="col-6 col-md"><div class="card card-stat p-2 bg-info text-dark filter-card" id="drvFilterMenunggu" role="button" tabindex="0" onclick="setDriverOrderFilter('MENUNGGU_KIRIM')"><small class="d-block">DO Nunggu Kirim</small><h4 class="fw-bold mb-0" id="drvMenungguDO">0</h4></div></div>
+        <div class="col-6 col-md"><div class="card card-stat p-2 bg-warning text-dark filter-card" id="drvFilterProses" role="button" tabindex="0" onclick="setDriverOrderFilter('PROSES_KIRIM')"><small class="d-block">DO Proses Kirim</small><h4 class="fw-bold mb-0" id="drvProsesDO">0</h4></div></div>
+        <div class="col-6 col-md"><div class="card card-stat p-2 bg-danger text-white filter-card" id="drvFilterGagal" role="button" tabindex="0" onclick="setDriverOrderFilter('TIDAK_TERKIRIM')"><small class="d-block">DO Tidak Terkirim</small><h4 class="fw-bold mb-0" id="drvGagalDO">0</h4></div></div>
+        <div class="col-6 col-md"><div class="card card-stat p-2 bg-success text-white filter-card" id="drvFilterDone" role="button" tabindex="0" onclick="setDriverOrderFilter('TERKIRIM')"><small class="d-block">DO Terkirim</small><h4 class="fw-bold mb-0" id="drvDoneDO">0</h4></div></div>
       </div>
 
       <div class="d-flex justify-content-between align-items-center mb-2">
@@ -834,41 +688,14 @@
         <button type="button" class="btn btn-sm btn-primary" onclick="loadCustomerData()">🔄 Refresh Pesanan</button>
       </div>
 
-      <!-- Statistik DO Customer -->
       <div class="row g-2 mb-3 text-center">
-        <div class="col-6 col-md">
-          <div class="card card-stat p-2 filter-card is-active" id="custFilterAll" role="button" tabindex="0" onclick="setCustomerOrderFilter('ALL')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setCustomerOrderFilter('ALL');}">
-            <small class="text-muted d-block">Total DO</small>
-            <h4 class="fw-bold mb-0" id="custTotalDO">0</h4>
-          </div>
-        </div>
-        <div class="col-6 col-md">
-          <div class="card card-stat p-2 bg-info text-dark filter-card" id="custFilterMenunggu" role="button" tabindex="0" onclick="setCustomerOrderFilter('MENUNGGU_KIRIM')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setCustomerOrderFilter('MENUNGGU_KIRIM');}">
-            <small class="d-block">DO Nunggu Kirim</small>
-            <h4 class="fw-bold mb-0" id="custMenungguDO">0</h4>
-          </div>
-        </div>
-        <div class="col-6 col-md">
-          <div class="card card-stat p-2 bg-warning text-dark filter-card" id="custFilterProses" role="button" tabindex="0" onclick="setCustomerOrderFilter('PROSES_KIRIM')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setCustomerOrderFilter('PROSES_KIRIM');}">
-            <small class="d-block">DO Proses Kirim</small>
-            <h4 class="fw-bold mb-0" id="custProsesDO">0</h4>
-          </div>
-        </div>
-        <div class="col-6 col-md">
-          <div class="card card-stat p-2 bg-danger text-white filter-card" id="custFilterGagal" role="button" tabindex="0" onclick="setCustomerOrderFilter('TIDAK_TERKIRIM')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setCustomerOrderFilter('TIDAK_TERKIRIM');}">
-            <small class="d-block">DO Tidak Terkirim</small>
-            <h4 class="fw-bold mb-0" id="custGagalDO">0</h4>
-          </div>
-        </div>
-        <div class="col-6 col-md">
-          <div class="card card-stat p-2 bg-success text-white filter-card" id="custFilterDone" role="button" tabindex="0" onclick="setCustomerOrderFilter('TERKIRIM')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setCustomerOrderFilter('TERKIRIM');}">
-            <small class="d-block">DO Terkirim</small>
-            <h4 class="fw-bold mb-0" id="custDoneDO">0</h4>
-          </div>
-        </div>
+        <div class="col-6 col-md"><div class="card card-stat p-2 filter-card is-active" id="custFilterAll" role="button" tabindex="0" onclick="setCustomerOrderFilter('ALL')"><small class="text-muted d-block">Total DO</small><h4 class="fw-bold mb-0" id="custTotalDO">0</h4></div></div>
+        <div class="col-6 col-md"><div class="card card-stat p-2 bg-info text-dark filter-card" id="custFilterMenunggu" role="button" tabindex="0" onclick="setCustomerOrderFilter('MENUNGGU_KIRIM')"><small class="d-block">DO Nunggu Kirim</small><h4 class="fw-bold mb-0" id="custMenungguDO">0</h4></div></div>
+        <div class="col-6 col-md"><div class="card card-stat p-2 bg-warning text-dark filter-card" id="custFilterProses" role="button" tabindex="0" onclick="setCustomerOrderFilter('PROSES_KIRIM')"><small class="d-block">DO Proses Kirim</small><h4 class="fw-bold mb-0" id="custProsesDO">0</h4></div></div>
+        <div class="col-6 col-md"><div class="card card-stat p-2 bg-danger text-white filter-card" id="custFilterGagal" role="button" tabindex="0" onclick="setCustomerOrderFilter('TIDAK_TERKIRIM')"><small class="d-block">DO Tidak Terkirim</small><h4 class="fw-bold mb-0" id="custGagalDO">0</h4></div></div>
+        <div class="col-6 col-md"><div class="card card-stat p-2 bg-success text-white filter-card" id="custFilterDone" role="button" tabindex="0" onclick="setCustomerOrderFilter('TERKIRIM')"><small class="d-block">DO Terkirim</small><h4 class="fw-bold mb-0" id="custDoneDO">0</h4></div></div>
       </div>
 
-      <!-- Peta Tracking & Estimasi Tiba Customer -->
       <div class="card card-stat p-3 mb-3">
         <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
           <div>
@@ -879,32 +706,17 @@
             <option value="">-- Pilih DO --</option>
           </select>
         </div>
-
         <div id="mapCustomer"></div>
-
         <div class="trip-telemetry-box mt-2">
           <div class="row g-2 align-items-center text-center text-md-start">
-            <div class="col-6 col-md-3">
-              <small class="text-muted d-block fw-semibold">📦 ID DO & SO</small>
-              <strong class="small text-dark" id="custSelectedDoInfo">-</strong>
-            </div>
-            <div class="col-6 col-md-3">
-              <small class="text-muted d-block fw-semibold">🚚 Supir & Armada</small>
-              <strong class="small text-primary" id="custSelectedDriverInfo">-</strong>
-            </div>
-            <div class="col-6 col-md-3">
-              <small class="text-muted d-block fw-semibold">📏 Estimasi Jarak</small>
-              <strong class="small text-dark" id="custEtaDistanceText">0 km</strong>
-            </div>
-            <div class="col-6 col-md-3">
-              <small class="text-muted d-block fw-semibold">⏱️ Estimasi Tiba</small>
-              <strong class="small text-success" id="custEtaText">Rute belum tampil</strong>
-            </div>
+            <div class="col-6 col-md-3"><small class="text-muted d-block fw-semibold">📦 ID DO & SO</small><strong class="small text-dark" id="custSelectedDoInfo">-</strong></div>
+            <div class="col-6 col-md-3"><small class="text-muted d-block fw-semibold">🚚 Supir & Armada</small><strong class="small text-primary" id="custSelectedDriverInfo">-</strong></div>
+            <div class="col-6 col-md-3"><small class="text-muted d-block fw-semibold">📏 Estimasi Jarak</small><strong class="small text-dark" id="custEtaDistanceText">0 km</strong></div>
+            <div class="col-6 col-md-3"><small class="text-muted d-block fw-semibold">⏱️ Estimasi Tiba</small><strong class="small text-success" id="custEtaText">Rute belum tampil</strong></div>
           </div>
         </div>
       </div>
 
-      <!-- Daftar Pesanan DO Customer -->
       <div class="d-flex justify-content-between align-items-center mb-2">
         <h6 class="fw-bold mb-0">📋 Daftar Pesanan DO Anda</h6>
         <span class="badge bg-secondary" id="custActiveFilterLabel">Filter: Total DO</span>
@@ -913,253 +725,121 @@
     </div>
   </div>
 
-  <!-- Modal Konfirmasi Penerimaan & Rating Customer -->
+  <!-- MODALS (identik dengan struktur asli) -->
   <div class="modal fade" id="modalConfirmCustomerDO" tabindex="-1">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h6 class="modal-title fw-bold text-success">✅ Konfirmasi Barang Diterima: <span id="custConfirmDoIdText"></span></h6>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    <div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header"><h6 class="modal-title fw-bold text-success">✅ Konfirmasi Barang Diterima: <span id="custConfirmDoIdText"></span></h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <input type="hidden" id="custConfirmDoId">
+        <div class="mb-3"><label class="form-label small fw-bold">Tingkat Kepuasan Pelayanan Pengiriman (Wajib) *</label>
+          <select class="form-select form-select-sm" id="custRatingSelect" required>
+            <option value="">-- Pilih Rating Bintang 1 sampai 5 --</option>
+            <option value="5">⭐⭐⭐⭐⭐ (5) - Sangat Bagus</option><option value="4">⭐⭐⭐⭐ (4) - Bagus</option>
+            <option value="3">⭐⭐⭐ (3) - Biasa</option><option value="2">⭐⭐ (2) - Kurang</option><option value="1">⭐ (1) - Sangat Kurang</option>
+          </select>
         </div>
-        <div class="modal-body">
-          <input type="hidden" id="custConfirmDoId">
-          <div class="mb-3">
-            <label class="form-label small fw-bold">Tingkat Kepuasan Pelayanan Pengiriman (Wajib) *</label>
-            <select class="form-select form-select-sm" id="custRatingSelect" required>
-              <option value="">-- Pilih Rating Bintang 1 sampai 5 --</option>
-              <option value="5">⭐⭐⭐⭐⭐ (5) - Sangat Bagus</option>
-              <option value="4">⭐⭐⭐⭐ (4) - Bagus</option>
-              <option value="3">⭐⭐⭐ (3) - Biasa</option>
-              <option value="2">⭐⭐ (2) - Kurang</option>
-              <option value="1">⭐ (1) - Sangat Kurang</option>
-            </select>
-          </div>
-          <div class="mb-3">
-            <label class="form-label small fw-bold">Catatan / Feedback Penerimaan Barang (Opsional)</label>
-            <textarea class="form-control form-control-sm" id="custFeedbackText" rows="2" placeholder="Contoh: Barang diterima lengkap, kemasan aman, supir ramah."></textarea>
-          </div>
-          <div class="mb-2">
-            <label class="form-label small fw-bold">Ambil Foto via Kamera HP (Opsional, Maks 5 Foto)</label>
-            <input type="file" class="form-control form-control-sm" id="custCameraInput" accept="image/*" capture="environment" onchange="handlePhotoInput(event, 'customer')">
-          </div>
-          <div class="mb-2">
-            <label class="form-label small fw-bold">Atau Pilih Foto dari Galeri HP (Opsional, Maks 5 Foto)</label>
-            <input type="file" class="form-control form-control-sm" id="custGalleryInput" accept="image/*" multiple onchange="handlePhotoInput(event, 'customer')">
-          </div>
-          <div id="custPhotoPreview" class="d-flex flex-wrap gap-2 mt-2"></div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
-          <button type="button" class="btn btn-success btn-sm" onclick="submitCustomerConfirmOrder()">✅ Kirim Konfirmasi & Rating</button>
-        </div>
+        <div class="mb-3"><label class="form-label small fw-bold">Catatan / Feedback Penerimaan Barang (Opsional)</label><textarea class="form-control form-control-sm" id="custFeedbackText" rows="2"></textarea></div>
+        <div class="mb-2"><label class="form-label small fw-bold">Ambil Foto via Kamera HP</label><input type="file" class="form-control form-control-sm" id="custCameraInput" accept="image/*" capture="environment" onchange="handlePhotoInput(event, 'customer')"></div>
+        <div class="mb-2"><label class="form-label small fw-bold">Atau Pilih Foto dari Galeri HP (Maks 5 Foto)</label><input type="file" class="form-control form-control-sm" id="custGalleryInput" accept="image/*" multiple onchange="handlePhotoInput(event, 'customer')"></div>
+        <div id="custPhotoPreview" class="d-flex flex-wrap gap-2 mt-2"></div>
       </div>
-    </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button><button type="button" class="btn btn-success btn-sm" onclick="submitCustomerConfirmOrder()">✅ Kirim Konfirmasi & Rating</button></div>
+    </div></div>
   </div>
 
-  <!-- Modal Admin: Kirim Ulang DO Tidak Terkirim -->
   <div class="modal fade" id="modalResendDO" tabindex="-1">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h6 class="modal-title fw-bold">↩️ Kirim Ulang DO Tidak Terkirim</h6>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    <div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header"><h6 class="modal-title fw-bold">↩️ Kirim Ulang DO Tidak Terkirim</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="mb-2"><label class="form-label small fw-bold">Pilih DO Tidak Terkirim *</label><select class="form-select form-select-sm" id="resendDoSelect" onchange="syncResendFields()"></select></div>
+        <div class="mb-2"><label class="form-label small fw-bold">Supir Tujuan / Pengganti *</label><select class="form-select form-select-sm" id="resendSupirSelect"></select></div>
+        <div class="mb-2"><label class="form-label small fw-bold">Jenis Armada</label>
+          <select class="form-select form-select-sm" id="resendArmadaSelect">
+            <option value="Blind Van / Grand Max">Blind Van / Grand Max</option><option value="CDE (Engkel Box/Bak)">CDE (Engkel Box/Bak)</option>
+            <option value="CDD (Double Box/Bak)">CDD (Double Box/Bak)</option><option value="Fuso / Wingbox">Fuso / Wingbox</option><option value="Trailer / Kontainer">Trailer / Kontainer</option>
+          </select>
         </div>
-        <div class="modal-body">
-          <div class="mb-2">
-            <label class="form-label small fw-bold">Pilih DO Tidak Terkirim *</label>
-            <select class="form-select form-select-sm" id="resendDoSelect" onchange="syncResendFields()"></select>
-          </div>
-          <div class="mb-2">
-            <label class="form-label small fw-bold">Supir Tujuan / Pengganti *</label>
-            <select class="form-select form-select-sm" id="resendSupirSelect"></select>
-          </div>
-          <div class="mb-2">
-            <label class="form-label small fw-bold">Jenis Armada</label>
-            <select class="form-select form-select-sm" id="resendArmadaSelect">
-              <option value="Blind Van / Grand Max">Blind Van / Grand Max</option>
-              <option value="CDE (Engkel Box/Bak)">CDE (Engkel Box/Bak)</option>
-              <option value="CDD (Double Box/Bak)">CDD (Double Box/Bak)</option>
-              <option value="Fuso / Wingbox">Fuso / Wingbox</option>
-              <option value="Trailer / Kontainer">Trailer / Kontainer</option>
-            </select>
-          </div>
-          <div class="mb-2">
-            <label class="form-label small fw-bold">Catatan Kirim Ulang (Opsional)</label>
-            <input type="text" class="form-control form-control-sm" id="resendCatatan" placeholder="Contoh: Dikirim ulang pagi ini">
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
-          <button type="button" class="btn btn-primary btn-sm" onclick="submitResendDO()">✅ Kirim Ulang DO</button>
-        </div>
+        <div class="mb-2"><label class="form-label small fw-bold">Catatan Kirim Ulang (Opsional)</label><input type="text" class="form-control form-control-sm" id="resendCatatan"></div>
       </div>
-    </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button><button type="button" class="btn btn-primary btn-sm" onclick="submitResendDO()">✅ Kirim Ulang DO</button></div>
+    </div></div>
   </div>
 
-  <!-- Modal Admin: Hapus DO Tidak Terkirim -->
   <div class="modal fade" id="modalDeleteDO" tabindex="-1">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h6 class="modal-title fw-bold text-danger">🗑️ Hapus DO Tidak Terkirim: <span id="deleteDoIdText"></span></h6>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-          <input type="hidden" id="deleteDoId">
-          <div class="alert alert-warning small py-2 mb-3">
-            DO yang dihapus akan dicatat ke riwayat penghapusan beserta keterangan khusus yang Anda pilih/tulis.
-          </div>
-          <div class="mb-2">
-            <label class="form-label small fw-bold">Keterangan Khusus Penghapusan *</label>
-            <select class="form-select form-select-sm mb-2" id="deleteReasonPreset" onchange="syncDeleteReasonInput()">
-              <option value="">-- Pilih Keterangan Khusus --</option>
-              <option value="Salah order">Salah order</option>
-              <option value="Mark up order">Mark up order</option>
-              <option value="Order palsu">Order palsu</option>
-              <option value="CUSTOM">Lainnya (Tulis manual)</option>
-            </select>
-            <input type="text" class="form-control form-control-sm d-none" id="deleteReasonManual" placeholder="Tuliskan keterangan khusus penghapusan...">
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
-          <button type="button" class="btn btn-danger btn-sm" onclick="submitDeleteDO()">🗑️ Konfirmasi Hapus DO</button>
+    <div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header"><h6 class="modal-title fw-bold text-danger">🗑️ Hapus DO Tidak Terkirim: <span id="deleteDoIdText"></span></h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <input type="hidden" id="deleteDoId">
+        <div class="alert alert-warning small py-2 mb-3">DO yang dihapus akan dicatat ke riwayat penghapusan beserta keterangan khusus.</div>
+        <div class="mb-2"><label class="form-label small fw-bold">Keterangan Khusus Penghapusan *</label>
+          <select class="form-select form-select-sm mb-2" id="deleteReasonPreset" onchange="syncDeleteReasonInput()">
+            <option value="">-- Pilih Keterangan Khusus --</option><option value="Salah order">Salah order</option>
+            <option value="Mark up order">Mark up order</option><option value="Order palsu">Order palsu</option><option value="CUSTOM">Lainnya (Tulis manual)</option>
+          </select>
+          <input type="text" class="form-control form-control-sm d-none" id="deleteReasonManual" placeholder="Tuliskan keterangan khusus penghapusan...">
         </div>
       </div>
-    </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button><button type="button" class="btn btn-danger btn-sm" onclick="submitDeleteDO()">🗑️ Konfirmasi Hapus DO</button></div>
+    </div></div>
   </div>
 
-  <!-- Modal START -->
   <div class="modal fade" id="modalStartTrip" tabindex="-1">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h6 class="modal-title fw-bold">🚀 Start Berangkat dari Gudang</h6>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-          <p class="small text-muted">Menekan START akan mengubah status DO Nunggu Kirim Anda menjadi <b>DO Proses Kirim</b> dan menghitung estimasi jarak & waktu.</p>
-          <div class="mb-2">
-            <label class="form-label small fw-bold">Ambil Foto via Kamera HP</label>
-            <input type="file" class="form-control form-control-sm" id="startCameraInput" accept="image/*" capture="environment" onchange="handlePhotoInput(event, 'start')">
-          </div>
-          <div class="mb-2">
-            <label class="form-label small fw-bold">Atau Pilih Foto dari Galeri HP (Maks 5 Foto)</label>
-            <input type="file" class="form-control form-control-sm" id="startGalleryInput" accept="image/*" multiple onchange="handlePhotoInput(event, 'start')">
-          </div>
-          <div id="startPhotoPreview" class="d-flex flex-wrap gap-2 mt-2"></div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
-          <button type="button" class="btn btn-success btn-sm" onclick="submitStartTrip()">🚀 Konfirmasi START</button>
-        </div>
+    <div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header"><h6 class="modal-title fw-bold">🚀 Start Berangkat dari Gudang</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <p class="small text-muted">Menekan START akan mengubah status DO Nunggu Kirim Anda menjadi <b>DO Proses Kirim</b>.</p>
+        <div class="mb-2"><label class="form-label small fw-bold">Ambil Foto via Kamera HP</label><input type="file" class="form-control form-control-sm" id="startCameraInput" accept="image/*" capture="environment" onchange="handlePhotoInput(event, 'start')"></div>
+        <div class="mb-2"><label class="form-label small fw-bold">Atau Pilih Foto dari Galeri HP (Maks 5 Foto)</label><input type="file" class="form-control form-control-sm" id="startGalleryInput" accept="image/*" multiple onchange="handlePhotoInput(event, 'start')"></div>
+        <div id="startPhotoPreview" class="d-flex flex-wrap gap-2 mt-2"></div>
       </div>
-    </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button><button type="button" class="btn btn-success btn-sm" onclick="submitStartTrip()">🚀 Konfirmasi START</button></div>
+    </div></div>
   </div>
 
-  <!-- Modal FINISH -->
   <div class="modal fade" id="modalFinishTrip" tabindex="-1">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h6 class="modal-title fw-bold">🏁 Finish (Kembali ke Gudang)</h6>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-          <p class="small text-muted">
-            Wajib lampirkan bukti foto kepulangan armada / surat jalan di gudang dari <b>Kamera HP</b> atau <b>Galeri HP</b> (1–5 foto) dan merekam titik GPS saat ini.
-          </p>
-          <div class="mb-3">
-            <label class="form-label small fw-bold">Catatan Kepulangan / Keterangan (Opsional)</label>
-            <input type="text" class="form-control form-control-sm" id="finishKeterangan" placeholder="Contoh: Armada kembali ke gudang dalam kondisi aman">
-          </div>
-          <div class="mb-2">
-            <label class="form-label small fw-bold">Ambil Foto via Kamera HP</label>
-            <input type="file" class="form-control form-control-sm" id="finishCameraInput" accept="image/*" capture="environment" onchange="handlePhotoInput(event, 'finish')">
-          </div>
-          <div class="mb-2">
-            <label class="form-label small fw-bold">Atau Pilih Foto dari Galeri HP (Min 1, Maks 5 Foto) *</label>
-            <input type="file" class="form-control form-control-sm" id="finishGalleryInput" accept="image/*" multiple onchange="handlePhotoInput(event, 'finish')">
-          </div>
-          <div id="finishPhotoPreview" class="d-flex flex-wrap gap-2 mt-2"></div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
-          <button type="button" class="btn btn-dark btn-sm" onclick="submitFinishTrip()">🏁 Upload Foto & Konfirmasi FINISH</button>
-        </div>
+    <div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header"><h6 class="modal-title fw-bold">🏁 Finish (Kembali ke Gudang)</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="mb-3"><label class="form-label small fw-bold">Catatan Kepulangan / Keterangan (Opsional)</label><input type="text" class="form-control form-control-sm" id="finishKeterangan"></div>
+        <div class="mb-2"><label class="form-label small fw-bold">Ambil Foto via Kamera HP</label><input type="file" class="form-control form-control-sm" id="finishCameraInput" accept="image/*" capture="environment" onchange="handlePhotoInput(event, 'finish')"></div>
+        <div class="mb-2"><label class="form-label small fw-bold">Atau Pilih Foto dari Galeri HP (Min 1, Maks 5 Foto) *</label><input type="file" class="form-control form-control-sm" id="finishGalleryInput" accept="image/*" multiple onchange="handlePhotoInput(event, 'finish')"></div>
+        <div id="finishPhotoPreview" class="d-flex flex-wrap gap-2 mt-2"></div>
       </div>
-    </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button><button type="button" class="btn btn-dark btn-sm" onclick="submitFinishTrip()">🏁 Upload Foto & Konfirmasi FINISH</button></div>
+    </div></div>
   </div>
 
-  <!-- Modal Selesaikan DO -->
   <div class="modal fade" id="modalCompleteDO" tabindex="-1">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h6 class="modal-title fw-bold">Konfirmasi DO Terkirim: <span id="modalDoIdText"></span></h6>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-          <input type="hidden" id="modalDoId">
-          <div class="mb-3">
-            <label class="form-label small fw-bold">Keterangan Pengiriman / Nama Penerima *</label>
-            <textarea class="form-control form-control-sm" id="modalKeterangan" rows="2" placeholder="Contoh: Diterima oleh Bpk. Budi (Kepala Gudang) dalam kondisi baik." required></textarea>
-          </div>
-          <div class="mb-2">
-            <label class="form-label small fw-bold">Ambil Foto via Kamera HP</label>
-            <input type="file" class="form-control form-control-sm" id="modalCameraPhotos" accept="image/*" capture="environment" onchange="handlePhotoInput(event, 'complete')">
-          </div>
-          <div class="mb-2">
-            <label class="form-label small fw-bold">Atau Pilih Foto dari Galeri HP (Min 1, Maks 5 Foto) *</label>
-            <input type="file" class="form-control form-control-sm" id="modalPhotos" accept="image/*" multiple onchange="handlePhotoInput(event, 'complete')">
-            <div class="form-text">Setiap foto yang dikirim otomatis merekam titik koordinat GPS Anda saat ini.</div>
-          </div>
-          <div id="photoPreviewContainer" class="d-flex flex-wrap gap-2 mt-2"></div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
-          <button type="button" class="btn btn-success btn-sm" onclick="submitCompleteDO()">✅ Kirim Foto & Selesaikan DO</button>
-        </div>
+    <div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header"><h6 class="modal-title fw-bold">Konfirmasi DO Terkirim: <span id="modalDoIdText"></span></h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <input type="hidden" id="modalDoId">
+        <div class="mb-3"><label class="form-label small fw-bold">Keterangan Pengiriman / Nama Penerima *</label><textarea class="form-control form-control-sm" id="modalKeterangan" rows="2" required></textarea></div>
+        <div class="mb-2"><label class="form-label small fw-bold">Ambil Foto via Kamera HP</label><input type="file" class="form-control form-control-sm" id="modalCameraPhotos" accept="image/*" capture="environment" onchange="handlePhotoInput(event, 'complete')"></div>
+        <div class="mb-2"><label class="form-label small fw-bold">Atau Pilih Foto dari Galeri HP (Min 1, Maks 5 Foto) *</label><input type="file" class="form-control form-control-sm" id="modalPhotos" accept="image/*" multiple onchange="handlePhotoInput(event, 'complete')"></div>
+        <div id="photoPreviewContainer" class="d-flex flex-wrap gap-2 mt-2"></div>
       </div>
-    </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button><button type="button" class="btn btn-success btn-sm" onclick="submitCompleteDO()">✅ Kirim Foto & Selesaikan DO</button></div>
+    </div></div>
   </div>
 
-  <!-- Modal DO Tidak Terkirim -->
   <div class="modal fade" id="modalUndeliveredDO" tabindex="-1">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h6 class="modal-title fw-bold text-danger">❌ DO Tidak Terkirim (Jadwalkan Ulang): <span id="failDoIdText"></span></h6>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-          <input type="hidden" id="failDoId">
-          <div class="mb-3">
-            <label class="form-label small fw-bold">Keterangan Alasan DO Tidak Terkirim *</label>
-            <textarea class="form-control form-control-sm" id="failKeterangan" rows="2" placeholder="Contoh: Toko tutup / customer minta dijadwalkan ulang besok." required></textarea>
-          </div>
-          <div class="mb-2">
-            <label class="form-label small fw-bold">Ambil Foto via Kamera HP</label>
-            <input type="file" class="form-control form-control-sm" id="failCameraPhotos" accept="image/*" capture="environment" onchange="handlePhotoInput(event, 'fail')">
-          </div>
-          <div class="mb-2">
-            <label class="form-label small fw-bold">Atau Pilih Foto dari Galeri HP (Min 1, Maks 5 Foto) *</label>
-            <input type="file" class="form-control form-control-sm" id="failGalleryPhotos" accept="image/*" multiple onchange="handlePhotoInput(event, 'fail')">
-          </div>
-          <div id="failPhotoPreview" class="d-flex flex-wrap gap-2 mt-2"></div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
-          <button type="button" class="btn btn-danger btn-sm" onclick="submitUndeliveredDO()">↩️ Kirim & Jadwalkan Ulang</button>
-        </div>
+    <div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header"><h6 class="modal-title fw-bold text-danger">❌ DO Tidak Terkirim (Jadwalkan Ulang): <span id="failDoIdText"></span></h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <input type="hidden" id="failDoId">
+        <div class="mb-3"><label class="form-label small fw-bold">Keterangan Alasan DO Tidak Terkirim *</label><textarea class="form-control form-control-sm" id="failKeterangan" rows="2" required></textarea></div>
+        <div class="mb-2"><label class="form-label small fw-bold">Ambil Foto via Kamera HP</label><input type="file" class="form-control form-control-sm" id="failCameraPhotos" accept="image/*" capture="environment" onchange="handlePhotoInput(event, 'fail')"></div>
+        <div class="mb-2"><label class="form-label small fw-bold">Atau Pilih Foto dari Galeri HP (Min 1, Maks 5 Foto) *</label><input type="file" class="form-control form-control-sm" id="failGalleryPhotos" accept="image/*" multiple onchange="handlePhotoInput(event, 'fail')"></div>
+        <div id="failPhotoPreview" class="d-flex flex-wrap gap-2 mt-2"></div>
       </div>
-    </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button><button type="button" class="btn btn-danger btn-sm" onclick="submitUndeliveredDO()">↩️ Kirim & Jadwalkan Ulang</button></div>
+    </div></div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
   <script>
-    // ================= GITHUB PAGES / APPS SCRIPT BRIDGE =================
     const DEFAULT_TMS_API_URL = 'https://script.google.com/macros/s/AKfycbyYNNEh_92aUkz_bhCs5_AI0s6OSddHZA7dnMwkNWl_426hrvxvUgef76U-VhQEph3H/exec';
 
     function getTmsApiUrl() {
@@ -1182,67 +862,37 @@
 
     function invokeBackend(methodName, args) {
       const argList = Array.isArray(args) ? args : [];
-
-      const createRunner = function() {
-        let onSuccessCb = null;
-        let onFailureCb = null;
-
-        const runner = {
-          withSuccessHandler(cb) {
-            onSuccessCb = cb;
-            return runner;
-          },
-          withFailureHandler(cb) {
-            onFailureCb = cb;
-            return runner;
-          }
-        };
-
-        const dispatch = async function() {
+      let onSuccessCb = null, onFailureCb = null;
+      const runner = {
+        withSuccessHandler(cb) { onSuccessCb = cb; return runner; },
+        withFailureHandler(cb) { onFailureCb = cb; return runner; }
+      };
+      queueMicrotask(async () => {
+        try {
           if (hasAppsScriptBridge() && typeof window.google.script.run[methodName] === 'function') {
             window.google.script.run
               .withSuccessHandler(res => onSuccessCb && onSuccessCb(res))
               .withFailureHandler(err => onFailureCb && onFailureCb(err))[methodName](...argList);
             return;
           }
-
           const apiUrl = getTmsApiUrl();
-          if (!apiUrl || apiUrl.indexOf('GANTI_WITH_DEPLOYMENT_ID') !== -1) {
-            const err = new Error('URL Google Apps Script Web App belum dikonfigurasi. Isi DEFAULT_TMS_API_URL atau ?api=URL_EXEC');
-            if (onFailureCb) onFailureCb(err);
-            return;
-          }
-
-          try {
-            const response = await fetch(apiUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({ action: methodName, args: argList })
-            });
-            if (!response.ok) {
-              throw new Error(`HTTP ${response.status} saat menghubungi backend`);
-            }
-            const data = await response.json();
-            if (onSuccessCb) onSuccessCb(data);
-          } catch (err) {
-            if (onFailureCb) onFailureCb(err);
-          }
-        };
-
-        queueMicrotask(dispatch);
-        return runner;
-      };
-
-      return createRunner();
+          const resp = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: methodName, args: argList })
+          });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const data = await resp.json();
+          if (onSuccessCb) onSuccessCb(data);
+        } catch (err) {
+          if (onFailureCb) onFailureCb(err);
+        }
+      });
+      return runner;
     }
 
-    const tmsBackend = new Proxy({}, {
-      get(_target, prop) {
-        return (...args) => invokeBackend(String(prop), args);
-      }
-    });
+    const tmsBackend = new Proxy({}, { get: (_t, prop) => (...args) => invokeBackend(String(prop), args) });
 
-    // ================= KONSTANTA & STATE =================
     const MANUAL_AUTH_KEY = 'TMS_MANUAL_AUTH';
     const MAX_SHIPPING_PCT = 1.0;
     const BIO_SOLAR_PRICE = 6800;
@@ -1250,168 +900,30 @@
     const MAX_AVG_SPEED_KMH = 30;
     const DEFAULT_AVG_SPEED_KMH = 28;
     const ROUTE_PALETTE = ['#2563eb', '#7c3aed', '#0891b2', '#ea580c', '#0d9488', '#db2777'];
+
     let currentSessionRole = '';
     let activeAuthPayload = null;
     let isRequestBusy = false;
-    let currentLat = null;
-    let currentLng = null;
-    let warehouseCoords = { name: 'Depo Importa Cirebon', lat: -6.7541641, lng: 108.591169 };
-    let adminMap = null;
-    let markerGroup = null;
-    let storeLayerGroup = null;
-    let routeLayerGroup = null;
-    let reportLayerGroup = null;
-    let optimalRouteLayerGroup = null;
-    let warehouseLayerGroup = null;
+    let currentLat = null, currentLng = null;
+    let gpsWatchId = null;
+    let warehouseCoords = { name: 'Depo Importa Cirebon', lat: -6.7539187, lng: 108.5919239 };
 
-    let driverMap = null;
-    let driverStoreLayerGroup = null;
-    let driverOptimalRouteLayerGroup = null;
-    let driverWarehouseLayerGroup = null;
-    let latestDriverOptimalRouteData = null;
+    let adminMap = null, markerGroup = null, storeLayerGroup = null, routeLayerGroup = null, reportLayerGroup = null, optimalRouteLayerGroup = null, warehouseLayerGroup = null;
+    let driverMap = null, driverStoreLayerGroup = null, driverOptimalRouteLayerGroup = null, driverWarehouseLayerGroup = null, latestDriverOptimalRouteData = null;
+    let customerMap = null, customerLayerGroup = null, allCustomerOrders = [], currentCustomerFilter = 'ALL', selectedCustomerDoId = '', customerConfirmModal = null, customerPhotos = [];
 
-    let customerMap = null;
-    let customerLayerGroup = null;
-    let allCustomerOrders = [];
-    let currentCustomerFilter = 'ALL';
-    let selectedCustomerDoId = '';
-    let customerConfirmModal = null;
-    let customerPhotos = [];
+    let latestGpsPositions = [], latestRouteTracks = [], latestReportPoints = [], latestOptimalRouteData = null;
+    let processedPhotos = [], startPhotos = [], finishPhotos = [], failPhotos = [];
+    let completeModal = null, startModal = null, finishModal = null, failModal = null, resendModal = null, deleteModal = null;
 
-    let latestGpsPositions = [];
-    let latestRouteTracks = [];
-    let latestReportPoints = [];
-    let latestOptimalRouteData = null;
-    let latestOverallSummary = { totalKm: 0, durationMin: 0, avgSpeedKmh: DEFAULT_AVG_SPEED_KMH, totalLiters: 0, totalFuelCost: 0 };
-    let processedPhotos = [];
-    let startPhotos = [];
-    let finishPhotos = [];
-    let failPhotos = [];
-    let completeModal = null;
-    let startModal = null;
-    let finishModal = null;
-    let failModal = null;
-    let resendModal = null;
-    let deleteModal = null;
-    let allAdminOrders = [];
-    let allDriverOrders = [];
-    let allDriversList = [];
-    let allCustomerMaster = [];
-    let latestWmsHandoffQueue = [];
-    let currentOrderFilter = 'ALL';
-    let currentDriverFilter = 'ALL';
-    let currentSummaryPeriod = 'DAILY';
-    let latestSummaryRows = [];
-    let latestSummaryDetailRows = [];
-    let firstPendingDoId = '';
+    let allAdminOrders = [], allDriverOrders = [], allDriversList = [], allCustomerMaster = [], latestWmsHandoffQueue = [];
+    let currentOrderFilter = 'ALL', currentDriverFilter = 'ALL', currentSummaryPeriod = 'DAILY';
+    let latestSummaryRows = [], latestSummaryDetailRows = [], firstPendingDoId = '';
 
-    // ================= WMS HANDOFF QUEUE UI =================
-    function loadWmsHandoffQueueUI() {
-      const listEl = document.getElementById('wmsQueueList');
-      const countEl = document.getElementById('wmsQueueCount');
-      if (!listEl) return;
-      listEl.innerText = 'Memuat antrean WMS...';
-
-      tmsBackend.getWmsHandoffQueue(getSavedAuth())
-        .withSuccessHandler(function(res) {
-          const rows = Array.isArray(res) ? res : (Array.isArray(res && res.data) ? res.data : []);
-          latestWmsHandoffQueue = rows;
-          if (countEl) countEl.innerText = String(rows.length);
-
-          if (!rows.length) {
-            listEl.innerHTML = '<span class="text-muted">Belum ada antrean PENDING_ASSIGN dari WMS.</span>';
-            return;
-          }
-
-          listEl.innerHTML = rows.map((r, i) => {
-            const docNo = escapeHtml(r.no_do || r.docNo || '-');
-            const cust = escapeHtml(r.nama_customer || r.customerName || '-');
-            const price = Number(r.totalPrice || r.nilai_do || 0);
-            return `
-              <div class="d-flex justify-content-between align-items-center border-top pt-1 mt-1 gap-2">
-                <div><b>${docNo}</b> — ${cust} <span class="text-muted">(${formatRupiah(price)})</span></div>
-                <button type="button" class="btn btn-sm btn-success py-0 px-2" onclick="applyWmsQueueItem(${i})">Pakai</button>
-              </div>
-            `;
-          }).join('');
-        })
-        .withFailureHandler(function(err) {
-          listEl.innerHTML = `<span class="text-danger">Gagal memuat antrean: ${escapeHtml(err.message)}</span>`;
-        });
-    }
-
-    function applyWmsQueueItem(index) {
-      const item = latestWmsHandoffQueue[index];
-      if (!item) return;
-      const cust = item.nama_customer || item.customerName || '';
-      const docNo = item.no_do || item.docNo || '';
-      const price = Number(item.totalPrice || item.nilai_do || 0);
-
-      document.getElementById('formCreateDO').dataset.wmsMenu = 'WMS_HANDOFF_QUEUE';
-      document.getElementById('doCustomer').value = cust;
-      document.getElementById('doNoSO').value = docNo;
-      if (price > 0) document.getElementById('doTotalPrice').value = String(Math.round(price));
-
-      autofillCustomerDetails();
-      updateShippingPolicyUI();
-    }
-
-    function resolveTargetAvgSpeedKmh(storeCount) {
-      const count = Math.max(0, Number(storeCount) || 0);
-      if (count <= 0) return DEFAULT_AVG_SPEED_KMH;
-      const computed = 30 - (count * 0.5);
-      return Number(Math.max(MIN_AVG_SPEED_KMH, Math.min(MAX_AVG_SPEED_KMH, computed)).toFixed(1));
-    }
-
-    function normalizeSpeedInRange(speedVal, storeCount) {
-      const n = Number(speedVal);
-      if (!Number.isFinite(n) || n <= 0) {
-        return resolveTargetAvgSpeedKmh(storeCount);
-      }
-      return Number(Math.max(MIN_AVG_SPEED_KMH, Math.min(MAX_AVG_SPEED_KMH, n)).toFixed(1));
-    }
-
-    function computeDurationFromKmAndSpeed(totalKm, speedKmh) {
-      const km = Number(totalKm) || 0;
-      if (km <= 0) return 0;
-      const spd = normalizeSpeedInRange(speedKmh);
-      return Math.max(1, Math.round((km / spd) * 60));
-    }
-
-    function normalizeRouteTelemetry(routeObj, storeCount) {
-      if (!routeObj) return routeObj;
-      const kmVal = Number(routeObj.totalKm) || 0;
-      const count = storeCount !== undefined
-        ? storeCount
-        : (Array.isArray(routeObj.orderedStores) ? routeObj.orderedStores.length : 0);
-      const speedVal = resolveTargetAvgSpeedKmh(count);
-      const durationVal = computeDurationFromKmAndSpeed(kmVal, speedVal);
-      return {
-        ...routeObj,
-        totalKm: Number(kmVal.toFixed(2)),
-        avgSpeedKmh: speedVal,
-        durationMin: durationVal
-      };
-    }
-
-    function escapeHtml(value) {
-      return String(value ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function sanitizeUrl(url) {
-      const trimmed = String(url ?? '').trim();
-      if (!trimmed) return '';
-      if (/^https:\/\//i.test(trimmed)) return trimmed;
-      return '';
-    }
-
-    function isValidLat(lat) { const nLat = Number(lat); return Number.isFinite(nLat) && nLat !== 0 && Math.abs(nLat) <= 90; }
-    function isValidLng(lng) { const nLng = Number(lng); return Number.isFinite(nLng) && nLng !== 0 && Math.abs(nLng) <= 180; }
+    function escapeHtml(v) { return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+    function sanitizeUrl(u) { const s = String(u ?? '').trim(); return /^https:\/\//i.test(s) ? s : ''; }
+    function isValidLat(lat) { const n = Number(lat); return Number.isFinite(n) && n !== 0 && Math.abs(n) <= 90; }
+    function isValidLng(lng) { const n = Number(lng); return Number.isFinite(n) && n !== 0 && Math.abs(n) <= 180; }
     function hasValidCoords(lat, lng) { return isValidLat(lat) && isValidLng(lng); }
 
     function parseLatLngFromText(rawText) {
@@ -1429,100 +941,102 @@
       return null;
     }
 
-    function resolveOrderStoreCoords(orderObj) {
-      if (!orderObj) return null;
-      if (hasValidCoords(orderObj.lat_toko, orderObj.lng_toko)) return { lat: Number(orderObj.lat_toko), lng: Number(orderObj.lng_toko) };
-      const fromSharelock = parseLatLngFromText(orderObj.sharelock_gps);
-      if (fromSharelock) return fromSharelock;
-      const fromAlamat = parseLatLngFromText(orderObj.alamat);
-      if (fromAlamat) return fromAlamat;
-      const custName = String(orderObj.customer || '').trim().toLowerCase();
-      if (custName && Array.isArray(allCustomerMaster)) {
-        const found = allCustomerMaster.find(c => String(c.nama || '').trim().toLowerCase() === custName);
-        if (found) {
-          if (hasValidCoords(found.lat_toko, found.lng_toko)) return { lat: Number(found.lat_toko), lng: Number(found.lng_toko) };
-          return parseLatLngFromText(found.sharelock_gps) || parseLatLngFromText(found.alamat);
+    function resolveOrderStoreCoords(o) {
+      if (!o) return null;
+      if (hasValidCoords(o.lat_toko, o.lng_toko)) return { lat: Number(o.lat_toko), lng: Number(o.lng_toko) };
+      const p1 = parseLatLngFromText(o.sharelock_gps); if (p1) return p1;
+      const p2 = parseLatLngFromText(o.alamat); if (p2) return p2;
+      const cn = String(o.customer || '').trim().toLowerCase();
+      if (cn && Array.isArray(allCustomerMaster)) {
+        const f = allCustomerMaster.find(c => String(c.nama || '').trim().toLowerCase() === cn);
+        if (f) {
+          if (hasValidCoords(f.lat_toko, f.lng_toko)) return { lat: Number(f.lat_toko), lng: Number(f.lng_toko) };
+          return parseLatLngFromText(f.sharelock_gps) || parseLatLngFromText(f.alamat);
         }
       }
       return null;
     }
 
-    function enrichOrderWithCoords(orderObj) {
-      const coords = resolveOrderStoreCoords(orderObj);
-      return coords ? { ...orderObj, lat_toko: coords.lat, lng_toko: coords.lng } : { ...orderObj };
-    }
+    function enrichOrderWithCoords(o) { const c = resolveOrderStoreCoords(o); return c ? { ...o, lat_toko: c.lat, lng_toko: c.lng } : { ...o }; }
 
     function haversineKm(lat1, lng1, lat2, lng2) {
-      const toRad = deg => (deg * Math.PI) / 180;
-      const R = 6371;
-      const dLat = toRad(Number(lat2) - Number(lat1));
-      const dLng = toRad(Number(lng2) - Number(lng1));
-      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(Number(lat1))) * Math.cos(toRad(Number(lat2))) * Math.sin(dLng / 2) ** 2;
+      const r = d => d * Math.PI / 180, R = 6371;
+      const a = Math.sin(r(lat2 - lat1) / 2) ** 2 + Math.cos(r(lat1)) * Math.cos(r(lat2)) * Math.sin(r(lng2 - lng1) / 2) ** 2;
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
+    function resolveTargetAvgSpeedKmh(count) { return Number(Math.max(MIN_AVG_SPEED_KMH, Math.min(MAX_AVG_SPEED_KMH, 30 - (Math.max(0, Number(count) || 0) * 0.5))).toFixed(1)); }
+    function computeDurationFromKmAndSpeed(km, spd) { return (Number(km) || 0) <= 0 ? 0 : Math.max(1, Math.round((Number(km) / (Number(spd) || DEFAULT_AVG_SPEED_KMH)) * 60)); }
+
     function buildLocalOptimalRouteFallback(originLat, originLng, stores) {
-      const remaining = [...stores], ordered = [];
-      let curLat = Number(originLat), curLng = Number(originLng), straightSumKm = 0;
-      while (remaining.length > 0) {
-        let bestIdx = 0, bestDist = Infinity;
-        for (let i = 0; i < remaining.length; i++) {
-          const d = haversineKm(curLat, curLng, remaining[i].lat, remaining[i].lng);
-          if (d < bestDist) { bestDist = d; bestIdx = i; }
+      const rem = [...stores], ord = [];
+      let curLat = Number(originLat), curLng = Number(originLng), km = 0;
+      while (rem.length) {
+        let bi = 0, bd = Infinity;
+        for (let i = 0; i < rem.length; i++) {
+          const d = haversineKm(curLat, curLng, rem[i].lat, rem[i].lng);
+          if (d < bd) { bd = d; bi = i; }
         }
-        const chosen = remaining.splice(bestIdx, 1)[0];
-        straightSumKm += bestDist; curLat = Number(chosen.lat); curLng = Number(chosen.lng);
-        ordered.push({ ...chosen, urutan: ordered.length + 1 });
+        const ch = rem.splice(bi, 1)[0];
+        km += bd; curLat = Number(ch.lat); curLng = Number(ch.lng);
+        ord.push({ ...ch, urutan: ord.length + 1 });
       }
-      straightSumKm += haversineKm(curLat, curLng, originLat, originLng);
-      const totalKm = Number((straightSumKm * 1.3).toFixed(2));
-      const avgSpeedKmh = resolveTargetAvgSpeedKmh(ordered.length);
+      km += haversineKm(curLat, curLng, originLat, originLng);
+      const totalKm = Number((km * 1.3).toFixed(2));
+      const avgSpeedKmh = resolveTargetAvgSpeedKmh(ord.length);
       return {
         success: true, totalKm, avgSpeedKmh, durationMin: computeDurationFromKmAndSpeed(totalKm, avgSpeedKmh),
-        orderedStores: ordered,
-        routeLatLngs: [[Number(originLat), Number(originLng)], ...ordered.map(s => [Number(s.lat), Number(s.lng)]), [Number(originLat), Number(originLng)]]
+        orderedStores: ord,
+        routeLatLngs: [[Number(originLat), Number(originLng)], ...ord.map(s => [Number(s.lat), Number(s.lng)]), [Number(originLat), Number(originLng)]]
       };
     }
 
-    function updateMissingStoreCoordsAlert(ordersList) {
-      const alertEl = document.getElementById('missingStoreCoordsAlert');
-      if (!alertEl) return;
-      const missing = (ordersList || []).filter(o => !hasValidCoords(o.lat_toko, o.lng_toko));
-      if (!missing.length) { alertEl.classList.add('d-none'); alertEl.innerHTML = ''; return; }
-      alertEl.classList.remove('d-none');
-      alertEl.innerHTML = `<div><b>ℹ️ ${missing.length} DO belum memiliki koordinat GPS (Lat, Lng) valid di peta.</b></div>`;
+    // ================= WMS HANDOFF QUEUE UI =================
+    function loadWmsHandoffQueueUI() {
+      const listEl = document.getElementById('wmsQueueList');
+      const countEl = document.getElementById('wmsQueueCount');
+      if (!listEl) return;
+      listEl.innerText = 'Memuat antrean WMS...';
+      tmsBackend.getWmsHandoffQueue(getSavedAuth())
+        .withSuccessHandler(res => {
+          const rows = Array.isArray(res) ? res : (Array.isArray(res && res.data) ? res.data : []);
+          const pending = rows.filter(r => String(r.status || 'PENDING_ASSIGN').toUpperCase() === 'PENDING_ASSIGN');
+          latestWmsHandoffQueue = pending;
+          if (countEl) countEl.innerText = String(pending.length);
+          if (!pending.length) {
+            listEl.innerHTML = '<span class="text-muted">Belum ada antrean PENDING_ASSIGN dari WMS.</span>';
+            return;
+          }
+          listEl.innerHTML = pending.map((r, i) => {
+            const docNo = escapeHtml(r.no_do || r.docNo || '-');
+            const cust = escapeHtml(r.customer || r.customer_name || r.nama_customer || '-');
+            const price = Number(r.total_price ?? r.totalPrice ?? r.nilai_do ?? 0);
+            return `<div class="d-flex justify-content-between align-items-center border-top pt-1 mt-1 gap-2">
+              <div><b>${docNo}</b> — ${cust} <span class="text-muted">(${formatRupiah(price)})</span></div>
+              <button type="button" class="btn btn-sm btn-success py-0 px-2" onclick="applyWmsQueueItem(${i})">Pakai</button>
+            </div>`;
+          }).join('');
+        })
+        .withFailureHandler(err => {
+          listEl.innerHTML = `<span class="text-danger">Gagal memuat antrean: ${escapeHtml(err.message)}</span>`;
+        });
     }
 
-    function renderAdminDriverKpiTable(driverKpiList) {
-      const tbody = document.getElementById('adminDriverKpiTable');
-      const countBadge = document.getElementById('admKpiDriverCount');
-      if (!tbody) return;
-      const rows = Array.isArray(driverKpiList) ? driverKpiList : [];
-      if (countBadge) countBadge.innerText = `${rows.length} Supir`;
-      if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-2">Belum ada data KPI supir.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = rows.map(r => `
-        <tr>
-          <td><strong>${escapeHtml(r.nama || r.email)}</strong></td>
-          <td class="text-center">${Number(r.totalDO || 0)}</td>
-          <td class="text-center"><span class="badge bg-success">${Number(r.terkirim || 0)}</span></td>
-          <td class="text-center"><span class="badge bg-danger">${Number(r.gagal || 0)}</span></td>
-          <td class="text-center">${Number(r.otifPct || 0).toFixed(1)}%</td>
-          <td class="text-center">${r.avgRating ? `⭐ ${Number(r.avgRating).toFixed(1)}/5` : '-'}</td>
-          <td class="text-center">${Number(r.completedTrips || 0)}</td>
-          <td class="text-end">${Number(r.totalKm || 0).toFixed(2)} km</td>
-        </tr>
-      `).join('');
-    }
+    function applyWmsQueueItem(index) {
+      const item = latestWmsHandoffQueue[index];
+      if (!item) return;
+      const cust = String(item.customer || item.customer_name || item.nama_customer || '').trim();
+      const docNo = String(item.no_do || item.docNo || '').trim();
+      const price = Number(item.total_price ?? item.totalPrice ?? item.nilai_do ?? 0);
 
-    function renderDriverKpiCards(kpiObj) {
-      const kpi = kpiObj || { otifPct: 0, avgRating: null, completedTrips: 0, totalKm: 0 };
-      document.getElementById('drvKpiOtif').innerText = `${Number(kpi.otifPct || 0).toFixed(1)}%`;
-      document.getElementById('drvKpiRating').innerText = kpi.avgRating ? `⭐ ${Number(kpi.avgRating).toFixed(1)}/5` : '-';
-      document.getElementById('drvKpiTrips').innerText = String(Number(kpi.completedTrips || 0));
-      document.getElementById('drvKpiKm').innerText = `${Number(kpi.totalKm || 0).toFixed(2)} km`;
+      document.getElementById('formCreateDO').dataset.wmsMenu = 'WMS_HANDOFF_QUEUE';
+      document.getElementById('doCustomer').value = cust;
+      document.getElementById('doNoSO').value = docNo;
+      if (price > 0) document.getElementById('doTotalPrice').value = String(Math.round(price));
+
+      autofillCustomerDetails();
+      updateShippingPolicyUI();
+      document.getElementById('doCustomer').focus();
     }
 
     function applyWmsHandoffParamsToForm(forceOverwrite) {
@@ -1538,6 +1052,14 @@
       if (custEl && wmsCustomer && (forceOverwrite || !custEl.value.trim())) custEl.value = wmsCustomer;
       if (soEl && wmsDoc && (forceOverwrite || !soEl.value.trim())) soEl.value = wmsDoc;
       if (wmsCustomer) autofillCustomerDetails();
+    }
+
+    function clearHandoffQueryParams() {
+      try {
+        const url = new URL(window.location.href);
+        ['menu', 'wmsMenu', 'customer', 'customerName', 'wmsDoc', 'no_so', 'no_do'].forEach(k => url.searchParams.delete(k));
+        window.history.replaceState({}, document.title, url.pathname + (url.search ? url.search : ''));
+      } catch (e) {}
     }
 
     window.onload = function() {
@@ -1571,21 +1093,29 @@
       (Array.isArray(customers) ? customers : []).forEach(c => {
         const nama = String(c.nama || '').trim(); if (!nama) return;
         const parsed = hasValidCoords(c.lat_toko, c.lng_toko) ? { lat: Number(c.lat_toko), lng: Number(c.lng_toko) } : (parseLatLngFromText(c.sharelock_gps) || parseLatLngFromText(c.alamat));
-        mergedMap[nama.toLowerCase()] = { kode: String(c.kode || '').trim(), nama, telepon: String(c.telepon || '').trim(), alamat: String(c.alamat || '').trim(), sharelock_gps: String(c.sharelock_gps || '').trim(), lat_toko: parsed ? parsed.lat : null, lng_toko: parsed ? parsed.lng : null };
+        mergedMap[nama.toLowerCase()] = {
+          kode: String(c.kode || '').trim(), nama, telepon: String(c.telepon || '').trim(),
+          alamat: String(c.alamat || '').trim(), sharelock_gps: String(c.sharelock_gps || '').trim(),
+          lat_toko: parsed ? parsed.lat : null, lng_toko: parsed ? parsed.lng : null
+        };
       });
       allCustomerMaster = Object.values(mergedMap).sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
-      const datalist = document.getElementById('customerMasterList');
-      if (datalist) datalist.innerHTML = allCustomerMaster.map(item => `<option value="${escapeHtml(item.nama)}"></option>`).join('');
-      const badgeEl = document.getElementById('badgeMasterCustomerCount');
-      if (badgeEl) badgeEl.innerText = `${allCustomerMaster.length} Toko`;
+      const dl = document.getElementById('customerMasterList');
+      if (dl) dl.innerHTML = allCustomerMaster.map(item => `<option value="${escapeHtml(item.nama)}"></option>`).join('');
+      const badge = document.getElementById('badgeMasterCustomerCount');
+      if (badge) badge.innerText = `${allCustomerMaster.length} Toko`;
     }
 
     function autofillCustomerDetails() {
       const q = (document.getElementById('doCustomer')?.value || '').trim().toLowerCase();
+      const st = document.getElementById('customerAutofillStatus');
       const matched = allCustomerMaster.find(c => c.nama.toLowerCase() === q) || (q.length >= 3 ? allCustomerMaster.find(c => c.nama.toLowerCase().includes(q)) : null);
       if (matched) {
         if (matched.alamat) document.getElementById('doAlamat').value = matched.alamat;
         if (matched.sharelock_gps) document.getElementById('doSharelockGps').value = matched.sharelock_gps;
+        if (st) st.innerText = `Terhubung ke Master Customer: ${matched.nama}`;
+      } else if (st) {
+        st.innerText = 'Database toko siap (alamat & sharelock GPS otomatis terisi saat nama toko dipilih).';
       }
     }
 
@@ -1607,15 +1137,9 @@
 
     function resolveFleetFuelInfo(armadaStr) {
       const s = String(armadaStr || '').toLowerCase();
-      if (s.includes('l300') || s.includes('blind van') || s.includes('grand max')) return { ratio: 12, label: 'L300 • 12 km/L', name: armadaStr || 'L300' };
-      if (s.includes('cdd') || s.includes('double')) return { ratio: 7, label: 'CDD CANTER • 7 km/L', name: armadaStr || 'CDD CANTER' };
-      return { ratio: 9, label: `${armadaStr || 'CDE'} • 9 km/L`, name: armadaStr || 'CDE' };
-    }
-
-    function estimateOrderLegKm(o) {
-      if (Number(o.jarak_leg_km) > 0) return Number(o.jarak_leg_km);
-      if (hasValidCoords(o.lat_toko, o.lng_toko)) return Number((haversineKm(warehouseCoords.lat, warehouseCoords.lng, o.lat_toko, o.lng_toko) * 1.3).toFixed(2));
-      return 0;
+      if (s.includes('l300') || s.includes('blind van') || s.includes('grand max')) return { ratio: 12, label: 'L300 • 12 km/L' };
+      if (s.includes('cdd') || s.includes('double')) return { ratio: 7, label: 'CDD CANTER • 7 km/L' };
+      return { ratio: 9, label: `${armadaStr || 'CDE'} • 9 km/L` };
     }
 
     function formatJabatanDisplay(v) {
@@ -1632,11 +1156,8 @@
       const cleanJabatan = formatJabatanDisplay(jabatanOrRole);
       const greeting = `Hello, ${cleanNama}`;
       ['navGreetingText', 'heroGreetingText', 'custGreetingText'].forEach(id => { const el = document.getElementById(id); if (el) el.innerText = greeting; });
-      if (document.getElementById('navJabatanBadge')) document.getElementById('navJabatanBadge').innerText = cleanJabatan;
-      if (document.getElementById('heroJabatanBadge')) document.getElementById('heroJabatanBadge').innerText = cleanJabatan;
+      ['navJabatanBadge', 'heroJabatanBadge', 'drvJabatanBadge', 'custJabatanBadge'].forEach(id => { const el = document.getElementById(id); if (el) el.innerText = cleanJabatan; });
       if (document.getElementById('drvGreeting')) document.getElementById('drvGreeting').innerText = cleanNama;
-      if (document.getElementById('drvJabatanBadge')) document.getElementById('drvJabatanBadge').innerText = cleanJabatan;
-      if (document.getElementById('custJabatanBadge')) document.getElementById('custJabatanBadge').innerText = cleanJabatan;
     }
 
     function normalizeOrderStatus(st) {
@@ -1656,7 +1177,7 @@
     }
 
     function formatRupiah(n) { return 'Rp ' + (Number(n) || 0).toLocaleString('id-ID'); }
-    function computeRatioPct(muatan, ongkir) { const m = Number(muatan) || 0, o = Number(ongkir) || 0; return m <= 0 ? (o > 0 ? 999.99 : 0) : Number(((o / m) * 100).toFixed(2)); }
+    function computeRatioPct(m, o) { const mu = Number(m) || 0, on = Number(o) || 0; return mu <= 0 ? (on > 0 ? 999.99 : 0) : Number(((on / mu) * 100).toFixed(2)); }
 
     function updateShippingPolicyUI() {
       const muatan = Number(document.getElementById('doTotalPrice').value) || 0;
@@ -1674,13 +1195,21 @@
     function syncKasusKhususInput() { document.getElementById('doAlasanKhususManual').classList.toggle('d-none', document.getElementById('doAlasanKhususPreset').value !== 'CUSTOM'); }
     function getKasusKhususReasonValue() { const p = document.getElementById('doAlasanKhususPreset').value; return p === 'CUSTOM' ? document.getElementById('doAlasanKhususManual').value.trim() : p.trim(); }
     function parseOrderDate(s) { const m = String(s || '').match(/(\d{4})-(\d{2})-(\d{2})/); return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null; }
-    function isDateInPeriod(s, a, p) { const d = parseOrderDate(s); if (!d) return true; const anc = parseOrderDate(a) || new Date(); if (p === 'DAILY') return d.toDateString() === anc.toDateString(); if (p === 'MONTHLY') return d.getFullYear() === anc.getFullYear() && d.getMonth() === anc.getMonth(); return true; }
+
+    function isDateInPeriod(s, anchor, period) {
+      const d = parseOrderDate(s); if (!d) return true;
+      const anc = parseOrderDate(anchor) || new Date();
+      if (period === 'DAILY') return d.toDateString() === anc.toDateString();
+      if (period === 'MONTHLY') return d.getFullYear() === anc.getFullYear() && d.getMonth() === anc.getMonth();
+      const diffDays = Math.abs((anc - d) / 86400000);
+      return diffDays <= 7;
+    }
 
     function showLoader(msg) { document.getElementById('loaderText').innerText = msg || 'Memproses...'; document.getElementById('loader').classList.remove('d-none'); }
     function hideLoader() { document.getElementById('loader').classList.add('d-none'); }
 
     function getSavedAuth() { if (activeAuthPayload) return activeAuthPayload; try { const raw = sessionStorage.getItem(MANUAL_AUTH_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
-    function setAuthSession(payload) { activeAuthPayload = payload; try { if (payload && payload.email) sessionStorage.setItem(MANUAL_AUTH_KEY, JSON.stringify({ email: payload.email })); } catch (e) {} }
+    function setAuthSession(p) { activeAuthPayload = p; try { if (p && p.email) sessionStorage.setItem(MANUAL_AUTH_KEY, JSON.stringify({ email: p.email })); } catch (e) {} }
     function logoutUser() { activeAuthPayload = null; try { sessionStorage.removeItem(MANUAL_AUTH_KEY); } catch (e) {} ['viewAdmin', 'viewDriver', 'viewCustomer'].forEach(id => document.getElementById(id).classList.add('d-none')); document.getElementById('viewDriverLogin').classList.remove('d-none'); document.getElementById('btnLogout').classList.add('d-none'); }
 
     function handleManualLogin(e) {
@@ -1723,9 +1252,51 @@
         .withFailureHandler(() => { hideLoader(); document.getElementById('viewDriverLogin').classList.remove('d-none'); });
     }
 
-    function initAdminMap() { if (adminMap) return setTimeout(() => adminMap.invalidateSize(), 60); adminMap = L.map('mapAdmin').setView([warehouseCoords.lat, warehouseCoords.lng], 12); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(adminMap); routeLayerGroup = L.layerGroup().addTo(adminMap); storeLayerGroup = L.layerGroup().addTo(adminMap); reportLayerGroup = L.layerGroup().addTo(adminMap); optimalRouteLayerGroup = L.layerGroup().addTo(adminMap); warehouseLayerGroup = L.layerGroup().addTo(adminMap); markerGroup = L.layerGroup().addTo(adminMap); }
-    function initDriverMap() { if (driverMap) return setTimeout(() => driverMap.invalidateSize(), 60); driverMap = L.map('mapDriver').setView([warehouseCoords.lat, warehouseCoords.lng], 12); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(driverMap); driverWarehouseLayerGroup = L.layerGroup().addTo(driverMap); driverStoreLayerGroup = L.layerGroup().addTo(driverMap); driverOptimalRouteLayerGroup = L.layerGroup().addTo(driverMap); }
-    function initCustomerMap() { if (customerMap) return setTimeout(() => customerMap.invalidateSize(), 60); customerMap = L.map('mapCustomer').setView([warehouseCoords.lat, warehouseCoords.lng], 12); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(customerMap); customerLayerGroup = L.layerGroup().addTo(customerMap); }
+    function initAdminMap() {
+      if (adminMap) return setTimeout(() => adminMap.invalidateSize(), 60);
+      adminMap = L.map('mapAdmin').setView([warehouseCoords.lat, warehouseCoords.lng], 12);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(adminMap);
+      routeLayerGroup = L.layerGroup().addTo(adminMap);
+      storeLayerGroup = L.layerGroup().addTo(adminMap);
+      reportLayerGroup = L.layerGroup().addTo(adminMap);
+      optimalRouteLayerGroup = L.layerGroup().addTo(adminMap);
+      warehouseLayerGroup = L.layerGroup().addTo(adminMap);
+      markerGroup = L.layerGroup().addTo(adminMap);
+    }
+
+    function initDriverMap() {
+      if (driverMap) return setTimeout(() => driverMap.invalidateSize(), 60);
+      driverMap = L.map('mapDriver').setView([warehouseCoords.lat, warehouseCoords.lng], 12);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(driverMap);
+      driverWarehouseLayerGroup = L.layerGroup().addTo(driverMap);
+      driverStoreLayerGroup = L.layerGroup().addTo(driverMap);
+      driverOptimalRouteLayerGroup = L.layerGroup().addTo(driverMap);
+    }
+
+    function initCustomerMap() {
+      if (customerMap) return setTimeout(() => customerMap.invalidateSize(), 60);
+      customerMap = L.map('mapCustomer').setView([warehouseCoords.lat, warehouseCoords.lng], 12);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(customerMap);
+      customerLayerGroup = L.layerGroup().addTo(customerMap);
+    }
+
+    function renderAdminDriverKpiTable(list) {
+      const tbody = document.getElementById('adminDriverKpiTable');
+      const badge = document.getElementById('admKpiDriverCount');
+      const rows = Array.isArray(list) ? list : [];
+      if (badge) badge.innerText = `${rows.length} Supir`;
+      if (!rows.length) { tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-2">Belum ada data KPI supir.</td></tr>'; return; }
+      tbody.innerHTML = rows.map(r => `<tr>
+        <td><strong>${escapeHtml(r.nama || r.email)}</strong></td>
+        <td class="text-center">${Number(r.totalDO || 0)}</td>
+        <td class="text-center"><span class="badge bg-success">${Number(r.terkirim || 0)}</span></td>
+        <td class="text-center"><span class="badge bg-danger">${Number(r.gagal || 0)}</span></td>
+        <td class="text-center">${Number(r.otifPct || 0).toFixed(1)}%</td>
+        <td class="text-center">${r.avgRating ? `⭐ ${Number(r.avgRating).toFixed(1)}/5` : '-'}</td>
+        <td class="text-center">${Number(r.completedTrips || 0)}</td>
+        <td class="text-end">${Number(r.totalKm || 0).toFixed(2)} km</td>
+      </tr>`).join('');
+    }
 
     function loadAdminData() {
       showLoader('Memuat data monitoring TMS...');
@@ -1735,6 +1306,14 @@
         .withSuccessHandler(data => {
           hideLoader();
           if (!data) return;
+          if (data.warehouse && hasValidCoords(data.warehouse.lat, data.warehouse.lng)) {
+            warehouseCoords = { name: data.warehouse.name || 'Depo Importa Cirebon', lat: Number(data.warehouse.lat), lng: Number(data.warehouse.lng) };
+          }
+          if (data.backendLinks) {
+            const sh = document.getElementById('btnBackendSheet'), dr = document.getElementById('btnBackendDrive');
+            if (sh && data.backendLinks.spreadsheetUrl) { sh.href = data.backendLinks.spreadsheetUrl; sh.classList.remove('d-none'); }
+            if (dr && data.backendLinks.driveFolderUrl) { dr.href = data.backendLinks.driveFolderUrl; dr.classList.remove('d-none'); }
+          }
           const rawOrders = data.orders || [];
           document.getElementById('admTotalDO').innerText = rawOrders.length;
           document.getElementById('admMenungguKirim').innerText = rawOrders.filter(o => normalizeOrderStatus(o.status) === 'MENUNGGU_KIRIM').length;
@@ -1745,16 +1324,19 @@
           allDriversList = data.drivers || [];
           const opts = '<option value="">-- Pilih Supir --</option>' + allDriversList.map(d => `<option value="${escapeHtml(d.email)}">${escapeHtml(d.nama)} (${escapeHtml(d.email)})</option>`).join('');
           document.getElementById('doSupirSelect').innerHTML = opts;
+          document.getElementById('resendSupirSelect').innerHTML = opts;
           const filterOpts = '<option value="ALL">Semua Supir</option>' + allDriversList.map(d => `<option value="${escapeHtml(d.email)}">${escapeHtml(d.nama)}</option>`).join('');
           document.getElementById('summaryDriverFilter').innerHTML = filterOpts;
           document.getElementById('mapDriverSelect').innerHTML = filterOpts;
 
           allAdminOrders = rawOrders.map(enrichOrderWithCoords);
+          latestGpsPositions = data.gpsPositions || [];
           populateCustomerMasterList(data.customers || []);
           applyWmsHandoffParamsToForm(false);
           renderAdminDriverKpiTable(data.driverKpi || []);
           renderDriverSummary();
           renderAdminOrderTable();
+          loadMapRouteHistory();
           try { loadWmsHandoffQueueUI(); } catch (e) {}
         })
         .withFailureHandler(err => { hideLoader(); alert('Gagal memuat data admin: ' + err.message); });
@@ -1786,55 +1368,536 @@
         email_supir: document.getElementById('doSupirSelect').value
       };
       tmsBackend.createDO(payload, getSavedAuth())
-        .withSuccessHandler(res => { hideLoader(); isRequestBusy = false; alert(res.message); document.getElementById('formCreateDO').reset(); updateShippingPolicyUI(); loadAdminData(); })
+        .withSuccessHandler(res => {
+          hideLoader(); isRequestBusy = false;
+          alert(res.message);
+          document.getElementById('formCreateDO').reset();
+          document.getElementById('formCreateDO').dataset.wmsMenu = 'WMS_CHECKOUT';
+          clearHandoffQueryParams();
+          updateShippingPolicyUI();
+          loadAdminData();
+        })
         .withFailureHandler(err => { hideLoader(); isRequestBusy = false; alert('Gagal: ' + err.message); });
     }
 
-    function setOrderFilter(f) { currentOrderFilter = f; renderAdminOrderTable(); }
+    function setOrderFilter(f) {
+      currentOrderFilter = f;
+      document.querySelectorAll('#viewAdmin .filter-card').forEach(el => el.classList.remove('is-active'));
+      const map = { ALL: 'cardFilterAll', MENUNGGU_KIRIM: 'cardFilterMenunggu', PROSES_KIRIM: 'cardFilterProses', TIDAK_TERKIRIM: 'cardFilterGagal', TERKIRIM: 'cardFilterDone' };
+      if (map[f]) document.getElementById(map[f])?.classList.add('is-active');
+      document.getElementById('activeFilterLabel').innerText = 'Filter: ' + f;
+      renderAdminOrderTable();
+    }
+
     function matchesOrderFilter(st, f) { return f === 'ALL' || normalizeOrderStatus(st) === f; }
+
     function renderAdminOrderTable() {
       const s = document.getElementById('monStartDate')?.value || '', e = document.getElementById('monEndDate')?.value || '';
+      document.getElementById('monDateRangeInfo').innerText = `Rentang tanggal: ${s || 'Awal'} s/d ${e || 'Akhir'}`;
       const list = allAdminOrders.filter(o => matchesOrderFilter(o.status, currentOrderFilter) && matchesMonitoringDateRange(o, s, e));
-      document.getElementById('admOrderTable').innerHTML = list.length ? list.map(o => `<tr><td><b>${escapeHtml(o.id)}</b><br><small>${escapeHtml(o.no_so)}</small></td><td><b>${escapeHtml(o.customer)}</b><br><small>${escapeHtml(o.alamat)}</small></td><td>${escapeHtml(o.armada)}<br><small>${escapeHtml(o.email_supir)}</small></td><td>${getStatusBadgeHtml(o.status)}</td><td>${hasValidCoords(o.lat_toko, o.lng_toko) ? `${Number(o.lat_toko).toFixed(4)}, ${Number(o.lng_toko).toFixed(4)}` : '-'}</td></tr>`).join('') : '<tr><td colspan="5" class="text-center text-muted py-3">Tidak ada DO.</td></tr>';
+      document.getElementById('admOrderTable').innerHTML = list.length ? list.map(o => {
+        const st = normalizeOrderStatus(o.status);
+        const fotos = (o.foto_urls || []).map(u => sanitizeUrl(u)).filter(Boolean).map((u, idx) => `<a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">Foto ${idx + 1}</a>`).join(', ');
+        const actionBtn = st === 'TIDAK_TERKIRIM'
+          ? `<div class="mt-1 d-flex gap-1 flex-wrap"><button type="button" class="btn btn-xs btn-outline-primary py-0 px-1" onclick="openResendModalForId('${escapeHtml(o.id)}')">Kirim Ulang</button><button type="button" class="btn btn-xs btn-outline-danger py-0 px-1" onclick="openDeleteModalForId('${escapeHtml(o.id)}')">Hapus</button></div>`
+          : '';
+        return `<tr>
+          <td><b>${escapeHtml(o.id)}</b><br><small>${escapeHtml(o.no_so)}</small><br><small class="text-muted">${escapeHtml(o.tanggal)}</small></td>
+          <td><b>${escapeHtml(o.customer)}</b><br><small>${escapeHtml(o.alamat)}</small></td>
+          <td>${escapeHtml(o.armada)}<br><small>${escapeHtml(o.email_supir)}</small><br><small class="fw-semibold">${formatRupiah(o.total_price)} / ${formatRupiah(o.biaya_pengiriman)}</small></td>
+          <td>${getStatusBadgeHtml(st)}${actionBtn}</td>
+          <td>${hasValidCoords(o.lat_toko, o.lng_toko) ? `${Number(o.lat_toko).toFixed(4)}, ${Number(o.lng_toko).toFixed(4)}` : '-'}<br><small>${fotos || '-'}</small></td>
+        </tr>`;
+      }).join('') : '<tr><td colspan="5" class="text-center text-muted py-3">Tidak ada DO.</td></tr>';
     }
+
     function renderDriverSummary() {
       const anchor = document.getElementById('summaryAnchorDate')?.value || '';
       const supir = document.getElementById('summaryDriverFilter')?.value || 'ALL';
+      const periodLabel = currentSummaryPeriod === 'DAILY' ? 'Harian' : (currentSummaryPeriod === 'MONTHLY' ? 'Bulanan' : 'Mingguan');
+      document.getElementById('summaryPeriodDesc').innerText = `Periode: ${periodLabel}`;
+
       const filtered = allAdminOrders.filter(o => isDateInPeriod(o.tanggal, anchor, currentSummaryPeriod) && (supir === 'ALL' || o.email_supir === supir));
       latestSummaryDetailRows = filtered;
       document.getElementById('summaryDetailCount').innerText = `${filtered.length} Item SO`;
-      document.getElementById('driverSummaryDetailTable').innerHTML = filtered.map(o => `<tr><td>${escapeHtml(o.id)}</td><td>${escapeHtml(o.customer)}</td><td>${escapeHtml(o.no_so)}</td><td>${escapeHtml(o.email_supir)}</td><td class="text-end">${formatRupiah(o.total_price)}</td><td>${getStatusBadgeHtml(o.status)}</td></tr>`).join('');
+
+      const groups = {};
+      filtered.forEach(o => {
+        const key = o.email_supir || '-';
+        if (!groups[key]) groups[key] = { email: key, armada: o.armada || '-', nilai: 0, ongkir: 0, dibawa: 0, terkirim: 0, gagal: 0, km: 0, nilaiOk: 0, nilaiFail: 0 };
+        const g = groups[key];
+        const val = Number(o.total_price) || 0, ong = Number(o.biaya_pengiriman) || 0;
+        g.nilai += val; g.ongkir += ong; g.dibawa++;
+        const st = normalizeOrderStatus(o.status);
+        if (st === 'TERKIRIM') { g.terkirim++; g.nilaiOk += val; }
+        else if (st === 'TIDAK_TERKIRIM') { g.gagal++; g.nilaiFail += val; }
+        if (hasValidCoords(o.lat_toko, o.lng_toko)) g.km += haversineKm(warehouseCoords.lat, warehouseCoords.lng, o.lat_toko, o.lng_toko) * 1.3;
+      });
+
+      const rows = Object.values(groups);
+      latestSummaryRows = rows;
+      let totNilai = 0, totOngkir = 0, totDibawa = 0, totOk = 0, totFail = 0, totKm = 0, totLiter = 0, totSolar = 0;
+
+      document.getElementById('driverSummaryTable').innerHTML = rows.length ? rows.map(g => {
+        const fuel = resolveFleetFuelInfo(g.armada);
+        const km = Number(g.km.toFixed(2));
+        const liter = Number((km / fuel.ratio).toFixed(2));
+        const solar = Math.round(liter * BIO_SOLAR_PRICE);
+        const pct = computeRatioPct(g.nilai, g.ongkir);
+        totNilai += g.nilai; totOngkir += g.ongkir; totDibawa += g.dibawa; totOk += g.terkirim; totFail += g.gagal; totKm += km; totLiter += liter; totSolar += solar;
+        return `<tr>
+          <td><b>${escapeHtml(g.email)}</b><br><small class="text-muted">${escapeHtml(g.armada)}</small></td>
+          <td class="text-end">${formatRupiah(g.nilai)}</td>
+          <td class="text-end">${formatRupiah(g.ongkir)} <small>(${pct.toFixed(2)}%)</small></td>
+          <td class="text-center">${g.dibawa}</td>
+          <td class="text-center text-success fw-bold">${g.terkirim}</td>
+          <td class="text-center text-danger fw-bold">${g.gagal}</td>
+          <td class="text-end">${km.toFixed(2)} km • ${liter.toFixed(2)} L<br><small>${formatRupiah(solar)}</small></td>
+          <td class="text-end"><span class="text-success">${formatRupiah(g.nilaiOk)}</span> / <span class="text-danger">${formatRupiah(g.nilaiFail)}</span></td>
+        </tr>`;
+      }).join('') : '<tr><td colspan="8" class="text-center text-muted py-2">Tidak ada data summary.</td></tr>';
+
+      document.getElementById('sumTotalNilai').innerText = formatRupiah(totNilai);
+      document.getElementById('sumTotalOngkir').innerText = formatRupiah(totOngkir);
+      document.getElementById('sumAvgRasio').innerText = `${computeRatioPct(totNilai, totOngkir).toFixed(2)}%`;
+      document.getElementById('sumTotalDibawa').innerText = `${totDibawa} DO`;
+      document.getElementById('sumTotalTerkirim').innerText = `${totOk} DO`;
+      document.getElementById('sumTotalGagal').innerText = `${totFail} DO`;
+      document.getElementById('sumTotalKm').innerText = `${totKm.toFixed(2)} km`;
+      document.getElementById('sumTotalLiter').innerText = `${totLiter.toFixed(2)} L`;
+      document.getElementById('sumTotalBiayaSolar').innerText = formatRupiah(totSolar);
+
+      document.getElementById('driverSummaryDetailTable').innerHTML = filtered.map(o => `<tr>
+        <td>${escapeHtml(o.id)}<br><small class="text-muted">${escapeHtml(o.tanggal)}</small></td>
+        <td>${escapeHtml(o.customer)}</td><td>${escapeHtml(o.no_so)}</td><td>${escapeHtml(o.email_supir)}</td>
+        <td class="text-end">${formatRupiah(o.total_price)}</td><td>${getStatusBadgeHtml(o.status)}</td>
+      </tr>`).join('');
     }
-    function setSummaryPeriod(p) { currentSummaryPeriod = p; renderDriverSummary(); }
-    function exportSummaryCSV() { alert('Export CSV siap.'); }
+
+    function setSummaryPeriod(p) {
+      currentSummaryPeriod = p;
+      ['DAILY', 'WEEKLY', 'MONTHLY'].forEach(k => {
+        const btn = document.getElementById('btnPeriod' + k[0] + k.slice(1).toLowerCase());
+        if (btn) btn.className = 'btn ' + (k === p ? 'btn-primary active' : 'btn-outline-primary');
+      });
+      renderDriverSummary();
+    }
+
+    function exportSummaryCSV() {
+      const lines = ['ID_DO,TANGGAL,CUSTOMER,NO_SO,SUPIR,TOTAL_PRICE,STATUS'];
+      (latestSummaryDetailRows || []).forEach(o => lines.push([o.id, o.tanggal, o.customer, o.no_so, o.email_supir, o.total_price, o.status].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')));
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'summary_tms.csv'; a.click();
+    }
+
     function exportSummaryPDF() { window.print(); }
-    function loadMapRouteHistory() {}
-    function renderMapLayers() {}
-    function calculateEfficientStoreRoute() {}
-    function clearOptimalRoute() {}
-    function openResendPickerModal() { resendModal.show(); }
-    function syncResendFields() {}
-    function submitResendDO() { resendModal.hide(); }
-    function syncDeleteReasonInput() {}
-    function submitDeleteDO() { deleteModal.hide(); }
-    function startDriverGpsTracking() {}
-    function setDriverOrderFilter(f) { currentDriverFilter = f; renderDriverOrderList(); }
-    function renderDriverOrderList() {}
-    function loadDriverData() {}
-    function openStartModal() { startModal.show(); }
-    function openFinishModal() { finishModal.show(); }
-    function submitStartTrip() { startModal.hide(); }
-    function handleArrivedAtDO() {}
-    function submitFinishTrip() { finishModal.hide(); }
-    function openCompleteModal(id) { document.getElementById('modalDoId').value = id; completeModal.show(); }
-    function submitCompleteDO() { completeModal.hide(); }
-    function openUndeliveredModal(id) { document.getElementById('failDoId').value = id; failModal.show(); }
-    function submitUndeliveredDO() { failModal.hide(); }
-    function handleCustomerOrderSelectionChange() {}
-    function setCustomerOrderFilter(f) { currentCustomerFilter = f; }
-    function loadCustomerData() {}
-    function submitCustomerConfirmOrder() { customerConfirmModal.hide(); }
-    function handlePhotoInput() {}
+
+    // ================= MAP & ROUTE =================
+    function loadMapRouteHistory() {
+      if (!adminMap) return;
+      const driver = document.getElementById('mapDriverSelect')?.value || 'ALL';
+      const tanggal = document.getElementById('mapDateFilter')?.value || '';
+      tmsBackend.getDriverGpsRouteHistory({ email_supir: driver, tanggal }, getSavedAuth())
+        .withSuccessHandler(res => {
+          latestRouteTracks = (res && res.tracks) || [];
+          latestReportPoints = (res && res.reportPoints) || [];
+          const sum = (res && res.overallSummary) || { totalKm: 0, durationMin: 0, avgSpeedKmh: DEFAULT_AVG_SPEED_KMH, totalLiters: 0, totalFuelCost: 0 };
+          document.getElementById('mapTotalKmText').innerText = `${Number(sum.totalKm || 0).toFixed(2)} km`;
+          document.getElementById('mapTotalFuelLiterText').innerText = `${Number(sum.totalLiters || 0).toFixed(2)} Liter`;
+          document.getElementById('mapTotalFuelCostText').innerText = formatRupiah(sum.totalFuelCost || 0);
+          document.getElementById('mapDurationText').innerText = `${Number(sum.durationMin || 0)} menit`;
+          document.getElementById('mapAvgSpeedText').innerText = `${Number(sum.avgSpeedKmh || DEFAULT_AVG_SPEED_KMH).toFixed(1)} km/jam`;
+          renderMapLayers();
+        })
+        .withFailureHandler(() => renderMapLayers());
+    }
+
+    function renderMapLayers() {
+      if (!adminMap) return;
+      [routeLayerGroup, storeLayerGroup, reportLayerGroup, warehouseLayerGroup, markerGroup].forEach(g => g && g.clearLayers());
+
+      L.circleMarker([warehouseCoords.lat, warehouseCoords.lng], { radius: 9, color: '#0f172a', fillColor: '#0f172a', fillOpacity: 0.9 })
+        .bindPopup(`<b>🏭 ${escapeHtml(warehouseCoords.name)}</b>`).addTo(warehouseLayerGroup);
+
+      let routePts = 0, storePts = 0, reportPts = 0;
+      const bounds = [[warehouseCoords.lat, warehouseCoords.lng]];
+
+      if (document.getElementById('toggleRouteLine')?.checked) {
+        latestRouteTracks.forEach((tr, idx) => {
+          const coords = Array.isArray(tr.snappedLatLngs) && tr.snappedLatLngs.length ? tr.snappedLatLngs : (tr.points || []).map(p => [p.lat, p.lng]);
+          if (coords.length >= 2) {
+            L.polyline(coords, { color: ROUTE_PALETTE[idx % ROUTE_PALETTE.length], weight: 4, opacity: 0.85 }).addTo(routeLayerGroup);
+            routePts += coords.length;
+            coords.forEach(c => bounds.push(c));
+          }
+        });
+      }
+
+      if (document.getElementById('toggleStoreMarkers')?.checked) {
+        allAdminOrders.forEach(o => {
+          if (!hasValidCoords(o.lat_toko, o.lng_toko)) return;
+          L.circleMarker([o.lat_toko, o.lng_toko], { radius: 7, color: '#b45309', fillColor: '#f59e0b', fillOpacity: 0.9 })
+            .bindPopup(`<b>${escapeHtml(o.customer)}</b><br>${escapeHtml(o.id)}`).addTo(storeLayerGroup);
+          storePts++; bounds.push([o.lat_toko, o.lng_toko]);
+        });
+      }
+
+      if (document.getElementById('toggleReportMarkers')?.checked) {
+        latestReportPoints.forEach(p => {
+          L.circleMarker([p.lat, p.lng], { radius: 6, color: '#15803d', fillColor: '#16a34a', fillOpacity: 0.9 })
+            .bindPopup(`<b>${escapeHtml(p.nama)}</b><br>${escapeHtml(p.aktivitas)}`).addTo(reportLayerGroup);
+          reportPts++;
+        });
+      }
+
+      latestGpsPositions.forEach(g => {
+        if (!hasValidCoords(g.lat, g.lng)) return;
+        L.circleMarker([g.lat, g.lng], { radius: 8, color: '#991b1b', fillColor: '#dc2626', fillOpacity: 0.95 })
+          .bindPopup(`<b>🚚 ${escapeHtml(g.nama)}</b><br>${escapeHtml(g.timestamp)}`).addTo(markerGroup);
+      });
+
+      document.getElementById('mapPointsCounter').innerText = `${routePts} titik rute • ${storePts} titik toko • ${reportPts} titik laporan`;
+      if (bounds.length > 1) adminMap.fitBounds(bounds, { padding: [24, 24] });
+    }
+
+    function calculateEfficientStoreRoute() {
+      const stores = allAdminOrders.filter(o => hasValidCoords(o.lat_toko, o.lng_toko)).map(o => ({ id_do: o.id, no_so: o.no_so, customer: o.customer, alamat: o.alamat, lat: Number(o.lat_toko), lng: Number(o.lng_toko) }));
+      if (!stores.length) return alert('Belum ada titik GPS toko valid.');
+      const fallback = buildLocalOptimalRouteFallback(warehouseCoords.lat, warehouseCoords.lng, stores);
+      latestOptimalRouteData = fallback;
+      drawOptimalRouteOnAdminMap(fallback);
+    }
+
+    function drawOptimalRouteOnAdminMap(routeData) {
+      if (!adminMap || !optimalRouteLayerGroup) return;
+      optimalRouteLayerGroup.clearLayers();
+      const coords = routeData.routeLatLngs || [];
+      if (coords.length >= 2) L.polyline(coords, { color: '#059669', weight: 5, dashArray: '8,6' }).addTo(optimalRouteLayerGroup);
+      document.getElementById('optimalRoutePanel').classList.remove('d-none');
+      document.getElementById('btnClearOptimalRoute').classList.remove('d-none');
+      document.getElementById('optRouteDistBadge').innerText = `${Number(routeData.totalKm || 0).toFixed(2)} km`;
+      document.getElementById('optRouteTimeBadge').innerText = `${Number(routeData.durationMin || 0)} mnt`;
+      document.getElementById('optRouteOriginText').innerText = `Start & Finish: ${warehouseCoords.name}`;
+      document.getElementById('optRouteSequenceList').innerHTML = (routeData.orderedStores || []).map(s => `<li><b>${escapeHtml(s.customer)}</b> (${escapeHtml(s.id_do)})</li>`).join('');
+    }
+
+    function clearOptimalRoute() {
+      if (optimalRouteLayerGroup) optimalRouteLayerGroup.clearLayers();
+      latestOptimalRouteData = null;
+      document.getElementById('optimalRoutePanel').classList.add('d-none');
+      document.getElementById('btnClearOptimalRoute').classList.add('d-none');
+    }
+
+    // ================= RESEND & DELETE DO =================
+    function openResendPickerModal() {
+      const failed = allAdminOrders.filter(o => normalizeOrderStatus(o.status) === 'TIDAK_TERKIRIM');
+      const sel = document.getElementById('resendDoSelect');
+      if (!failed.length) return alert('Tidak ada DO dengan status DO Tidak Terkirim.');
+      sel.innerHTML = failed.map(o => `<option value="${escapeHtml(o.id)}">${escapeHtml(o.id)} - ${escapeHtml(o.customer)}</option>`).join('');
+      syncResendFields();
+      resendModal.show();
+    }
+
+    function openResendModalForId(id) {
+      const failed = allAdminOrders.filter(o => normalizeOrderStatus(o.status) === 'TIDAK_TERKIRIM');
+      document.getElementById('resendDoSelect').innerHTML = failed.map(o => `<option value="${escapeHtml(o.id)}">${escapeHtml(o.id)} - ${escapeHtml(o.customer)}</option>`).join('');
+      document.getElementById('resendDoSelect').value = id;
+      syncResendFields();
+      resendModal.show();
+    }
+
+    function syncResendFields() {
+      const id = document.getElementById('resendDoSelect').value;
+      const o = allAdminOrders.find(x => x.id === id);
+      if (o) {
+        if (o.email_supir) document.getElementById('resendSupirSelect').value = o.email_supir;
+        if (o.armada) document.getElementById('resendArmadaSelect').value = o.armada;
+      }
+    }
+
+    function submitResendDO() {
+      const payload = {
+        id_do: document.getElementById('resendDoSelect').value,
+        email_supir: document.getElementById('resendSupirSelect').value,
+        armada: document.getElementById('resendArmadaSelect').value,
+        catatan: document.getElementById('resendCatatan').value.trim()
+      };
+      showLoader('Mengirim ulang DO...');
+      tmsBackend.resendUndeliveredDO(payload, getSavedAuth())
+        .withSuccessHandler(res => { hideLoader(); resendModal.hide(); alert(res.message); loadAdminData(); })
+        .withFailureHandler(err => { hideLoader(); alert('Gagal: ' + err.message); });
+    }
+
+    function openDeleteModalForId(id) {
+      document.getElementById('deleteDoId').value = id;
+      document.getElementById('deleteDoIdText').innerText = id;
+      document.getElementById('deleteReasonPreset').value = '';
+      document.getElementById('deleteReasonManual').value = '';
+      document.getElementById('deleteReasonManual').classList.add('d-none');
+      deleteModal.show();
+    }
+
+    function syncDeleteReasonInput() { document.getElementById('deleteReasonManual').classList.toggle('d-none', document.getElementById('deleteReasonPreset').value !== 'CUSTOM'); }
+
+    function submitDeleteDO() {
+      const id = document.getElementById('deleteDoId').value;
+      const preset = document.getElementById('deleteReasonPreset').value;
+      const reason = preset === 'CUSTOM' ? document.getElementById('deleteReasonManual').value.trim() : preset;
+      if (!reason) return alert('Wajib mengisi keterangan khusus penghapusan.');
+      showLoader('Menghapus DO...');
+      tmsBackend.deleteUndeliveredDO({ id_do: id, alasan_hapus: reason }, getSavedAuth())
+        .withSuccessHandler(res => { hideLoader(); deleteModal.hide(); alert(res.message); loadAdminData(); })
+        .withFailureHandler(err => { hideLoader(); alert('Gagal: ' + err.message); });
+    }
+
+    // ================= DRIVER FLOW =================
+    function startDriverGpsTracking() {
+      if (!navigator.geolocation) return;
+      if (gpsWatchId !== null) navigator.geolocation.clearWatch(gpsWatchId);
+      gpsWatchId = navigator.geolocation.watchPosition(pos => {
+        currentLat = pos.coords.latitude; currentLng = pos.coords.longitude;
+        document.getElementById('gpsStatusText').innerText = `📡 GPS aktif: ${currentLat.toFixed(5)}, ${currentLng.toFixed(5)}`;
+        tmsBackend.logLiveGps(currentLat, currentLng, 'Update Lokasi Otomatis', getSavedAuth()).withSuccessHandler(() => {}).withFailureHandler(() => {});
+      }, () => {
+        document.getElementById('gpsStatusText').innerText = '⚠️ GPS tidak tersedia / izin ditolak.';
+      }, { enableHighAccuracy: true, maximumAge: 15000 });
+    }
+
+    function loadDriverData() {
+      showLoader('Memuat tugas pengiriman...');
+      tmsBackend.getDriverDashboardData(getSavedAuth())
+        .withSuccessHandler(data => {
+          hideLoader();
+          if (!data) return;
+          const orders = (data.orders || []).map(enrichOrderWithCoords);
+          allDriverOrders = orders;
+          document.getElementById('drvTotalDO').innerText = orders.length;
+          document.getElementById('drvMenungguDO').innerText = orders.filter(o => normalizeOrderStatus(o.status) === 'MENUNGGU_KIRIM').length;
+          document.getElementById('drvProsesDO').innerText = orders.filter(o => normalizeOrderStatus(o.status) === 'PROSES_KIRIM').length;
+          document.getElementById('drvGagalDO').innerText = orders.filter(o => normalizeOrderStatus(o.status) === 'TIDAK_TERKIRIM').length;
+          document.getElementById('drvDoneDO').innerText = orders.filter(o => normalizeOrderStatus(o.status) === 'TERKIRIM').length;
+
+          const kpi = data.kpi || {};
+          document.getElementById('drvKpiOtif').innerText = `${Number(kpi.otifPct || 0).toFixed(1)}%`;
+          document.getElementById('drvKpiRating').innerText = kpi.avgRating ? `⭐ ${Number(kpi.avgRating).toFixed(1)}/5` : '-';
+          document.getElementById('drvKpiTrips').innerText = String(Number(kpi.completedTrips || 0));
+          document.getElementById('drvKpiKm').innerText = `${Number(kpi.totalKm || 0).toFixed(2)} km`;
+
+          const ts = data.tripStatus || {};
+          document.getElementById('tripStatusBadge').innerText = ts.active ? 'SEDANG TRIP' : 'BELUM START';
+          document.getElementById('tripStatusBadge').className = 'badge ' + (ts.active ? 'bg-success' : 'bg-secondary');
+          document.getElementById('tripSummaryInfo').innerText = ts.active ? `Start: ${ts.startTime || '-'} • ${Number(ts.cumulativeKm || 0).toFixed(2)} km` : 'Status: Siap berangkat dari gudang';
+
+          renderDriverOrderList();
+          renderDriverMapStores();
+        })
+        .withFailureHandler(err => { hideLoader(); alert('Gagal memuat data supir: ' + err.message); });
+    }
+
+    function setDriverOrderFilter(f) { currentDriverFilter = f; document.getElementById('drvActiveFilterLabel').innerText = 'Filter: ' + f; renderDriverOrderList(); }
+
+    function renderDriverOrderList() {
+      const list = allDriverOrders.filter(o => currentDriverFilter === 'ALL' || normalizeOrderStatus(o.status) === currentDriverFilter);
+      const wrap = document.getElementById('driverOrderList');
+      if (!list.length) { wrap.innerHTML = '<div class="alert alert-light border text-center small">Tidak ada DO.</div>'; return; }
+      wrap.innerHTML = list.map(o => {
+        const st = normalizeOrderStatus(o.status);
+        const btns = st !== 'TERKIRIM' ? `
+          <div class="d-flex gap-2 mt-2 flex-wrap">
+            <button type="button" class="btn btn-sm btn-outline-primary" onclick="handleArrivedAtDO('${escapeHtml(o.id)}')">📍 Sampai Tujuan</button>
+            <button type="button" class="btn btn-sm btn-success" onclick="openCompleteModal('${escapeHtml(o.id)}')">✅ Selesaikan DO</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="openUndeliveredModal('${escapeHtml(o.id)}')">❌ Tidak Terkirim</button>
+          </div>` : '';
+        return `<div class="card card-stat p-3 mb-2">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <div><b>${escapeHtml(o.id)}</b> — ${escapeHtml(o.customer)}<br><small class="text-muted">${escapeHtml(o.alamat)}</small></div>
+            ${getStatusBadgeHtml(st)}
+          </div>
+          ${btns}
+        </div>`;
+      }).join('');
+    }
+
+    function renderDriverMapStores() {
+      if (!driverMap || !driverStoreLayerGroup || !driverWarehouseLayerGroup) return;
+      driverStoreLayerGroup.clearLayers(); driverWarehouseLayerGroup.clearLayers();
+      L.circleMarker([warehouseCoords.lat, warehouseCoords.lng], { radius: 8, color: '#0f172a', fillColor: '#0f172a', fillOpacity: 0.9 }).addTo(driverWarehouseLayerGroup);
+      allDriverOrders.forEach(o => {
+        if (hasValidCoords(o.lat_toko, o.lng_toko)) L.circleMarker([o.lat_toko, o.lng_toko], { radius: 7, color: '#b45309', fillColor: '#f59e0b', fillOpacity: 0.9 }).bindPopup(`<b>${escapeHtml(o.customer)}</b>`).addTo(driverStoreLayerGroup);
+      });
+    }
+
+    function calculateDriverEfficientRoute() {
+      const stores = allDriverOrders.filter(o => hasValidCoords(o.lat_toko, o.lng_toko)).map(o => ({ id_do: o.id, customer: o.customer, lat: Number(o.lat_toko), lng: Number(o.lng_toko) }));
+      if (!stores.length) return alert('Belum ada titik GPS toko.');
+      const rt = buildLocalOptimalRouteFallback(warehouseCoords.lat, warehouseCoords.lng, stores);
+      latestDriverOptimalRouteData = rt;
+      if (driverOptimalRouteLayerGroup) { driverOptimalRouteLayerGroup.clearLayers(); L.polyline(rt.routeLatLngs, { color: '#059669', weight: 4, dashArray: '6,6' }).addTo(driverOptimalRouteLayerGroup); }
+      document.getElementById('drvOptimalRoutePanel').classList.remove('d-none');
+      document.getElementById('btnClearDriverRoute').classList.remove('d-none');
+      document.getElementById('drvOptRouteDistBadge').innerText = `${rt.totalKm.toFixed(2)} km`;
+      document.getElementById('drvOptRouteTimeBadge').innerText = `${rt.durationMin} mnt`;
+      document.getElementById('drvOptRouteOriginText').innerText = `Gudang: ${warehouseCoords.name}`;
+      document.getElementById('drvOptRouteSequenceList').innerHTML = rt.orderedStores.map(s => `<li>${escapeHtml(s.customer)} (${escapeHtml(s.id_do)})</li>`).join('');
+    }
+
+    function clearDriverOptimalRoute() {
+      if (driverOptimalRouteLayerGroup) driverOptimalRouteLayerGroup.clearLayers();
+      latestDriverOptimalRouteData = null;
+      document.getElementById('drvOptimalRoutePanel').classList.add('d-none');
+      document.getElementById('btnClearDriverRoute').classList.add('d-none');
+    }
+
+    function openStartModal() { startPhotos = []; document.getElementById('startPhotoPreview').innerHTML = ''; startModal.show(); }
+    function openFinishModal() { finishPhotos = []; document.getElementById('finishPhotoPreview').innerHTML = ''; finishModal.show(); }
+    function openCompleteModal(id) { processedPhotos = []; document.getElementById('modalDoId').value = id; document.getElementById('modalDoIdText').innerText = id; document.getElementById('photoPreviewContainer').innerHTML = ''; completeModal.show(); }
+    function openUndeliveredModal(id) { failPhotos = []; document.getElementById('failDoId').value = id; document.getElementById('failDoIdText').innerText = id; document.getElementById('failPhotoPreview').innerHTML = ''; failModal.show(); }
+
+    function handlePhotoInput(e, mode) {
+      const files = Array.from((e && e.target && e.target.files) || []).slice(0, 5);
+      const targetArr = mode === 'start' ? startPhotos : mode === 'finish' ? finishPhotos : mode === 'fail' ? failPhotos : customerPhotos;
+      const previewId = mode === 'start' ? 'startPhotoPreview' : mode === 'finish' ? 'finishPhotoPreview' : mode === 'fail' ? 'failPhotoPreview' : mode === 'customer' ? 'custPhotoPreview' : 'photoPreviewContainer';
+      const arr = mode === 'complete' ? processedPhotos : targetArr;
+      arr.length = 0;
+      const prev = document.getElementById(previewId);
+      prev.innerHTML = '';
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const scale = Math.min(1, 1024 / Math.max(img.width, img.height));
+            canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+            arr.push({ dataUrl });
+            prev.innerHTML += `<img src="${dataUrl}" class="photo-preview">`;
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function submitStartTrip() {
+      showLoader('Mencatat START trip...');
+      tmsBackend.startWarehouseTrip({ lat: currentLat, lng: currentLng, photos: startPhotos }, getSavedAuth())
+        .withSuccessHandler(res => { hideLoader(); startModal.hide(); alert(res.message); loadDriverData(); })
+        .withFailureHandler(err => { hideLoader(); alert('Gagal: ' + err.message); });
+    }
+
+    function handleArrivedAtDO(idDo) {
+      showLoader('Mencatat tiba di tujuan...');
+      tmsBackend.markArrivedAtDO({ id_do: idDo, lat: currentLat, lng: currentLng }, getSavedAuth())
+        .withSuccessHandler(res => { hideLoader(); alert(res.message); loadDriverData(); })
+        .withFailureHandler(err => { hideLoader(); alert('Gagal: ' + err.message); });
+    }
+
+    function submitFinishTrip() {
+      if (!finishPhotos.length) return alert('Wajib lampirkan 1–5 foto FINISH.');
+      showLoader('Menyelesaikan trip...');
+      tmsBackend.finishWarehouseTrip({ lat: currentLat, lng: currentLng, keterangan: document.getElementById('finishKeterangan').value.trim(), photos: finishPhotos }, getSavedAuth())
+        .withSuccessHandler(res => { hideLoader(); finishModal.hide(); alert(res.message); loadDriverData(); })
+        .withFailureHandler(err => { hideLoader(); alert('Gagal: ' + err.message); });
+    }
+
+    function submitCompleteDO() {
+      const idDo = document.getElementById('modalDoId').value;
+      const ket = document.getElementById('modalKeterangan').value.trim();
+      if (!ket || !processedPhotos.length) return alert('Keterangan dan 1–5 foto wajib diisi.');
+      showLoader('Mengirim bukti DO...');
+      tmsBackend.completeDeliveryOrder({ id_do: idDo, keterangan: ket, lat: currentLat, lng: currentLng, photos: processedPhotos }, getSavedAuth())
+        .withSuccessHandler(res => { hideLoader(); completeModal.hide(); alert(res.message); loadDriverData(); })
+        .withFailureHandler(err => { hideLoader(); alert('Gagal: ' + err.message); });
+    }
+
+    function submitUndeliveredDO() {
+      const idDo = document.getElementById('failDoId').value;
+      const ket = document.getElementById('failKeterangan').value.trim();
+      if (!ket || !failPhotos.length) return alert('Alasan dan 1–5 foto wajib diisi.');
+      showLoader('Menandai DO tidak terkirim...');
+      tmsBackend.markUndeliveredDO({ id_do: idDo, keterangan: ket, lat: currentLat, lng: currentLng, photos: failPhotos }, getSavedAuth())
+        .withSuccessHandler(res => { hideLoader(); failModal.hide(); alert(res.message); loadDriverData(); })
+        .withFailureHandler(err => { hideLoader(); alert('Gagal: ' + err.message); });
+    }
+
+    // ================= CUSTOMER FLOW =================
+    function loadCustomerData() {
+      showLoader('Memuat pesanan Anda...');
+      tmsBackend.getCustomerDashboardData(getSavedAuth())
+        .withSuccessHandler(data => {
+          hideLoader();
+          if (!data) return;
+          allCustomerOrders = data.orders || [];
+          const st = data.stats || {};
+          document.getElementById('custTotalDO').innerText = st.total || 0;
+          document.getElementById('custMenungguDO').innerText = st.menungguKirim || 0;
+          document.getElementById('custProsesDO').innerText = st.prosesKirim || 0;
+          document.getElementById('custGagalDO').innerText = st.tidakTerkirim || 0;
+          document.getElementById('custDoneDO').innerText = st.terkirim || 0;
+
+          const sel = document.getElementById('customerActiveOrderSelect');
+          sel.innerHTML = '<option value="">-- Pilih DO --</option>' + allCustomerOrders.map(o => `<option value="${escapeHtml(o.id)}">${escapeHtml(o.id)} (${escapeHtml(o.status)})</option>`).join('');
+          if (data.activeOrder) { sel.value = data.activeOrder.id; selectedCustomerDoId = data.activeOrder.id; }
+          handleCustomerOrderSelectionChange();
+          renderCustomerOrderList();
+        })
+        .withFailureHandler(err => { hideLoader(); alert('Gagal memuat data customer: ' + err.message); });
+    }
+
+    function setCustomerOrderFilter(f) { currentCustomerFilter = f; document.getElementById('custActiveFilterLabel').innerText = 'Filter: ' + f; renderCustomerOrderList(); }
+
+    function handleCustomerOrderSelectionChange() {
+      const id = document.getElementById('customerActiveOrderSelect').value;
+      const o = allCustomerOrders.find(x => x.id === id) || null;
+      document.getElementById('custSelectedDoInfo').innerText = o ? `${o.id} / ${o.no_so || '-'}` : '-';
+      document.getElementById('custSelectedDriverInfo').innerText = o ? `${o.nama_supir || '-'} (${o.armada || '-'})` : '-';
+      document.getElementById('custEtaDistanceText').innerText = o ? `${Number(o.estimasi_jarak_km || 0).toFixed(2)} km` : '0 km';
+      document.getElementById('custEtaText').innerText = o ? (o.estimasi_tiba_teks || '-') : 'Rute belum tampil';
+      if (!customerMap || !customerLayerGroup) return;
+      customerLayerGroup.clearLayers();
+      if (o && o.tampilkan_rute_map && hasValidCoords(o.lat_toko, o.lng_toko)) {
+        const coords = Array.isArray(o.route_lat_lngs) && o.route_lat_lngs.length ? o.route_lat_lngs : [[warehouseCoords.lat, warehouseCoords.lng], [o.lat_toko, o.lng_toko]];
+        L.polyline(coords, { color: '#2563eb', weight: 4 }).addTo(customerLayerGroup);
+        L.circleMarker([o.lat_toko, o.lng_toko], { radius: 8, color: '#15803d', fillColor: '#16a34a', fillOpacity: 0.9 }).addTo(customerLayerGroup);
+        customerMap.fitBounds(coords, { padding: [24, 24] });
+      }
+    }
+
+    function renderCustomerOrderList() {
+      const list = allCustomerOrders.filter(o => currentCustomerFilter === 'ALL' || normalizeOrderStatus(o.status) === currentCustomerFilter);
+      const wrap = document.getElementById('customerOrderList');
+      if (!list.length) { wrap.innerHTML = '<div class="alert alert-light border text-center small">Belum ada pesanan.</div>'; return; }
+      wrap.innerHTML = list.map(o => {
+        const st = normalizeOrderStatus(o.status);
+        const btn = st !== 'TERKIRIM' ? `<button type="button" class="btn btn-sm btn-success mt-2" onclick="openCustomerConfirmModal('${escapeHtml(o.id)}')">✅ Konfirmasi Diterima & Rating</button>` : `<div class="small text-success mt-1">Rating: ${o.rating_kepuasan ? `⭐ ${o.rating_kepuasan}/5` : '-'}</div>`;
+        return `<div class="card card-stat p-3 mb-2">
+          <div class="d-flex justify-content-between align-items-start"><div><b>${escapeHtml(o.id)}</b> — ${escapeHtml(o.no_so || '-')}<br><small class="text-muted">${escapeHtml(o.alamat)}</small></div>${getStatusBadgeHtml(st)}</div>
+          ${btn}
+        </div>`;
+      }).join('');
+    }
+
+    function openCustomerConfirmModal(idDo) {
+      customerPhotos = [];
+      document.getElementById('custConfirmDoId').value = idDo;
+      document.getElementById('custConfirmDoIdText').innerText = idDo;
+      document.getElementById('custRatingSelect').value = '';
+      document.getElementById('custFeedbackText').value = '';
+      document.getElementById('custPhotoPreview').innerHTML = '';
+      customerConfirmModal.show();
+    }
+
+    function submitCustomerConfirmOrder() {
+      const idDo = document.getElementById('custConfirmDoId').value;
+      const rating = Number(document.getElementById('custRatingSelect').value);
+      if (!rating) return alert('Wajib memilih rating kepuasan 1–5.');
+      showLoader('Mengirim konfirmasi...');
+      tmsBackend.confirmCustomerOrderReceived({ id_do: idDo, rating_kepuasan: rating, keterangan: document.getElementById('custFeedbackText').value.trim(), photos: customerPhotos }, getSavedAuth())
+        .withSuccessHandler(res => { hideLoader(); customerConfirmModal.hide(); alert(res.message); loadCustomerData(); })
+        .withFailureHandler(err => { hideLoader(); alert('Gagal: ' + err.message); });
+    }
   </script>
 </body>
 </html>
