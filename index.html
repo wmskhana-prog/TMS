@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dasboard Monitoring TMS</title>
+  <title>Dashboard Monitoring TMS</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous" />
   <style>
@@ -135,7 +135,7 @@
   </div>
 
   <nav class="navbar navbar-dark px-3 shadow-sm">
-    <span class="navbar-brand fw-bold">🚚 Dasboard Monitoring TMS</span>
+    <span class="navbar-brand fw-bold">🚚 Dashboard Monitoring TMS</span>
     <div class="d-flex align-items-center gap-3">
       <div class="user-meta-box text-light" id="userInfoBadge">
         <div class="fw-semibold small" id="navGreetingText">Hello, Mr Arip Hidayat</div>
@@ -176,7 +176,7 @@
             <span class="fw-bold text-primary fs-6" id="heroGreetingText">Hello, Mr Arip Hidayat</span>
             <span class="badge bg-dark" id="heroJabatanBadge">Super Admin</span>
           </div>
-          <h4 class="fw-bold mb-1">Dasboard Monitoring TMS</h4>
+          <h4 class="fw-bold mb-1">Dashboard Monitoring TMS</h4>
           <small class="text-muted" id="adminAccessNote"></small>
         </div>
         <div class="d-flex gap-2 flex-wrap">
@@ -240,8 +240,8 @@
       <div class="card card-stat p-3 mb-4 no-print" id="adminDriverKpiCard">
         <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
           <div>
-            <h6 class="fw-bold mb-0">🏆 KPI Performa Supir (OTIF, Rating Customer, Jarak OSRM & Uang Saku)</h6>
-            <small class="text-muted">Total KM & Toko Terjauh disinkronkan dengan rute OSRM real-time (sama dengan Summary)</small>
+            <h6 class="fw-bold mb-0">🏆 KPI Performa Supir (OTIF, Rating Customer &amp; Jarak OSRM)</h6>
+            <small class="text-muted">Total KM disinkronkan dengan rute OSRM real-time (sama dengan Summary)</small>
           </div>
           <div class="d-flex align-items-center gap-2 flex-wrap">
             <span class="badge bg-info text-dark" id="admOsrmSyncBadge">OSRM: Menunggu hitung...</span>
@@ -259,13 +259,11 @@
                 <th class="text-center">OTIF (%)</th>
                 <th class="text-center">Avg Rating</th>
                 <th class="text-center">Trip Selesai</th>
-                <th>Toko Terjauh (OSRM)</th>
                 <th class="text-end">Total KM (OSRM)</th>
-                <th class="text-end">Uang Makan + Nginap</th>
               </tr>
             </thead>
             <tbody id="adminDriverKpiTable">
-              <tr><td colspan="10" class="text-center text-muted py-2">Menunggu data KPI supir...</td></tr>
+              <tr><td colspan="8" class="text-center text-muted py-2">Menunggu data KPI supir...</td></tr>
             </tbody>
           </table>
         </div>
@@ -275,8 +273,8 @@
       <div class="card card-stat p-3 mb-4 no-print">
         <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
           <div>
-            <h6 class="fw-bold mb-0">📍 Posisi & History Garis Perjalanan GPS Supir</h6>
-            <small class="text-muted" id="mapHistorySummary">Menampilkan seluruh titik GPS toko (10+ titik didukung), rute jalan & rute efisien</small>
+            <h6 class="fw-bold mb-0">📍 Posisi &amp; History Garis Perjalanan GPS Supir</h6>
+            <small class="text-muted" id="mapHistorySummary">Menampilkan seluruh titik GPS toko (10+ titik didukung), rute jalan &amp; rute efisien</small>
           </div>
           <div class="d-flex align-items-center gap-2 flex-wrap">
             <select class="form-select form-select-sm" id="mapDriverSelect" style="width: auto; min-width: 195px;" onchange="onAdminMapDriverChange()">
@@ -293,9 +291,9 @@
             </div>
             <div class="form-check form-check-inline mb-0 small">
               <input class="form-check-input" type="checkbox" id="toggleReportMarkers" checked onchange="renderMapLayers()">
-              <label class="form-check-label" for="toggleReportMarkers">Titik Foto & GPS</label>
+              <label class="form-check-label" for="toggleReportMarkers">Titik Foto &amp; GPS</label>
             </div>
-            <button type="button" class="btn btn-sm btn-success fw-semibold" onclick="calculateEfficientStoreRoute()">⚡ Rute Tercepat & Efisien</button>
+            <button type="button" class="btn btn-sm btn-success fw-semibold" onclick="calculateEfficientStoreRoute()">⚡ Rute Tercepat &amp; Efisien</button>
             <button type="button" class="btn btn-sm btn-outline-secondary d-none" id="btnClearOptimalRoute" onclick="clearOptimalRoute()">✕ Reset Rute</button>
           </div>
         </div>
@@ -306,7 +304,7 @@
         <div id="optimalRoutePanel" class="alert alert-success mt-2 mb-2 py-2 px-3 d-none">
           <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
             <div>
-              <strong class="small">⚡ Rute Melingkar Tercepat & Paling Efisien (Gudang → Toko → Gudang):</strong>
+              <strong class="small">⚡ Rute Melingkar Tercepat &amp; Paling Efisien (Gudang → Toko → Gudang):</strong>
               <span class="badge bg-dark ms-1" id="optRouteDistBadge">0 km</span>
               <span class="badge bg-primary ms-1" id="optRouteTimeBadge">0 mnt</span>
               <span class="badge bg-info text-dark ms-1 d-none" id="optRouteSourceBadge">Jalan Raya</span>
@@ -331,7 +329,7 @@
               <strong class="fs-6 text-danger" id="mapTotalFuelCostText">Rp 0</strong>
             </div>
             <div class="col-6 col-md">
-              <small class="text-muted d-block fw-semibold">⏱️ Durasi & Kecepatan (25–30 km/jam)</small>
+              <small class="text-muted d-block fw-semibold">⏱️ Durasi &amp; Kecepatan (25–30 km/jam)</small>
               <strong class="fs-6 text-dark" id="mapDurationText">0 menit</strong>
               <small class="text-success fw-semibold d-block" style="font-size:0.75rem;" id="mapAvgSpeedText">28.0 km/jam</small>
             </div>
@@ -344,7 +342,7 @@
 
         <div class="d-flex justify-content-between align-items-center mt-2 small text-muted flex-wrap gap-2">
           <div>
-            <span class="legend-dot" style="background:#0f172a;"></span>Gudang (Start & Finish)
+            <span class="legend-dot" style="background:#0f172a;"></span>Gudang (Start &amp; Finish)
             <span class="legend-dot ms-2" style="background:#2563eb;"></span>Garis History Rute Supir
             <span class="legend-dot ms-2" style="background:#f59e0b;"></span>Titik GPS Toko (DO)
             <span class="legend-dot ms-2" style="background:#16a34a;"></span>Titik Lapor Foto / GPS DO
@@ -367,7 +365,6 @@
               <span class="badge bg-info text-dark">Aturan Ongkir: Maks. 1% Nilai Muatan</span>
             </div>
 
-            <!-- Panel Antrean Handoff WMS -->
             <div class="alert alert-light border py-2 px-3 mb-3" id="wmsQueueBox">
               <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
                 <strong class="small">📥 Antrean Handoff WMS (<span id="wmsQueueCount">0</span>)</strong>
@@ -383,7 +380,7 @@
                   <input type="text" class="form-control form-control-sm" id="doCustomer" list="customerMasterList" placeholder="Ketik atau pilih nama toko..." oninput="autofillCustomerDetails()" onchange="autofillCustomerDetails()" required>
                   <datalist id="customerMasterList"></datalist>
                   <div class="form-text text-primary" id="customerAutofillStatus" style="font-size: 0.7rem;">
-                    Database toko siap (alamat & sharelock GPS otomatis terisi saat nama toko dipilih).
+                    Database toko siap (alamat &amp; sharelock GPS otomatis terisi saat nama toko dipilih).
                   </div>
                 </div>
                 <div class="col-md-6">
@@ -427,7 +424,7 @@
                   <label class="form-label small fw-semibold">Sharelock GPS Toko (Link Google Maps / Koordinat Lat, Lng)</label>
                   <input type="text" class="form-control form-control-sm" id="doSharelockGps" placeholder="Paste link sharelock Google Maps (maps.app.goo.gl / @lat,lng) atau ketik -6.7320, 108.5523">
                   <div class="form-text" style="font-size: 0.72rem;">
-                    Titik GPS toko akan otomatis muncul di peta dan dipakai untuk menghitung rute tercepat & paling efisien.
+                    Titik GPS toko akan otomatis muncul di peta dan dipakai untuk menghitung rute tercepat &amp; paling efisien.
                   </div>
                 </div>
               </div>
@@ -453,7 +450,7 @@
                 </div>
               </div>
 
-              <button type="submit" id="btnCreateDO" class="btn btn-primary btn-sm mt-3 w-100">+ Buat & Tugaskan DO (Nunggu Kirim)</button>
+              <button type="submit" id="btnCreateDO" class="btn btn-primary btn-sm mt-3 w-100">+ Buat &amp; Tugaskan DO (Nunggu Kirim)</button>
             </form>
           </div>
         </div>
@@ -484,7 +481,7 @@
               <div class="mb-3">
                 <label class="form-label small fw-semibold mb-1">Sharelock GPS Toko (Link Maps / Koordinat Lat, Lng) *</label>
                 <input type="text" class="form-control form-control-sm" id="mcGps" placeholder="Paste link maps.app.goo.gl / @lat,lng atau -6.7320, 108.5523" required>
-                <div class="form-text" style="font-size: 0.72rem;">Langsung tersimpan ke Master Customer & muncul di dropdown Input DO Baru.</div>
+                <div class="form-text" style="font-size: 0.72rem;">Langsung tersimpan ke Master Customer &amp; muncul di dropdown Input DO Baru.</div>
               </div>
               <button type="submit" id="btnSaveMasterCustomer" class="btn btn-dark btn-sm w-100 fw-semibold">+ Simpan ke Master Customer</button>
             </form>
@@ -496,7 +493,7 @@
       <div class="card card-stat p-4 mb-4" id="summaryReportCard">
         <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
           <div>
-            <h6 class="fw-bold mb-0">📊 Summary Muatan, Jarak OSRM & Uang Saku per Supir</h6>
+            <h6 class="fw-bold mb-0">📊 Summary Muatan, Jarak OSRM &amp; Uang Saku per Supir</h6>
             <small class="text-muted" id="summaryPeriodDesc">Periode: Harian</small>
           </div>
           <div class="d-flex align-items-center gap-2 flex-wrap no-print">
@@ -514,7 +511,6 @@
           </div>
         </div>
 
-        <!-- Bar Kontrol Uang Makan & Uang Nginap -->
         <div class="alert alert-light border py-2 px-3 mb-3 no-print">
           <div class="row g-2 align-items-center">
             <div class="col-12 col-lg-7">
@@ -526,7 +522,7 @@
                 <span class="badge bg-secondary-subtle text-dark border">&gt;150–200km: 75rb</span>
               </div>
               <div class="small text-muted mt-1" id="allowanceDriverContextNote">
-                Pilih supir spesifik untuk mengatur jumlah kenek & toggle uang nginap per supir (atau lihat total semua supir).
+                Pilih supir spesifik untuk mengatur jumlah kenek &amp; toggle uang nginap per supir (atau lihat total semua supir).
               </div>
             </div>
             <div class="col-6 col-lg-2">
@@ -569,14 +565,14 @@
           <table class="table table-sm table-bordered table-hover align-middle small mb-0">
             <thead class="table-light">
               <tr>
-                <th>Supir & Armada</th>
+                <th>Supir &amp; Armada</th>
                 <th class="text-end">Total Nilai Muatan (Rp)</th>
-                <th class="text-end">Biaya Kirim & Rasio</th>
+                <th class="text-end">Biaya Kirim &amp; Rasio</th>
                 <th class="text-center">Muatan Dibawa</th>
                 <th class="text-center">DO Terkirim / Gagal</th>
                 <th>Toko Terjauh (OSRM)</th>
-                <th class="text-end">KM, Liter & Solar (OSRM)</th>
-                <th class="text-end">Kru, Makan & Nginap</th>
+                <th class="text-end">KM, Liter &amp; Solar (OSRM)</th>
+                <th class="text-end">Kru, Makan &amp; Nginap</th>
                 <th class="text-end">Nilai Terkirim / Gagal</th>
               </tr>
             </thead>
@@ -586,14 +582,14 @@
 
         <div class="mt-4 pt-3 border-top">
           <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-            <h6 class="fw-bold mb-0">🧾 Rincian Muatan per SO (Nama Toko, No SO, Nilai & Status)</h6>
+            <h6 class="fw-bold mb-0">🧾 Rincian Muatan per SO (Nama Toko, No SO, Nilai &amp; Status)</h6>
             <span class="badge bg-light text-dark border" id="summaryDetailCount">0 Item SO</span>
           </div>
           <div class="table-responsive">
             <table class="table table-sm table-bordered table-hover align-middle small mb-0">
               <thead class="table-light">
                 <tr>
-                  <th>ID DO & Tanggal</th>
+                  <th>ID DO &amp; Tanggal</th>
                   <th>Nama Toko / Customer</th>
                   <th>No SO</th>
                   <th>Supir</th>
@@ -633,11 +629,11 @@
           <table class="table table-sm table-hover align-middle small" id="admMonitoringTable">
             <thead class="table-light">
               <tr>
-                <th>ID DO, No SO & Tgl</th>
-                <th>Nama Customer / No Customer & Alamat</th>
-                <th>Armada, Supir, Nilai DO & Ongkir</th>
-                <th>Status & Aksi</th>
-                <th>Bukti Foto, Rute & GPS</th>
+                <th>ID DO, No SO &amp; Tgl</th>
+                <th>Nama Customer / No Customer &amp; Alamat</th>
+                <th>Armada, Supir, Nilai DO &amp; Ongkir</th>
+                <th>Status &amp; Aksi</th>
+                <th>Bukti Foto, Rute &amp; GPS</th>
               </tr>
             </thead>
             <tbody id="admOrderTable"></tbody>
@@ -681,7 +677,7 @@
       <div class="card card-stat p-3 mb-3">
         <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
           <div>
-            <h6 class="fw-bold mb-0">⚡ Peta Rute Tercepat & Efisien (Gudang → Toko → Gudang)</h6>
+            <h6 class="fw-bold mb-0">⚡ Peta Rute Tercepat &amp; Efisien (Gudang → Toko → Gudang)</h6>
             <small class="text-muted" id="drvRouteSubInfo">Menampilkan seluruh titik GPS toko DO Anda (10+ titik didukung)</small>
           </div>
           <div class="d-flex gap-2">
@@ -726,7 +722,7 @@
             <span class="fw-bold text-primary fs-6" id="custGreetingText">Hello, Customer</span>
             <span class="badge bg-info text-dark" id="custJabatanBadge">Customer</span>
           </div>
-          <h5 class="fw-bold mb-0">📦 Tracking & Konfirmasi Pesanan DO</h5>
+          <h5 class="fw-bold mb-0">📦 Tracking &amp; Konfirmasi Pesanan DO</h5>
           <small class="text-muted" id="custSubtitleInfo">Pantau status pengiriman, estimasi tiba armada, dan konfirmasi penerimaan barang.</small>
         </div>
         <button type="button" class="btn btn-sm btn-primary" onclick="loadCustomerData()">🔄 Refresh Pesanan</button>
@@ -743,7 +739,7 @@
       <div class="card card-stat p-3 mb-3">
         <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
           <div>
-            <h6 class="fw-bold mb-0">🗺️ Peta Tracking Armada & Estimasi Tiba</h6>
+            <h6 class="fw-bold mb-0">🗺️ Peta Tracking Armada &amp; Estimasi Tiba</h6>
             <small class="text-muted" id="custMapStatusText">Rute aktif tampil saat status DO Proses Kirim</small>
           </div>
           <select class="form-select form-select-sm" id="customerActiveOrderSelect" style="width: auto; min-width: 220px;" onchange="handleCustomerOrderSelectionChange()">
@@ -753,8 +749,8 @@
         <div id="mapCustomer"></div>
         <div class="trip-telemetry-box mt-2">
           <div class="row g-2 align-items-center text-center text-md-start">
-            <div class="col-6 col-md-3"><small class="text-muted d-block fw-semibold">📦 ID DO & SO</small><strong class="small text-dark" id="custSelectedDoInfo">-</strong></div>
-            <div class="col-6 col-md-3"><small class="text-muted d-block fw-semibold">🚚 Supir & Armada</small><strong class="small text-primary" id="custSelectedDriverInfo">-</strong></div>
+            <div class="col-6 col-md-3"><small class="text-muted d-block fw-semibold">📦 ID DO &amp; SO</small><strong class="small text-dark" id="custSelectedDoInfo">-</strong></div>
+            <div class="col-6 col-md-3"><small class="text-muted d-block fw-semibold">🚚 Supir &amp; Armada</small><strong class="small text-primary" id="custSelectedDriverInfo">-</strong></div>
             <div class="col-6 col-md-3"><small class="text-muted d-block fw-semibold">📏 Estimasi Jarak</small><strong class="small text-dark" id="custEtaDistanceText">0 km</strong></div>
             <div class="col-6 col-md-3"><small class="text-muted d-block fw-semibold">⏱️ Estimasi Tiba</small><strong class="small text-success" id="custEtaText">Rute belum tampil</strong></div>
           </div>
@@ -787,7 +783,7 @@
         <div class="mb-2"><label class="form-label small fw-bold">Atau Pilih Foto dari Galeri HP (Maks 5 Foto)</label><input type="file" class="form-control form-control-sm" id="custGalleryInput" accept="image/*" multiple onchange="handlePhotoInput(event, 'customer')"></div>
         <div id="custPhotoPreview" class="d-flex flex-wrap gap-2 mt-2"></div>
       </div>
-      <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button><button type="button" class="btn btn-success btn-sm" onclick="submitCustomerConfirmOrder()">✅ Kirim Konfirmasi & Rating</button></div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button><button type="button" class="btn btn-success btn-sm" onclick="submitCustomerConfirmOrder()">✅ Kirim Konfirmasi &amp; Rating</button></div>
     </div></div>
   </div>
 
@@ -849,7 +845,7 @@
         <div class="mb-2"><label class="form-label small fw-bold">Atau Pilih Foto dari Galeri HP (Min 1, Maks 5 Foto) *</label><input type="file" class="form-control form-control-sm" id="finishGalleryInput" accept="image/*" multiple onchange="handlePhotoInput(event, 'finish')"></div>
         <div id="finishPhotoPreview" class="d-flex flex-wrap gap-2 mt-2"></div>
       </div>
-      <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button><button type="button" class="btn btn-dark btn-sm" onclick="submitFinishTrip()">🏁 Upload Foto & Konfirmasi FINISH</button></div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button><button type="button" class="btn btn-dark btn-sm" onclick="submitFinishTrip()">🏁 Upload Foto &amp; Konfirmasi FINISH</button></div>
     </div></div>
   </div>
 
@@ -863,7 +859,7 @@
         <div class="mb-2"><label class="form-label small fw-bold">Atau Pilih Foto dari Galeri HP (Min 1, Maks 5 Foto) *</label><input type="file" class="form-control form-control-sm" id="modalPhotos" accept="image/*" multiple onchange="handlePhotoInput(event, 'complete')"></div>
         <div id="photoPreviewContainer" class="d-flex flex-wrap gap-2 mt-2"></div>
       </div>
-      <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button><button type="button" class="btn btn-success btn-sm" onclick="submitCompleteDO()">✅ Kirim Foto & Selesaikan DO</button></div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button><button type="button" class="btn btn-success btn-sm" onclick="submitCompleteDO()">✅ Kirim Foto &amp; Selesaikan DO</button></div>
     </div></div>
   </div>
 
@@ -877,14 +873,14 @@
         <div class="mb-2"><label class="form-label small fw-bold">Atau Pilih Foto dari Galeri HP (Min 1, Maks 5 Foto) *</label><input type="file" class="form-control form-control-sm" id="failGalleryPhotos" accept="image/*" multiple onchange="handlePhotoInput(event, 'fail')"></div>
         <div id="failPhotoPreview" class="d-flex flex-wrap gap-2 mt-2"></div>
       </div>
-      <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button><button type="button" class="btn btn-danger btn-sm" onclick="submitUndeliveredDO()">↩️ Kirim & Jadwalkan Ulang</button></div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button><button type="button" class="btn btn-danger btn-sm" onclick="submitUndeliveredDO()">↩️ Kirim &amp; Jadwalkan Ulang</button></div>
     </div></div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
   <script>
-    const DEFAULT_TMS_API_URL = 'https://script.google.com/macros/s/AKfycbyYNNEh_92aUkz_bhCs5_AI0s6OSddHZA7dnMwkNWl_426hrvxvUgef76U-VhQEph3H/exec';
+    const DEFAULT_TMS_API_URL = 'https://script.google.com/macros/s/AKfycbxh0M5MXJzKFAqZIz5yVN1rXaXk4WsrVYyMPjKa4l7tsE4PNbef2GOMdSwX89QfcvZK/exec';
 
     function getTmsApiUrl() {
       try {
@@ -973,7 +969,7 @@
     const roadSnapInFlight = new Set();
     const legDistanceCache = new Map();
     const orderLegDistanceKmMap = new Map();
-    const driverOsrmMetricsMap = new Map(); // driverKey -> { totalKm, totalLiters, totalFuelCost, durationMin, avgSpeedKmh, farthestStore, farthestKm, isRoad, source }
+    const driverOsrmMetricsMap = new Map();
     let osrmSyncJobId = 0;
 
     let processedPhotos = [], startPhotos = [], finishPhotos = [], failPhotos = [];
@@ -989,7 +985,6 @@
     function isValidLng(lng) { const n = Number(lng); return Number.isFinite(n) && n !== 0 && Math.abs(n) <= 180; }
     function hasValidCoords(lat, lng) { return isValidLat(lat) && isValidLng(lng); }
     function handleCardKey(e, fn) { if (e && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); fn(); } }
-
     function normalizeDriverKey(val) { return String(val ?? '').trim().toLowerCase(); }
 
     function getAllowancePrefsMap() {
@@ -997,9 +992,7 @@
         const raw = localStorage.getItem(ALLOWANCE_PREF_KEY);
         const parsed = raw ? JSON.parse(raw) : {};
         return parsed && typeof parsed === 'object' ? parsed : {};
-      } catch (e) {
-        return {};
-      }
+      } catch (e) { return {}; }
     }
 
     function getDriverAllowancePref(driverKey) {
@@ -1015,10 +1008,7 @@
       const key = normalizeDriverKey(driverKey);
       if (!key) return;
       const map = getAllowancePrefsMap();
-      map[key] = {
-        helpers: Math.max(0, Math.min(5, Number(pref.helpers) || 0)),
-        overnight: Boolean(pref.overnight)
-      };
+      map[key] = { helpers: Math.max(0, Math.min(5, Number(pref.helpers) || 0)), overnight: Boolean(pref.overnight) };
       try { localStorage.setItem(ALLOWANCE_PREF_KEY, JSON.stringify(map)); } catch (e) {}
     }
 
@@ -1048,16 +1038,9 @@
       const mealTotal = mealPerPerson * headcount;
       const overnightTotal = overnightPerPerson * headcount;
       return {
-        headcount,
-        helpers: Math.max(0, Number(helpersCount) || 0),
-        overnight: Boolean(overnightEnabled),
-        tierLabel: getMealTierLabel(farthestKm),
-        mealPerPerson,
-        overnightPerPerson,
-        mealTotal,
-        overnightTotal,
-        grandTotal: mealTotal + overnightTotal,
-        over200Km: (Number(farthestKm) || 0) > 200
+        headcount, helpers: Math.max(0, Number(helpersCount) || 0), overnight: Boolean(overnightEnabled),
+        tierLabel: getMealTierLabel(farthestKm), mealPerPerson, overnightPerPerson,
+        mealTotal, overnightTotal, grandTotal: mealTotal + overnightTotal, over200Km: (Number(farthestKm) || 0) > 200
       };
     }
 
@@ -1084,23 +1067,19 @@
       const sel = normalizeDriverKey(selectedValue);
       if (!sel || sel === 'all') return true;
       const map = getDriverCanonicalMap();
-      const selectedKey = map.get(sel) || sel;
-      return resolveOrderDriverKey(order) === selectedKey;
+      return resolveOrderDriverKey(order) === (map.get(sel) || sel);
     }
 
     function resolveDriverDisplayName(keyOrOrder) {
       const rawKey = typeof keyOrOrder === 'string' ? normalizeDriverKey(keyOrOrder) : resolveOrderDriverKey(keyOrOrder);
-      const map = getDriverCanonicalMap();
-      const canonical = map.get(rawKey) || rawKey;
+      const canonical = getDriverCanonicalMap().get(rawKey) || rawKey;
       const found = (Array.isArray(allDriversList) ? allDriversList : []).find(d => {
         const ek = normalizeDriverKey(d && d.email);
         const nk = normalizeDriverKey(d && d.nama);
         return ek === canonical || nk === canonical;
       });
       if (found && found.nama) return found.nama;
-      if (typeof keyOrOrder === 'object' && keyOrOrder) {
-        return keyOrOrder.nama_supir || keyOrOrder.supir || keyOrOrder.email_supir || 'Tanpa Supir';
-      }
+      if (typeof keyOrOrder === 'object' && keyOrOrder) return keyOrOrder.nama_supir || keyOrOrder.supir || keyOrOrder.email_supir || 'Tanpa Supir';
       return canonical || 'Tanpa Supir';
     }
 
@@ -1110,15 +1089,11 @@
         const ek = normalizeDriverKey(d && d.email);
         const nk = normalizeDriverKey(d && d.nama);
         const key = ek || nk;
-        if (!key) return;
-        byKey.set(key, { email: String(d.email || d.nama || key).trim(), nama: String(d.nama || d.email || key).trim() });
+        if (key) byKey.set(key, { email: String(d.email || d.nama || key).trim(), nama: String(d.nama || d.email || key).trim() });
       });
       (Array.isArray(orders) ? orders : []).forEach(o => {
         const key = resolveOrderDriverKey(o);
-        if (!key || byKey.has(key)) return;
-        const email = String(o.email_supir || o.nama_supir || key).trim();
-        const nama = String(o.nama_supir || o.supir || o.email_supir || key).trim();
-        byKey.set(key, { email, nama });
+        if (key && !byKey.has(key)) byKey.set(key, { email: String(o.email_supir || o.nama_supir || key).trim(), nama: String(o.nama_supir || o.supir || o.email_supir || key).trim() });
       });
       const list = Array.from(byKey.values()).sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
       allDriversList = list;
@@ -1134,12 +1109,8 @@
       document.getElementById('summaryDriverFilter').innerHTML = filterOpts;
       document.getElementById('mapDriverSelect').innerHTML = filterOpts;
 
-      if ([...document.getElementById('summaryDriverFilter').options].some(o => normalizeDriverKey(o.value) === normalizeDriverKey(prevSum))) {
-        document.getElementById('summaryDriverFilter').value = prevSum;
-      }
-      if ([...document.getElementById('mapDriverSelect').options].some(o => normalizeDriverKey(o.value) === normalizeDriverKey(prevMap))) {
-        document.getElementById('mapDriverSelect').value = prevMap;
-      }
+      if ([...document.getElementById('summaryDriverFilter').options].some(o => normalizeDriverKey(o.value) === normalizeDriverKey(prevSum))) document.getElementById('summaryDriverFilter').value = prevSum;
+      if ([...document.getElementById('mapDriverSelect').options].some(o => normalizeDriverKey(o.value) === normalizeDriverKey(prevMap))) document.getElementById('mapDriverSelect').value = prevMap;
     }
 
     function buildRouteCacheKey(waypoints) {
@@ -1151,23 +1122,17 @@
         .filter(p => Array.isArray(p) && p.length >= 2 && hasValidCoords(p[0], p[1]))
         .map(p => [Number(p[0]), Number(p[1])]);
 
-      if (pts.length < 2) {
-        return { latLngs: pts, distanceKm: null, durationMin: null, isRoad: false };
-      }
+      if (pts.length < 2) return { latLngs: pts, distanceKm: null, durationMin: null, isRoad: false };
 
       const key = buildRouteCacheKey(pts);
       if (roadSnapCache.has(key)) return roadSnapCache.get(key);
 
       const chunkSize = 18;
       const chunks = [];
-      for (let i = 0; i < pts.length - 1; i += chunkSize) {
-        chunks.push(pts.slice(i, Math.min(pts.length, i + chunkSize + 1)));
-      }
+      for (let i = 0; i < pts.length - 1; i += chunkSize) chunks.push(pts.slice(i, Math.min(pts.length, i + chunkSize + 1)));
 
       const mergedLatLngs = [];
-      let totalMeters = 0;
-      let totalSeconds = 0;
-      let allRoad = true;
+      let totalMeters = 0, totalSeconds = 0, allRoad = true;
 
       for (const chunk of chunks) {
         const coordStr = chunk.map(p => `${p[1].toFixed(6)},${p[0].toFixed(6)}`).join(';');
@@ -1181,14 +1146,13 @@
           clearTimeout(timer);
           if (resp.ok) {
             const json = await resp.json();
-            const route = json && json.routes && json.routes[0];
-            const coords = route && route.geometry && route.geometry.coordinates;
+            const coords = json?.routes?.[0]?.geometry?.coordinates;
             if (Array.isArray(coords) && coords.length >= 2) {
               const latLngs = coords.map(c => [Number(c[1]), Number(c[0])]);
               if (mergedLatLngs.length) latLngs.shift();
               mergedLatLngs.push(...latLngs);
-              totalMeters += Number(route.distance || 0);
-              totalSeconds += Number(route.duration || 0);
+              totalMeters += Number(json.routes[0].distance || 0);
+              totalSeconds += Number(json.routes[0].duration || 0);
               chunkOk = true;
             }
           }
@@ -1199,9 +1163,7 @@
           const fallbackChunk = [...chunk];
           if (mergedLatLngs.length) fallbackChunk.shift();
           mergedLatLngs.push(...fallbackChunk);
-          for (let j = 1; j < chunk.length; j++) {
-            totalMeters += haversineKm(chunk[j - 1][0], chunk[j - 1][1], chunk[j][0], chunk[j][1]) * 1.3 * 1000;
-          }
+          for (let j = 1; j < chunk.length; j++) totalMeters += haversineKm(chunk[j - 1][0], chunk[j - 1][1], chunk[j][0], chunk[j][1]) * 1.3 * 1000;
         }
       }
 
@@ -1227,10 +1189,9 @@
         const resp = await fetch(url, { signal: ctrl.signal });
         clearTimeout(timer);
         if (resp.ok) {
-          const json = await resp.json();
-          const meters = json && json.routes && json.routes[0] && Number(json.routes[0].distance);
-          if (Number.isFinite(meters) && meters >= 0) {
-            const km = Number((meters / 1000).toFixed(2));
+          const meters = (await resp.json())?.routes?.[0]?.distance;
+          if (Number.isFinite(Number(meters)) && Number(meters) >= 0) {
+            const km = Number((Number(meters) / 1000).toFixed(2));
             legDistanceCache.set(key, km);
             return km;
           }
@@ -1315,14 +1276,11 @@
       listEl.innerText = 'Memuat antrean WMS...';
       tmsBackend.getWmsHandoffQueue(getSavedAuth())
         .withSuccessHandler(res => {
-          const rows = Array.isArray(res) ? res : (Array.isArray(res && res.data) ? res.data : []);
+          const rows = Array.isArray(res) ? res : (Array.isArray(res?.data) ? res.data : []);
           const pending = rows.filter(r => String(r.status || 'PENDING_ASSIGN').toUpperCase() === 'PENDING_ASSIGN');
           latestWmsHandoffQueue = pending;
           if (countEl) countEl.innerText = String(pending.length);
-          if (!pending.length) {
-            listEl.innerHTML = '<span class="text-muted">Belum ada antrean PENDING_ASSIGN dari WMS.</span>';
-            return;
-          }
+          if (!pending.length) { listEl.innerHTML = '<span class="text-muted">Belum ada antrean PENDING_ASSIGN dari WMS.</span>'; return; }
           listEl.innerHTML = pending.map((r, i) => {
             const docNo = escapeHtml(r.no_do || r.docNo || '-');
             const cust = escapeHtml(r.customer || r.customer_name || r.nama_customer || '-');
@@ -1333,9 +1291,7 @@
             </div>`;
           }).join('');
         })
-        .withFailureHandler(err => {
-          listEl.innerHTML = `<span class="text-danger">Gagal memuat antrean: ${escapeHtml(err && err.message ? err.message : 'Error')}</span>`;
-        });
+        .withFailureHandler(err => { listEl.innerHTML = `<span class="text-danger">Gagal memuat antrean: ${escapeHtml(err?.message || 'Error')}</span>`; });
     }
 
     function applyWmsQueueItem(index) {
@@ -1344,12 +1300,10 @@
       const cust = String(item.customer || item.customer_name || item.nama_customer || '').trim();
       const docNo = String(item.no_do || item.docNo || '').trim();
       const price = Number(item.total_price ?? item.totalPrice ?? item.nilai_do ?? 0);
-
       document.getElementById('formCreateDO').dataset.wmsMenu = 'WMS_HANDOFF_QUEUE';
       document.getElementById('doCustomer').value = cust;
       document.getElementById('doNoSO').value = docNo;
       if (price > 0) document.getElementById('doTotalPrice').value = String(Math.round(price));
-
       autofillCustomerDetails();
       updateShippingPolicyUI();
       document.getElementById('doCustomer').focus();
@@ -1517,8 +1471,7 @@
       const anc = parseOrderDate(anchor) || new Date();
       if (period === 'DAILY') return d.toDateString() === anc.toDateString();
       if (period === 'MONTHLY') return d.getFullYear() === anc.getFullYear() && d.getMonth() === anc.getMonth();
-      const diffDays = Math.abs((anc - d) / 86400000);
-      return diffDays <= 7;
+      return Math.abs((anc - d) / 86400000) <= 7;
     }
 
     function showLoader(msg) { document.getElementById('loaderText').innerText = msg || 'Memproses...'; document.getElementById('loader').classList.remove('d-none'); }
@@ -1546,7 +1499,7 @@
       tmsBackend.loginUserManual(email, secret)
         .withSuccessHandler(res => {
           hideLoader(); isRequestBusy = false;
-          if (res && res.success) { setAuthSession({ email, secret, no_hp: secret }); document.getElementById('viewDriverLogin').classList.add('d-none'); initApp(); }
+          if (res?.success) { setAuthSession({ email, secret, no_hp: secret }); document.getElementById('viewDriverLogin').classList.add('d-none'); initApp(); }
           else { errBox.innerText = res?.message || 'Login gagal.'; errBox.classList.remove('d-none'); }
         })
         .withFailureHandler(err => { hideLoader(); isRequestBusy = false; errBox.innerText = 'Error: ' + (err?.message || 'Gagal terhubung'); errBox.classList.remove('d-none'); });
@@ -1610,18 +1563,16 @@
       const badge = document.getElementById('admKpiDriverCount');
       const rows = Array.isArray(list) ? list : [];
       if (badge) badge.innerText = `${rows.length} Supir`;
-      if (!rows.length) { tbody.innerHTML = '<tr><td colspan="10" class="text-center text-muted py-2">Belum ada data KPI supir.</td></tr>'; return; }
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-2">Belum ada data KPI supir.</td></tr>';
+        return;
+      }
 
       tbody.innerHTML = rows.map(r => {
         const driverKey = normalizeDriverKey(r.email || r.nama);
-        const map = getDriverCanonicalMap();
-        const canonicalKey = map.get(driverKey) || driverKey;
+        const canonicalKey = getDriverCanonicalMap().get(driverKey) || driverKey;
         const osrm = driverOsrmMetricsMap.get(canonicalKey);
         const kmVal = osrm ? Number(osrm.totalKm || 0) : Number(r.totalKm || 0);
-        const farthestKm = osrm ? Number(osrm.farthestKm || 0) : 0;
-        const farthestName = osrm && osrm.farthestStore ? osrm.farthestStore : '-';
-        const pref = getDriverAllowancePref(canonicalKey);
-        const allow = computeDriverAllowance(farthestKm, pref.helpers, pref.overnight);
         const badgeSrc = osrm ? (osrm.isRoad ? 'OSRM' : 'Est') : 'KPI';
 
         return `<tr>
@@ -1632,9 +1583,7 @@
           <td class="text-center">${Number(r.otifPct || 0).toFixed(1)}%</td>
           <td class="text-center">${r.avgRating ? `⭐ ${Number(r.avgRating).toFixed(1)}/5` : '-'}</td>
           <td class="text-center">${Number(r.completedTrips || 0)}</td>
-          <td>${farthestKm > 0 ? `<b>${escapeHtml(farthestName)}</b><br><small class="text-primary">${farthestKm.toFixed(2)} km</small>` : '<span class="text-muted">-</span>'}</td>
           <td class="text-end"><strong>${kmVal.toFixed(2)} km</strong> <span class="badge bg-light text-dark border">${badgeSrc}</span></td>
-          <td class="text-end"><strong>${escapeHtml(formatRupiah(allow.grandTotal))}</strong><br><small class="text-muted">${allow.headcount} org • ${escapeHtml(allow.tierLabel)}</small></td>
         </tr>`;
       }).join('');
     }
@@ -1647,21 +1596,19 @@
       if (!helperSel || !overnightChk) return;
 
       if (normalizeDriverKey(driverFilter) === 'all') {
-        helperSel.disabled = true;
-        overnightChk.disabled = true;
+        helperSel.disabled = true; overnightChk.disabled = true;
         const allPrefs = Object.values(getAllowancePrefsMap());
         const avgHelpers = allPrefs.length ? Math.round(allPrefs.reduce((a, b) => a + (Number(b.helpers) || 0), 0) / allPrefs.length) : 1;
         helperSel.value = String(Math.max(0, Math.min(3, avgHelpers)));
         overnightChk.checked = allPrefs.some(p => Boolean(p && p.overnight));
-        if (noteEl) noteEl.innerHTML = 'Mode <b>Semua Supir</b>: pengaturan kenek & uang nginap diedit per baris supir di tabel bawah (atau pilih 1 supir di dropdown).';
+        if (noteEl) noteEl.innerHTML = 'Mode <b>Semua Supir</b>: pengaturan kenek &amp; uang nginap diedit per baris supir di tabel bawah (atau pilih 1 supir di dropdown).';
       } else {
         const key = getDriverCanonicalMap().get(normalizeDriverKey(driverFilter)) || normalizeDriverKey(driverFilter);
         const pref = getDriverAllowancePref(key);
-        helperSel.disabled = false;
-        overnightChk.disabled = false;
+        helperSel.disabled = false; overnightChk.disabled = false;
         helperSel.value = String(pref.helpers);
         overnightChk.checked = pref.overnight;
-        if (noteEl) noteEl.innerHTML = `Mengatur kru & uang nginap untuk <b>${escapeHtml(resolveDriverDisplayName(key))}</b> (otomatis tersimpan).`;
+        if (noteEl) noteEl.innerHTML = `Mengatur kru &amp; uang nginap untuk <b>${escapeHtml(resolveDriverDisplayName(key))}</b> (otomatis tersimpan).`;
       }
     }
 
@@ -1669,9 +1616,10 @@
       const driverFilter = document.getElementById('summaryDriverFilter')?.value || 'ALL';
       if (normalizeDriverKey(driverFilter) === 'all') return;
       const key = getDriverCanonicalMap().get(normalizeDriverKey(driverFilter)) || normalizeDriverKey(driverFilter);
-      const helpers = Number(document.getElementById('allowanceHelperCount')?.value || 0);
-      const overnight = Boolean(document.getElementById('allowanceOvernightToggle')?.checked);
-      saveDriverAllowancePref(key, { helpers, overnight });
+      saveDriverAllowancePref(key, {
+        helpers: Number(document.getElementById('allowanceHelperCount')?.value || 0),
+        overnight: Boolean(document.getElementById('allowanceOvernightToggle')?.checked)
+      });
       renderDriverSummary();
       renderAdminDriverKpiTable(latestDriverKpiRaw);
     }
@@ -1680,9 +1628,10 @@
       const safeKey = normalizeDriverKey(driverKey);
       const helperEl = document.querySelector(`[data-allow-helpers="${safeKey}"]`);
       const nightEl = document.querySelector(`[data-allow-overnight="${safeKey}"]`);
-      const helpers = Number(helperEl ? helperEl.value : 0) || 0;
-      const overnight = Boolean(nightEl && nightEl.checked);
-      saveDriverAllowancePref(safeKey, { helpers, overnight });
+      saveDriverAllowancePref(safeKey, {
+        helpers: Number(helperEl ? helperEl.value : 0) || 0,
+        overnight: Boolean(nightEl && nightEl.checked)
+      });
       syncAllowanceControlsWithDriverFilter();
       renderDriverSummary();
       renderAdminDriverKpiTable(latestDriverKpiRaw);
@@ -1703,42 +1652,30 @@
 
       const tracksByDriver = new Map();
       (Array.isArray(tracks) ? tracks : []).forEach(tr => {
-        const fakeOrder = { email_supir: tr.email_supir || tr.driver_email || tr.email || '', nama_supir: tr.nama_supir || tr.nama || '' };
-        const key = resolveOrderDriverKey(fakeOrder);
+        const key = resolveOrderDriverKey({ email_supir: tr.email_supir || tr.driver_email || tr.email || '', nama_supir: tr.nama_supir || tr.nama || '' });
         if (!key) return;
         if (!tracksByDriver.has(key)) tracksByDriver.set(key, []);
         tracksByDriver.get(key).push(tr);
       });
 
-      const allKeys = new Set([...ordersByDriver.keys(), ...tracksByDriver.keys()]);
       const nextMap = new Map();
-
-      for (const key of allKeys) {
+      for (const key of new Set([...ordersByDriver.keys(), ...tracksByDriver.keys()])) {
         if (jobId !== osrmSyncJobId) return;
         const drvOrders = ordersByDriver.get(key) || [];
         const drvTracks = tracksByDriver.get(key) || [];
 
-        let farthestStore = '-';
-        let farthestKm = 0;
+        let farthestStore = '-', farthestKm = 0;
         const validStores = [];
-
         for (const o of drvOrders) {
           if (!hasValidCoords(o.lat_toko, o.lng_toko)) continue;
           const legKm = await fetchOsrmLegDistanceKm(warehouseCoords.lat, warehouseCoords.lng, o.lat_toko, o.lng_toko);
           if (jobId !== osrmSyncJobId) return;
           orderLegDistanceKmMap.set(String(o.id || ''), legKm);
           validStores.push({ id: o.id, customer: o.customer || o.id, lat: Number(o.lat_toko), lng: Number(o.lng_toko), legKm });
-          if (legKm > farthestKm) {
-            farthestKm = legKm;
-            farthestStore = o.customer || o.id || '-';
-          }
+          if (legKm > farthestKm) { farthestKm = legKm; farthestStore = o.customer || o.id || '-'; }
         }
 
-        let totalKm = 0;
-        let durationMin = 0;
-        let isRoad = false;
-        let source = 'none';
-
+        let totalKm = 0, durationMin = 0, isRoad = false, source = 'none';
         const trackCoords = [];
         drvTracks.forEach(tr => {
           const pts = Array.isArray(tr.snappedLatLngs) && tr.snappedLatLngs.length
@@ -1750,36 +1687,22 @@
         if (trackCoords.length >= 2) {
           const road = await fetchRoadRoute(trackCoords);
           if (jobId !== osrmSyncJobId) return;
-          totalKm = Number(road.distanceKm || 0);
-          durationMin = Number(road.durationMin || 0);
-          isRoad = Boolean(road.isRoad);
-          source = 'track';
+          totalKm = Number(road.distanceKm || 0); durationMin = Number(road.durationMin || 0); isRoad = Boolean(road.isRoad); source = 'track';
         } else if (validStores.length > 0) {
           const fallback = buildLocalOptimalRouteFallback(warehouseCoords.lat, warehouseCoords.lng, validStores);
           const road = await fetchRoadRoute(fallback.routeLatLngs);
           if (jobId !== osrmSyncJobId) return;
-          totalKm = Number(road.distanceKm != null ? road.distanceKm : fallback.totalKm);
-          durationMin = Number(road.durationMin != null ? road.durationMin : fallback.durationMin);
-          isRoad = Boolean(road.isRoad);
-          source = 'stores_loop';
+          totalKm = Number(road.distanceKm ?? fallback.totalKm); durationMin = Number(road.durationMin ?? fallback.durationMin); isRoad = Boolean(road.isRoad); source = 'stores_loop';
         }
 
-        const armada = (drvOrders[0] && drvOrders[0].armada) || 'CDE';
-        const fuel = resolveFleetFuelInfo(armada);
+        const fuel = resolveFleetFuelInfo(drvOrders[0]?.armada || 'CDE');
         const totalLiters = Number((totalKm / fuel.ratio).toFixed(2));
-        const totalFuelCost = Math.round(totalLiters * BIO_SOLAR_PRICE);
         const avgSpeedKmh = resolveTargetAvgSpeedKmh(validStores.length);
 
         nextMap.set(key, {
-          totalKm: Number(totalKm.toFixed(2)),
-          totalLiters,
-          totalFuelCost,
-          durationMin: durationMin || computeDurationFromKmAndSpeed(totalKm, avgSpeedKmh),
-          avgSpeedKmh,
-          farthestStore,
-          farthestKm: Number(farthestKm.toFixed(2)),
-          isRoad,
-          source
+          totalKm: Number(totalKm.toFixed(2)), totalLiters, totalFuelCost: Math.round(totalLiters * BIO_SOLAR_PRICE),
+          durationMin: durationMin || computeDurationFromKmAndSpeed(totalKm, avgSpeedKmh), avgSpeedKmh,
+          farthestStore, farthestKm: Number(farthestKm.toFixed(2)), isRoad, source
         });
       }
 
@@ -1810,8 +1733,7 @@
           }
           if (data.backendLinks) {
             const sh = document.getElementById('btnBackendSheet'), dr = document.getElementById('btnBackendDrive');
-            const sheetUrl = sanitizeUrl(data.backendLinks.spreadsheetUrl);
-            const driveUrl = sanitizeUrl(data.backendLinks.driveFolderUrl);
+            const sheetUrl = sanitizeUrl(data.backendLinks.spreadsheetUrl), driveUrl = sanitizeUrl(data.backendLinks.driveFolderUrl);
             if (sh && sheetUrl) { sh.href = sheetUrl; sh.classList.remove('d-none'); }
             if (dr && driveUrl) { dr.href = driveUrl; dr.classList.remove('d-none'); }
           }
@@ -1824,7 +1746,6 @@
 
           allAdminOrders = rawOrders.map(enrichOrderWithCoords);
           populateDriverSelects(data.drivers || [], allAdminOrders);
-
           latestGpsPositions = data.gpsPositions || [];
           latestDriverKpiRaw = data.driverKpi || [];
           populateCustomerMasterList(data.customers || []);
@@ -1853,28 +1774,21 @@
       isRequestBusy = true; showLoader('Menyimpan DO baru...');
       const payload = {
         menu_sumber: document.getElementById('formCreateDO')?.dataset?.wmsMenu || 'WMS_CHECKOUT',
-        customer: document.getElementById('doCustomer').value,
-        no_so: document.getElementById('doNoSO').value,
-        armada: document.getElementById('doArmada').value,
-        total_price: muatan,
-        biaya_pengiriman: ongkir,
+        customer: document.getElementById('doCustomer').value, no_so: document.getElementById('doNoSO').value,
+        armada: document.getElementById('doArmada').value, total_price: muatan, biaya_pengiriman: ongkir,
         kasus_khusus: pct > MAX_SHIPPING_PCT && kasusKhusus,
         alasan_kasus_khusus: pct > MAX_SHIPPING_PCT && kasusKhusus ? alasanKhusus : '',
-        alamat: document.getElementById('doAlamat').value,
-        sharelock_gps: document.getElementById('doSharelockGps').value.trim(),
+        alamat: document.getElementById('doAlamat').value, sharelock_gps: document.getElementById('doSharelockGps').value.trim(),
         email_supir: document.getElementById('doSupirSelect').value
       };
       tmsBackend.createDO(payload, getSavedAuth())
         .withSuccessHandler(res => {
-          hideLoader(); isRequestBusy = false;
-          alert(res?.message || 'DO berhasil dibuat.');
+          hideLoader(); isRequestBusy = false; alert(res?.message || 'DO berhasil dibuat.');
           document.getElementById('formCreateDO').reset();
           document.getElementById('formCreateDO').dataset.wmsMenu = 'WMS_CHECKOUT';
           document.getElementById('doAlasanKhususWrapper').classList.add('d-none');
           document.getElementById('doAlasanKhususManual').classList.add('d-none');
-          clearHandoffQueryParams();
-          updateShippingPolicyUI();
-          loadAdminData();
+          clearHandoffQueryParams(); updateShippingPolicyUI(); loadAdminData();
         })
         .withFailureHandler(err => { hideLoader(); isRequestBusy = false; alert('Gagal: ' + (err?.message || 'Error')); });
     }
@@ -1894,11 +1808,7 @@
       const s = document.getElementById('monStartDate')?.value || '', e = document.getElementById('monEndDate')?.value || '';
       const selectedDriver = document.getElementById('mapDriverSelect')?.value || 'ALL';
       document.getElementById('monDateRangeInfo').innerText = `Rentang tanggal: ${s || 'Awal'} s/d ${e || 'Akhir'}`;
-      const list = allAdminOrders.filter(o =>
-        matchesOrderFilter(o.status, currentOrderFilter) &&
-        matchesMonitoringDateRange(o, s, e) &&
-        matchesSelectedDriver(o, selectedDriver)
-      );
+      const list = allAdminOrders.filter(o => matchesOrderFilter(o.status, currentOrderFilter) && matchesMonitoringDateRange(o, s, e) && matchesSelectedDriver(o, selectedDriver));
       document.getElementById('admOrderTable').innerHTML = list.length ? list.map(o => {
         const st = normalizeOrderStatus(o.status);
         const fotos = (o.foto_urls || []).map(u => sanitizeUrl(u)).filter(Boolean).map((u, idx) => `<a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">Foto ${idx + 1}</a>`).join(', ');
@@ -1916,11 +1826,7 @@
       }).join('') : '<tr><td colspan="5" class="text-center text-muted py-3">Tidak ada DO.</td></tr>';
     }
 
-    function onSummaryFilterChange() {
-      syncAllowanceControlsWithDriverFilter();
-      renderDriverSummary();
-      renderAdminDriverKpiTable(latestDriverKpiRaw);
-    }
+    function onSummaryFilterChange() { syncAllowanceControlsWithDriverFilter(); renderDriverSummary(); renderAdminDriverKpiTable(latestDriverKpiRaw); }
 
     function renderDriverSummary() {
       const anchor = document.getElementById('summaryAnchorDate')?.value || '';
@@ -1928,49 +1834,29 @@
       const periodLabel = currentSummaryPeriod === 'DAILY' ? 'Harian' : (currentSummaryPeriod === 'MONTHLY' ? 'Bulanan' : 'Mingguan');
       document.getElementById('summaryPeriodDesc').innerText = `Periode: ${periodLabel}`;
 
-      const filtered = allAdminOrders.filter(o =>
-        isDateInPeriod(o.tanggal, anchor, currentSummaryPeriod) &&
-        matchesSelectedDriver(o, supir)
-      );
+      const filtered = allAdminOrders.filter(o => isDateInPeriod(o.tanggal, anchor, currentSummaryPeriod) && matchesSelectedDriver(o, supir));
       latestSummaryDetailRows = filtered;
       document.getElementById('summaryDetailCount').innerText = `${filtered.length} Item SO`;
 
       const groups = {};
       filtered.forEach(o => {
         const key = resolveOrderDriverKey(o) || '-';
-        if (!groups[key]) {
-          groups[key] = {
-            key,
-            label: resolveDriverDisplayName(o),
-            armada: o.armada || '-',
-            nilai: 0, ongkir: 0, dibawa: 0, terkirim: 0, gagal: 0,
-            fallbackKm: 0, nilaiOk: 0, nilaiFail: 0,
-            farthestStore: '-', farthestKm: 0
-          };
-        }
+        if (!groups[key]) groups[key] = { key, label: resolveDriverDisplayName(o), armada: o.armada || '-', nilai: 0, ongkir: 0, dibawa: 0, terkirim: 0, gagal: 0, fallbackKm: 0, nilaiOk: 0, nilaiFail: 0, farthestStore: '-', farthestKm: 0 };
         const g = groups[key];
         const val = Number(o.total_price) || 0, ong = Number(o.biaya_pengiriman) || 0;
         g.nilai += val; g.ongkir += ong; g.dibawa++;
         const st = normalizeOrderStatus(o.status);
-        if (st === 'TERKIRIM') { g.terkirim++; g.nilaiOk += val; }
-        else if (st === 'TIDAK_TERKIRIM') { g.gagal++; g.nilaiFail += val; }
-
+        if (st === 'TERKIRIM') { g.terkirim++; g.nilaiOk += val; } else if (st === 'TIDAK_TERKIRIM') { g.gagal++; g.nilaiFail += val; }
         if (hasValidCoords(o.lat_toko, o.lng_toko)) {
           const cachedLeg = orderLegDistanceKmMap.get(String(o.id || ''));
           const legKm = cachedLeg != null ? cachedLeg : Number((haversineKm(warehouseCoords.lat, warehouseCoords.lng, o.lat_toko, o.lng_toko) * 1.3).toFixed(2));
           g.fallbackKm += legKm;
-          if (legKm > g.farthestKm) {
-            g.farthestKm = legKm;
-            g.farthestStore = o.customer || o.id || '-';
-          }
+          if (legKm > g.farthestKm) { g.farthestKm = legKm; g.farthestStore = o.customer || o.id || '-'; }
         }
       });
 
-      const rows = Object.values(groups);
-      let totNilai = 0, totOngkir = 0, totDibawa = 0, totOk = 0, totFail = 0, totKm = 0, totLiter = 0, totSolar = 0;
-      let totMeal = 0, totOvernight = 0, globalFarthestKm = 0, globalFarthestStore = '-';
-
-      const enrichedRows = rows.map(g => {
+      let totNilai = 0, totOngkir = 0, totDibawa = 0, totOk = 0, totFail = 0, totKm = 0, totLiter = 0, totSolar = 0, totMeal = 0, totOvernight = 0, globalFarthestKm = 0, globalFarthestStore = '-';
+      const enrichedRows = Object.values(groups).map(g => {
         const osrm = driverOsrmMetricsMap.get(g.key);
         const fuel = resolveFleetFuelInfo(g.armada);
         const km = osrm ? Number(osrm.totalKm || 0) : Number(g.fallbackKm.toFixed(2));
@@ -1979,20 +1865,16 @@
         const farthestKm = osrm && osrm.farthestKm > 0 ? osrm.farthestKm : g.farthestKm;
         const farthestStore = osrm && osrm.farthestKm > 0 ? osrm.farthestStore : g.farthestStore;
         const pct = computeRatioPct(g.nilai, g.ongkir);
-
         const pref = getDriverAllowancePref(g.key);
         const allow = computeDriverAllowance(farthestKm, pref.helpers, pref.overnight);
 
         totNilai += g.nilai; totOngkir += g.ongkir; totDibawa += g.dibawa; totOk += g.terkirim; totFail += g.gagal;
-        totKm += km; totLiter += liter; totSolar += solar;
-        totMeal += allow.mealTotal; totOvernight += allow.overnightTotal;
+        totKm += km; totLiter += liter; totSolar += solar; totMeal += allow.mealTotal; totOvernight += allow.overnightTotal;
         if (farthestKm > globalFarthestKm) { globalFarthestKm = farthestKm; globalFarthestStore = farthestStore; }
-
         return { ...g, km, liter, solar, pct, farthestKm, farthestStore, allow, isRoad: Boolean(osrm && osrm.isRoad) };
       });
 
       latestSummaryRows = enrichedRows;
-
       document.getElementById('driverSummaryTable').innerHTML = enrichedRows.length ? enrichedRows.map(g => `<tr>
         <td><b>${escapeHtml(g.label)}</b><br><small class="text-muted">${escapeHtml(g.armada)}</small></td>
         <td class="text-end">${escapeHtml(formatRupiah(g.nilai))}</td>
@@ -2053,12 +1935,10 @@
     }
 
     function exportSummaryCSV() {
-      const lines = ['SUPIR,ARMADA,DO_DIBAWA,DO_TERKIRIM,DO_GAGAL,TOKO_TERJAUH,JARAK_TERJAUH_KM,TOTAL_KM_OSRM,KRUP_ORG,NGINAP,UANG_MAKAN,UANG_NGINAP,TOTAL_UANG_SAKU'];
+      const lines = ['SUPIR,ARMADA,DO_DIBAWA,DO_TERKIRIM,DO_GAGAL,TOKO_TERJAUH,JARAK_TERJAUH_KM,TOTAL_KM_OSRM,KRU_ORG,NGINAP,UANG_MAKAN,UANG_NGINAP,TOTAL_UANG_SAKU'];
       (latestSummaryRows || []).forEach(g => lines.push([
-        g.label, g.armada, g.dibawa, g.terkirim, g.gagal,
-        g.farthestStore, g.farthestKm.toFixed(2), g.km.toFixed(2),
-        g.allow.headcount, g.allow.overnight ? 'YA' : 'TIDAK',
-        g.allow.mealTotal, g.allow.overnightTotal, g.allow.grandTotal
+        g.label, g.armada, g.dibawa, g.terkirim, g.gagal, g.farthestStore, g.farthestKm.toFixed(2), g.km.toFixed(2),
+        g.allow.headcount, g.allow.overnight ? 'YA' : 'TIDAK', g.allow.mealTotal, g.allow.overnightTotal, g.allow.grandTotal
       ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')));
       try {
         const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
@@ -2069,17 +1949,8 @@
     }
 
     function exportSummaryPDF() { window.print(); }
-
-    function onAdminMapDriverChange() {
-      clearOptimalRoute();
-      renderAdminOrderTable();
-      loadMapRouteHistory();
-    }
-
-    function onAdminMapDateChange() {
-      clearOptimalRoute();
-      loadMapRouteHistory();
-    }
+    function onAdminMapDriverChange() { clearOptimalRoute(); renderAdminOrderTable(); loadMapRouteHistory(); }
+    function onAdminMapDateChange() { clearOptimalRoute(); loadMapRouteHistory(); }
 
     function loadMapRouteHistory() {
       if (!adminMap) return;
@@ -2087,17 +1958,11 @@
       const tanggal = document.getElementById('mapDateFilter')?.value || '';
       tmsBackend.getDriverGpsRouteHistory({ email_supir: driver, tanggal }, getSavedAuth())
         .withSuccessHandler(res => {
-          const allTracks = (res && res.tracks) || [];
-          latestRouteTracks = allTracks.filter(tr => {
-            const fakeOrder = { email_supir: tr.email_supir || tr.driver_email || tr.email || '', nama_supir: tr.nama_supir || tr.nama || '' };
-            return matchesSelectedDriver(fakeOrder, driver);
-          });
-          const allReports = (res && res.reportPoints) || [];
-          latestReportPoints = allReports.filter(p => {
-            const fakeOrder = { email_supir: p.email_supir || p.email || '', nama_supir: p.nama_supir || p.nama || '' };
-            return matchesSelectedDriver(fakeOrder, driver);
-          });
-          const sum = (res && res.overallSummary) || { totalKm: 0, durationMin: 0, avgSpeedKmh: DEFAULT_AVG_SPEED_KMH, totalLiters: 0, totalFuelCost: 0 };
+          const allTracks = res?.tracks || [];
+          latestRouteTracks = allTracks.filter(tr => matchesSelectedDriver({ email_supir: tr.email_supir || tr.driver_email || tr.email || '', nama_supir: tr.nama_supir || tr.nama || '' }, driver));
+          const allReports = res?.reportPoints || [];
+          latestReportPoints = allReports.filter(p => matchesSelectedDriver({ email_supir: p.email_supir || p.email || '', nama_supir: p.nama_supir || p.nama || '' }, driver));
+          const sum = res?.overallSummary || { totalKm: 0, durationMin: 0, avgSpeedKmh: DEFAULT_AVG_SPEED_KMH, totalLiters: 0, totalFuelCost: 0 };
           document.getElementById('mapTotalKmText').innerText = `${Number(sum.totalKm || 0).toFixed(2)} km`;
           document.getElementById('mapTotalFuelLiterText').innerText = `${Number(sum.totalLiters || 0).toFixed(2)} Liter`;
           document.getElementById('mapTotalFuelCostText').innerText = formatRupiah(sum.totalFuelCost || 0);
@@ -2106,42 +1971,31 @@
           renderMapLayers();
           recomputeDriverOsrmMetrics(allAdminOrders, allTracks);
         })
-        .withFailureHandler(() => {
-          renderMapLayers();
-          recomputeDriverOsrmMetrics(allAdminOrders, []);
-        });
+        .withFailureHandler(() => { renderMapLayers(); recomputeDriverOsrmMetrics(allAdminOrders, []); });
     }
 
     function renderMapLayers() {
       if (!adminMap) return;
       const selectedDriver = document.getElementById('mapDriverSelect')?.value || 'ALL';
       [routeLayerGroup, storeLayerGroup, reportLayerGroup, warehouseLayerGroup, markerGroup].forEach(g => g && g.clearLayers());
-
-      L.circleMarker([warehouseCoords.lat, warehouseCoords.lng], { radius: 9, color: '#0f172a', fillColor: '#0f172a', fillOpacity: 0.9 })
-        .bindPopup(`<b>🏭 ${escapeHtml(warehouseCoords.name)}</b>`).addTo(warehouseLayerGroup);
+      L.circleMarker([warehouseCoords.lat, warehouseCoords.lng], { radius: 9, color: '#0f172a', fillColor: '#0f172a', fillOpacity: 0.9 }).bindPopup(`<b>🏭 ${escapeHtml(warehouseCoords.name)}</b>`).addTo(warehouseLayerGroup);
 
       let routePts = 0, storePts = 0, reportPts = 0;
       const bounds = [[warehouseCoords.lat, warehouseCoords.lng]];
 
       if (document.getElementById('toggleRouteLine')?.checked) {
         latestRouteTracks.forEach((tr, idx) => {
-          const rawCoords = Array.isArray(tr.snappedLatLngs) && tr.snappedLatLngs.length
-            ? tr.snappedLatLngs
-            : (tr.points || []).map(p => [Number(p.lat), Number(p.lng)]).filter(c => hasValidCoords(c[0], c[1]));
+          const rawCoords = Array.isArray(tr.snappedLatLngs) && tr.snappedLatLngs.length ? tr.snappedLatLngs : (tr.points || []).map(p => [Number(p.lat), Number(p.lng)]).filter(c => hasValidCoords(c[0], c[1]));
           if (rawCoords.length >= 2) {
             const key = buildRouteCacheKey(rawCoords);
             const cached = roadSnapCache.get(key);
-            const drawCoords = cached && cached.latLngs && cached.latLngs.length >= 2 ? cached.latLngs : rawCoords;
+            const drawCoords = cached?.latLngs?.length >= 2 ? cached.latLngs : rawCoords;
             L.polyline(drawCoords, { color: ROUTE_PALETTE[idx % ROUTE_PALETTE.length], weight: 4, opacity: 0.85 }).addTo(routeLayerGroup);
             routePts += drawCoords.length;
             drawCoords.forEach(c => bounds.push(c));
-
             if (!cached && !roadSnapInFlight.has(key)) {
               roadSnapInFlight.add(key);
-              fetchRoadRoute(rawCoords).then(() => {
-                roadSnapInFlight.delete(key);
-                renderMapLayers();
-              });
+              fetchRoadRoute(rawCoords).then(() => { roadSnapInFlight.delete(key); renderMapLayers(); });
             }
           }
         });
@@ -2159,17 +2013,15 @@
 
       if (document.getElementById('toggleReportMarkers')?.checked) {
         latestReportPoints.forEach(p => {
-          if (!hasValidCoords(p.lat, p.lng)) return;
-          L.circleMarker([p.lat, p.lng], { radius: 6, color: '#15803d', fillColor: '#16a34a', fillOpacity: 0.9 })
-            .bindPopup(`<b>${escapeHtml(p.nama)}</b><br>${escapeHtml(p.aktivitas)}`).addTo(reportLayerGroup);
-          reportPts++;
+          if (hasValidCoords(p.lat, p.lng)) {
+            L.circleMarker([p.lat, p.lng], { radius: 6, color: '#15803d', fillColor: '#16a34a', fillOpacity: 0.9 }).bindPopup(`<b>${escapeHtml(p.nama)}</b><br>${escapeHtml(p.aktivitas)}`).addTo(reportLayerGroup);
+            reportPts++;
+          }
         });
       }
 
       latestGpsPositions.filter(g => matchesSelectedDriver(g, selectedDriver)).forEach(g => {
-        if (!hasValidCoords(g.lat, g.lng)) return;
-        L.circleMarker([g.lat, g.lng], { radius: 8, color: '#991b1b', fillColor: '#dc2626', fillOpacity: 0.95 })
-          .bindPopup(`<b>🚚 ${escapeHtml(g.nama)}</b><br>${escapeHtml(g.timestamp)}`).addTo(markerGroup);
+        if (hasValidCoords(g.lat, g.lng)) L.circleMarker([g.lat, g.lng], { radius: 8, color: '#991b1b', fillColor: '#dc2626', fillOpacity: 0.95 }).bindPopup(`<b>🚚 ${escapeHtml(g.nama)}</b><br>${escapeHtml(g.timestamp)}`).addTo(markerGroup);
       });
 
       document.getElementById('mapPointsCounter').innerText = `${routePts} titik rute • ${storePts} titik toko • ${reportPts} titik laporan`;
@@ -2179,16 +2031,8 @@
     async function calculateEfficientStoreRoute() {
       const selectedDriver = document.getElementById('mapDriverSelect')?.value || 'ALL';
       const filteredOrders = allAdminOrders.filter(o => matchesSelectedDriver(o, selectedDriver));
-      const activeStores = filteredOrders
-        .filter(o => normalizeOrderStatus(o.status) !== 'TERKIRIM' && hasValidCoords(o.lat_toko, o.lng_toko))
-        .map(o => ({ id_do: o.id, no_so: o.no_so, customer: o.customer, alamat: o.alamat, lat: Number(o.lat_toko), lng: Number(o.lng_toko) }));
-
-      const stores = activeStores.length
-        ? activeStores
-        : filteredOrders
-            .filter(o => hasValidCoords(o.lat_toko, o.lng_toko))
-            .map(o => ({ id_do: o.id, no_so: o.no_so, customer: o.customer, alamat: o.alamat, lat: Number(o.lat_toko), lng: Number(o.lng_toko) }));
-
+      const activeStores = filteredOrders.filter(o => normalizeOrderStatus(o.status) !== 'TERKIRIM' && hasValidCoords(o.lat_toko, o.lng_toko)).map(o => ({ id_do: o.id, no_so: o.no_so, customer: o.customer, alamat: o.alamat, lat: Number(o.lat_toko), lng: Number(o.lng_toko) }));
+      const stores = activeStores.length ? activeStores : filteredOrders.filter(o => hasValidCoords(o.lat_toko, o.lng_toko)).map(o => ({ id_do: o.id, no_so: o.no_so, customer: o.customer, alamat: o.alamat, lat: Number(o.lat_toko), lng: Number(o.lng_toko) }));
       if (!stores.length) return alert('Tidak ada titik GPS toko valid untuk filter supir ini.');
 
       const fallback = buildLocalOptimalRouteFallback(warehouseCoords.lat, warehouseCoords.lng, stores);
@@ -2196,19 +2040,12 @@
       drawOptimalRouteOnAdminMap(fallback);
 
       const road = await fetchRoadRoute(fallback.routeLatLngs);
-      if (road && Array.isArray(road.latLngs) && road.latLngs.length >= 2) {
+      if (road?.latLngs?.length >= 2) {
         const avgSpeedKmh = resolveTargetAvgSpeedKmh(stores.length);
-        const totalKm = road.distanceKm != null ? road.distanceKm : fallback.totalKm;
-        const durationMin = road.durationMin != null ? road.durationMin : computeDurationFromKmAndSpeed(totalKm, avgSpeedKmh);
-        const roadRoute = {
-          ...fallback,
-          routeLatLngs: road.latLngs,
-          totalKm,
-          durationMin,
-          isRoad: road.isRoad
-        };
-        latestOptimalRouteData = roadRoute;
-        drawOptimalRouteOnAdminMap(roadRoute);
+        const totalKm = road.distanceKm ?? fallback.totalKm;
+        const durationMin = road.durationMin ?? computeDurationFromKmAndSpeed(totalKm, avgSpeedKmh);
+        latestOptimalRouteData = { ...fallback, routeLatLngs: road.latLngs, totalKm, durationMin, isRoad: road.isRoad };
+        drawOptimalRouteOnAdminMap(latestOptimalRouteData);
       }
     }
 
@@ -2222,13 +2059,9 @@
       document.getElementById('optRouteDistBadge').innerText = `${Number(routeData.totalKm || 0).toFixed(2)} km`;
       document.getElementById('optRouteTimeBadge').innerText = `${Number(routeData.durationMin || 0)} mnt`;
       const srcBadge = document.getElementById('optRouteSourceBadge');
-      if (srcBadge) {
-        srcBadge.classList.remove('d-none');
-        srcBadge.innerText = routeData.isRoad ? 'Rute Jalan Raya (OSRM)' : 'Estimasi Garis';
-      }
-      const driverLabel = document.getElementById('mapDriverSelect')?.value === 'ALL'
-        ? 'Semua Supir'
-        : resolveDriverDisplayName(document.getElementById('mapDriverSelect')?.value || '');
+      if (srcBadge) { srcBadge.classList.remove('d-none'); srcBadge.innerText = routeData.isRoad ? 'Rute Jalan Raya (OSRM)' : 'Estimasi Garis'; }
+      const driverVal = document.getElementById('mapDriverSelect')?.value || 'ALL';
+      const driverLabel = driverVal === 'ALL' ? 'Semua Supir' : resolveDriverDisplayName(driverVal);
       document.getElementById('optRouteOriginText').innerText = `Supir: ${driverLabel} • Start & Finish: ${warehouseCoords.name}`;
       document.getElementById('optRouteSequenceList').innerHTML = (routeData.orderedStores || []).map(s => `<li><b>${escapeHtml(s.customer)}</b> (${escapeHtml(s.id_do)})</li>`).join('');
     }
@@ -2242,24 +2075,20 @@
 
     function openResendPickerModal() {
       const failed = allAdminOrders.filter(o => normalizeOrderStatus(o.status) === 'TIDAK_TERKIRIM');
-      const sel = document.getElementById('resendDoSelect');
       if (!failed.length) return alert('Tidak ada DO dengan status DO Tidak Terkirim.');
-      sel.innerHTML = failed.map(o => `<option value="${escapeHtml(o.id)}">${escapeHtml(o.id)} - ${escapeHtml(o.customer)}</option>`).join('');
-      syncResendFields();
-      resendModal.show();
+      document.getElementById('resendDoSelect').innerHTML = failed.map(o => `<option value="${escapeHtml(o.id)}">${escapeHtml(o.id)} - ${escapeHtml(o.customer)}</option>`).join('');
+      syncResendFields(); resendModal.show();
     }
 
     function openResendModalForId(id) {
       const failed = allAdminOrders.filter(o => normalizeOrderStatus(o.status) === 'TIDAK_TERKIRIM');
       document.getElementById('resendDoSelect').innerHTML = failed.map(o => `<option value="${escapeHtml(o.id)}">${escapeHtml(o.id)} - ${escapeHtml(o.customer)}</option>`).join('');
       document.getElementById('resendDoSelect').value = id;
-      syncResendFields();
-      resendModal.show();
+      syncResendFields(); resendModal.show();
     }
 
     function syncResendFields() {
-      const id = document.getElementById('resendDoSelect').value;
-      const o = allAdminOrders.find(x => x.id === id);
+      const o = allAdminOrders.find(x => x.id === document.getElementById('resendDoSelect').value);
       if (o) {
         if (o.email_supir) document.getElementById('resendSupirSelect').value = o.email_supir;
         if (o.armada) document.getElementById('resendArmadaSelect').value = o.armada;
@@ -2268,12 +2097,7 @@
 
     function submitResendDO() {
       if (isRequestBusy) return;
-      const payload = {
-        id_do: document.getElementById('resendDoSelect').value,
-        email_supir: document.getElementById('resendSupirSelect').value,
-        armada: document.getElementById('resendArmadaSelect').value,
-        catatan: document.getElementById('resendCatatan').value.trim()
-      };
+      const payload = { id_do: document.getElementById('resendDoSelect').value, email_supir: document.getElementById('resendSupirSelect').value, armada: document.getElementById('resendArmadaSelect').value, catatan: document.getElementById('resendCatatan').value.trim() };
       isRequestBusy = true; showLoader('Mengirim ulang DO...');
       tmsBackend.resendUndeliveredDO(payload, getSavedAuth())
         .withSuccessHandler(res => { hideLoader(); isRequestBusy = false; resendModal.hide(); alert(res?.message || 'DO dikirim ulang.'); loadAdminData(); })
@@ -2281,20 +2105,16 @@
     }
 
     function openDeleteModalForId(id) {
-      document.getElementById('deleteDoId').value = id;
-      document.getElementById('deleteDoIdText').innerText = id;
-      document.getElementById('deleteReasonPreset').value = '';
-      document.getElementById('deleteReasonManual').value = '';
-      document.getElementById('deleteReasonManual').classList.add('d-none');
-      deleteModal.show();
+      document.getElementById('deleteDoId').value = id; document.getElementById('deleteDoIdText').innerText = id;
+      document.getElementById('deleteReasonPreset').value = ''; document.getElementById('deleteReasonManual').value = '';
+      document.getElementById('deleteReasonManual').classList.add('d-none'); deleteModal.show();
     }
 
     function syncDeleteReasonInput() { document.getElementById('deleteReasonManual').classList.toggle('d-none', document.getElementById('deleteReasonPreset').value !== 'CUSTOM'); }
 
     function submitDeleteDO() {
       if (isRequestBusy) return;
-      const id = document.getElementById('deleteDoId').value;
-      const preset = document.getElementById('deleteReasonPreset').value;
+      const id = document.getElementById('deleteDoId').value, preset = document.getElementById('deleteReasonPreset').value;
       const reason = preset === 'CUSTOM' ? document.getElementById('deleteReasonManual').value.trim() : preset;
       if (!reason) return alert('Wajib mengisi keterangan khusus penghapusan.');
       isRequestBusy = true; showLoader('Menghapus DO...');
@@ -2310,9 +2130,7 @@
         currentLat = pos.coords.latitude; currentLng = pos.coords.longitude;
         document.getElementById('gpsStatusText').innerText = `📡 GPS aktif: ${currentLat.toFixed(5)}, ${currentLng.toFixed(5)}`;
         tmsBackend.logLiveGps(currentLat, currentLng, 'Update Lokasi Otomatis', getSavedAuth()).withSuccessHandler(() => {}).withFailureHandler(() => {});
-      }, () => {
-        document.getElementById('gpsStatusText').innerText = '⚠️ GPS tidak tersedia / izin ditolak.';
-      }, { enableHighAccuracy: true, maximumAge: 15000 });
+      }, () => { document.getElementById('gpsStatusText').innerText = '⚠️ GPS tidak tersedia / izin ditolak.'; }, { enableHighAccuracy: true, maximumAge: 15000 });
     }
 
     function loadDriverData() {
@@ -2339,14 +2157,19 @@
           document.getElementById('tripStatusBadge').innerText = ts.active ? 'SEDANG TRIP' : 'BELUM START';
           document.getElementById('tripStatusBadge').className = 'badge ' + (ts.active ? 'bg-success' : 'bg-secondary');
           document.getElementById('tripSummaryInfo').innerText = ts.active ? `Start: ${ts.startTime || '-'} • ${Number(ts.cumulativeKm || 0).toFixed(2)} km` : 'Status: Siap berangkat dari gudang';
-
-          renderDriverOrderList();
-          renderDriverMapStores();
+          renderDriverOrderList(); renderDriverMapStores();
         })
         .withFailureHandler(err => { hideLoader(); alert('Gagal memuat data supir: ' + (err?.message || 'Error')); });
     }
 
-    function setDriverOrderFilter(f) { currentDriverFilter = f; document.getElementById('drvActiveFilterLabel').innerText = 'Filter: ' + f; renderDriverOrderList(); }
+    function setDriverOrderFilter(f) {
+      currentDriverFilter = f;
+      document.querySelectorAll('#viewDriver .filter-card').forEach(el => el.classList.remove('is-active'));
+      const map = { ALL: 'drvFilterAll', MENUNGGU_KIRIM: 'drvFilterMenunggu', PROSES_KIRIM: 'drvFilterProses', TIDAK_TERKIRIM: 'drvFilterGagal', TERKIRIM: 'drvFilterDone' };
+      if (map[f]) document.getElementById(map[f])?.classList.add('is-active');
+      document.getElementById('drvActiveFilterLabel').innerText = 'Filter: ' + f;
+      renderDriverOrderList();
+    }
 
     function renderDriverOrderList() {
       const list = allDriverOrders.filter(o => currentDriverFilter === 'ALL' || normalizeOrderStatus(o.status) === currentDriverFilter);
@@ -2354,29 +2177,23 @@
       if (!list.length) { wrap.innerHTML = '<div class="alert alert-light border text-center small">Tidak ada DO.</div>'; return; }
       wrap.innerHTML = list.map(o => {
         const st = normalizeOrderStatus(o.status);
-        const btns = st !== 'TERKIRIM' ? `
-          <div class="d-flex gap-2 mt-2 flex-wrap">
-            <button type="button" class="btn btn-sm btn-outline-primary" onclick="handleArrivedAtDO('${escapeHtml(o.id)}')">📍 Sampai Tujuan</button>
-            <button type="button" class="btn btn-sm btn-success" onclick="openCompleteModal('${escapeHtml(o.id)}')">✅ Selesaikan DO</button>
-            <button type="button" class="btn btn-sm btn-danger" onclick="openUndeliveredModal('${escapeHtml(o.id)}')">❌ Tidak Terkirim</button>
-          </div>` : '';
-        return `<div class="card card-stat p-3 mb-2">
-          <div class="d-flex justify-content-between align-items-start gap-2">
-            <div><b>${escapeHtml(o.id)}</b> — ${escapeHtml(o.customer)}<br><small class="text-muted">${escapeHtml(o.alamat)}</small></div>
-            ${getStatusBadgeHtml(st)}
-          </div>
-          ${btns}
-        </div>`;
+        const btns = st !== 'TERKIRIM' ? `<div class="d-flex gap-2 mt-2 flex-wrap"><button type="button" class="btn btn-sm btn-outline-primary" onclick="handleArrivedAtDO('${escapeHtml(o.id)}')">📍 Sampai Tujuan</button><button type="button" class="btn btn-sm btn-success" onclick="openCompleteModal('${escapeHtml(o.id)}')">✅ Selesaikan DO</button><button type="button" class="btn btn-sm btn-danger" onclick="openUndeliveredModal('${escapeHtml(o.id)}')">❌ Tidak Terkirim</button></div>` : '';
+        return `<div class="card card-stat p-3 mb-2"><div class="d-flex justify-content-between align-items-start gap-2"><div><b>${escapeHtml(o.id)}</b> — ${escapeHtml(o.customer)}<br><small class="text-muted">${escapeHtml(o.alamat)}</small></div>${getStatusBadgeHtml(st)}</div>${btns}</div>`;
       }).join('');
     }
 
     function renderDriverMapStores() {
       if (!driverMap || !driverStoreLayerGroup || !driverWarehouseLayerGroup) return;
       driverStoreLayerGroup.clearLayers(); driverWarehouseLayerGroup.clearLayers();
+      const bounds = [[warehouseCoords.lat, warehouseCoords.lng]];
       L.circleMarker([warehouseCoords.lat, warehouseCoords.lng], { radius: 8, color: '#0f172a', fillColor: '#0f172a', fillOpacity: 0.9 }).addTo(driverWarehouseLayerGroup);
       allDriverOrders.forEach(o => {
-        if (hasValidCoords(o.lat_toko, o.lng_toko)) L.circleMarker([o.lat_toko, o.lng_toko], { radius: 7, color: '#b45309', fillColor: '#f59e0b', fillOpacity: 0.9 }).bindPopup(`<b>${escapeHtml(o.customer)}</b>`).addTo(driverStoreLayerGroup);
+        if (hasValidCoords(o.lat_toko, o.lng_toko)) {
+          L.circleMarker([o.lat_toko, o.lng_toko], { radius: 7, color: '#b45309', fillColor: '#f59e0b', fillOpacity: 0.9 }).bindPopup(`<b>${escapeHtml(o.customer)}</b>`).addTo(driverStoreLayerGroup);
+          bounds.push([o.lat_toko, o.lng_toko]);
+        }
       });
+      if (bounds.length > 1) driverMap.fitBounds(bounds, { padding: [24, 24] });
     }
 
     async function calculateDriverEfficientRoute() {
@@ -2385,9 +2202,9 @@
       const rt = buildLocalOptimalRouteFallback(warehouseCoords.lat, warehouseCoords.lng, stores);
       latestDriverOptimalRouteData = rt;
       const road = await fetchRoadRoute(rt.routeLatLngs);
-      const drawCoords = road && road.latLngs && road.latLngs.length >= 2 ? road.latLngs : rt.routeLatLngs;
-      const totalKm = road && road.distanceKm != null ? road.distanceKm : rt.totalKm;
-      const durationMin = road && road.durationMin != null ? road.durationMin : rt.durationMin;
+      const drawCoords = road?.latLngs?.length >= 2 ? road.latLngs : rt.routeLatLngs;
+      const totalKm = road?.distanceKm ?? rt.totalKm;
+      const durationMin = road?.durationMin ?? rt.durationMin;
 
       if (driverOptimalRouteLayerGroup) { driverOptimalRouteLayerGroup.clearLayers(); L.polyline(drawCoords, { color: '#059669', weight: 4, dashArray: '6,6' }).addTo(driverOptimalRouteLayerGroup); }
       document.getElementById('drvOptimalRoutePanel').classList.remove('d-none');
@@ -2412,7 +2229,7 @@
     function openUndeliveredModal(id) { failPhotos = []; document.getElementById('failDoId').value = id; document.getElementById('failDoIdText').innerText = id; document.getElementById('failPhotoPreview').innerHTML = ''; failModal.show(); }
 
     function handlePhotoInput(e, mode) {
-      const files = Array.from((e && e.target && e.target.files) || []).slice(0, 5);
+      const files = Array.from(e?.target?.files || []).slice(0, 5);
       const targetArr = mode === 'start' ? startPhotos : mode === 'finish' ? finishPhotos : mode === 'fail' ? failPhotos : customerPhotos;
       const previewId = mode === 'start' ? 'startPhotoPreview' : mode === 'finish' ? 'finishPhotoPreview' : mode === 'fail' ? 'failPhotoPreview' : mode === 'customer' ? 'custPhotoPreview' : 'photoPreviewContainer';
       const arr = mode === 'complete' ? processedPhotos : targetArr;
@@ -2430,10 +2247,7 @@
             canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
             const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
             arr.push({ dataUrl });
-            const el = document.createElement('img');
-            el.src = dataUrl;
-            el.className = 'photo-preview';
-            prev.appendChild(el);
+            const el = document.createElement('img'); el.src = dataUrl; el.className = 'photo-preview'; prev.appendChild(el);
           };
           img.src = ev.target.result;
         };
@@ -2468,8 +2282,7 @@
 
     function submitCompleteDO() {
       if (isRequestBusy) return;
-      const idDo = document.getElementById('modalDoId').value;
-      const ket = document.getElementById('modalKeterangan').value.trim();
+      const idDo = document.getElementById('modalDoId').value, ket = document.getElementById('modalKeterangan').value.trim();
       if (!ket || !processedPhotos.length) return alert('Keterangan dan 1–5 foto wajib diisi.');
       isRequestBusy = true; showLoader('Mengirim bukti DO...');
       tmsBackend.completeDeliveryOrder({ id_do: idDo, keterangan: ket, lat: currentLat, lng: currentLng, photos: processedPhotos }, getSavedAuth())
@@ -2479,8 +2292,7 @@
 
     function submitUndeliveredDO() {
       if (isRequestBusy) return;
-      const idDo = document.getElementById('failDoId').value;
-      const ket = document.getElementById('failKeterangan').value.trim();
+      const idDo = document.getElementById('failDoId').value, ket = document.getElementById('failKeterangan').value.trim();
       if (!ket || !failPhotos.length) return alert('Alasan dan 1–5 foto wajib diisi.');
       isRequestBusy = true; showLoader('Menandai DO tidak terkirim...');
       tmsBackend.markUndeliveredDO({ id_do: idDo, keterangan: ket, lat: currentLat, lng: currentLng, photos: failPhotos }, getSavedAuth())
@@ -2505,13 +2317,19 @@
           const sel = document.getElementById('customerActiveOrderSelect');
           sel.innerHTML = '<option value="">-- Pilih DO --</option>' + allCustomerOrders.map(o => `<option value="${escapeHtml(o.id)}">${escapeHtml(o.id)} (${escapeHtml(o.status)})</option>`).join('');
           if (data.activeOrder) { sel.value = data.activeOrder.id; selectedCustomerDoId = data.activeOrder.id; }
-          handleCustomerOrderSelectionChange();
-          renderCustomerOrderList();
+          handleCustomerOrderSelectionChange(); renderCustomerOrderList();
         })
         .withFailureHandler(err => { hideLoader(); alert('Gagal memuat data customer: ' + (err?.message || 'Error')); });
     }
 
-    function setCustomerOrderFilter(f) { currentCustomerFilter = f; document.getElementById('custActiveFilterLabel').innerText = 'Filter: ' + f; renderCustomerOrderList(); }
+    function setCustomerOrderFilter(f) {
+      currentCustomerFilter = f;
+      document.querySelectorAll('#viewCustomer .filter-card').forEach(el => el.classList.remove('is-active'));
+      const map = { ALL: 'custFilterAll', MENUNGGU_KIRIM: 'custFilterMenunggu', PROSES_KIRIM: 'custFilterProses', TIDAK_TERKIRIM: 'custFilterGagal', TERKIRIM: 'custFilterDone' };
+      if (map[f]) document.getElementById(map[f])?.classList.add('is-active');
+      document.getElementById('custActiveFilterLabel').innerText = 'Filter: ' + f;
+      renderCustomerOrderList();
+    }
 
     async function handleCustomerOrderSelectionChange() {
       const id = document.getElementById('customerActiveOrderSelect').value;
@@ -2525,7 +2343,7 @@
       if (o && o.tampilkan_rute_map && hasValidCoords(o.lat_toko, o.lng_toko)) {
         const rawCoords = Array.isArray(o.route_lat_lngs) && o.route_lat_lngs.length ? o.route_lat_lngs : [[warehouseCoords.lat, warehouseCoords.lng], [o.lat_toko, o.lng_toko]];
         const road = await fetchRoadRoute(rawCoords);
-        const coords = road && road.latLngs && road.latLngs.length >= 2 ? road.latLngs : rawCoords;
+        const coords = road?.latLngs?.length >= 2 ? road.latLngs : rawCoords;
         L.polyline(coords, { color: '#2563eb', weight: 4 }).addTo(customerLayerGroup);
         L.circleMarker([o.lat_toko, o.lng_toko], { radius: 8, color: '#15803d', fillColor: '#16a34a', fillOpacity: 0.9 }).addTo(customerLayerGroup);
         customerMap.fitBounds(coords, { padding: [24, 24] });
@@ -2538,28 +2356,20 @@
       if (!list.length) { wrap.innerHTML = '<div class="alert alert-light border text-center small">Belum ada pesanan.</div>'; return; }
       wrap.innerHTML = list.map(o => {
         const st = normalizeOrderStatus(o.status);
-        const btn = st !== 'TERKIRIM' ? `<button type="button" class="btn btn-sm btn-success mt-2" onclick="openCustomerConfirmModal('${escapeHtml(o.id)}')">✅ Konfirmasi Diterima & Rating</button>` : `<div class="small text-success mt-1">Rating: ${o.rating_kepuasan ? `⭐ ${Number(o.rating_kepuasan).toFixed(1)}/5` : '-'}</div>`;
-        return `<div class="card card-stat p-3 mb-2">
-          <div class="d-flex justify-content-between align-items-start"><div><b>${escapeHtml(o.id)}</b> — ${escapeHtml(o.no_so || '-')}<br><small class="text-muted">${escapeHtml(o.alamat)}</small></div>${getStatusBadgeHtml(st)}</div>
-          ${btn}
-        </div>`;
+        const btn = st !== 'TERKIRIM' ? `<button type="button" class="btn btn-sm btn-success mt-2" onclick="openCustomerConfirmModal('${escapeHtml(o.id)}')">✅ Konfirmasi Diterima &amp; Rating</button>` : `<div class="small text-success mt-1">Rating: ${o.rating_kepuasan ? `⭐ ${Number(o.rating_kepuasan).toFixed(1)}/5` : '-'}</div>`;
+        return `<div class="card card-stat p-3 mb-2"><div class="d-flex justify-content-between align-items-start"><div><b>${escapeHtml(o.id)}</b> — ${escapeHtml(o.no_so || '-')}<br><small class="text-muted">${escapeHtml(o.alamat)}</small></div>${getStatusBadgeHtml(st)}</div>${btn}</div>`;
       }).join('');
     }
 
     function openCustomerConfirmModal(idDo) {
-      customerPhotos = [];
-      document.getElementById('custConfirmDoId').value = idDo;
-      document.getElementById('custConfirmDoIdText').innerText = idDo;
-      document.getElementById('custRatingSelect').value = '';
-      document.getElementById('custFeedbackText').value = '';
-      document.getElementById('custPhotoPreview').innerHTML = '';
-      customerConfirmModal.show();
+      customerPhotos = []; document.getElementById('custConfirmDoId').value = idDo; document.getElementById('custConfirmDoIdText').innerText = idDo;
+      document.getElementById('custRatingSelect').value = ''; document.getElementById('custFeedbackText').value = '';
+      document.getElementById('custPhotoPreview').innerHTML = ''; customerConfirmModal.show();
     }
 
     function submitCustomerConfirmOrder() {
       if (isRequestBusy) return;
-      const idDo = document.getElementById('custConfirmDoId').value;
-      const rating = Number(document.getElementById('custRatingSelect').value);
+      const idDo = document.getElementById('custConfirmDoId').value, rating = Number(document.getElementById('custRatingSelect').value);
       if (!rating) return alert('Wajib memilih rating kepuasan 1–5.');
       isRequestBusy = true; showLoader('Mengirim konfirmasi...');
       tmsBackend.confirmCustomerOrderReceived({ id_do: idDo, rating_kepuasan: rating, keterangan: document.getElementById('custFeedbackText').value.trim(), photos: customerPhotos }, getSavedAuth())
