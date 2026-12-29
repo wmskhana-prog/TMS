@@ -274,7 +274,7 @@
             <small class="text-muted" id="mapHistorySummary">Menampilkan seluruh titik GPS toko (10+ titik didukung), rute jalan & rute efisien</small>
           </div>
           <div class="d-flex align-items-center gap-2 flex-wrap">
-            <select class="form-select form-select-sm" id="mapDriverSelect" style="width: auto; min-width: 195px;" onchange="loadMapRouteHistory()">
+            <select class="form-select form-select-sm" id="mapDriverSelect" style="width: auto; min-width: 195px;" onchange="onAdminMapDriverChange()">
               <option value="ALL">Semua Supir</option>
             </select>
             <input type="date" class="form-control form-control-sm" id="mapDateFilter" style="width: auto;" onchange="loadMapRouteHistory()">
@@ -304,6 +304,7 @@
               <strong class="small">⚡ Rute Melingkar Tercepat & Paling Efisien (Gudang → Toko → Gudang):</strong>
               <span class="badge bg-dark ms-1" id="optRouteDistBadge">0 km</span>
               <span class="badge bg-primary ms-1" id="optRouteTimeBadge">0 mnt</span>
+              <span class="badge bg-info text-dark ms-1 d-none" id="optRouteSourceBadge">Jalan Raya</span>
             </div>
             <small class="text-dark fw-semibold" id="optRouteOriginText"></small>
           </div>
@@ -913,6 +914,8 @@
     let customerMap = null, customerLayerGroup = null, allCustomerOrders = [], currentCustomerFilter = 'ALL', selectedCustomerDoId = '', customerConfirmModal = null, customerPhotos = [];
 
     let latestGpsPositions = [], latestRouteTracks = [], latestReportPoints = [], latestOptimalRouteData = null;
+    let roadSnapCache = new Map();
+    let roadSnapInFlight = new Set();
     let processedPhotos = [], startPhotos = [], finishPhotos = [], failPhotos = [];
     let completeModal = null, startModal = null, finishModal = null, failModal = null, resendModal = null, deleteModal = null;
 
@@ -925,6 +928,167 @@
     function isValidLat(lat) { const n = Number(lat); return Number.isFinite(n) && n !== 0 && Math.abs(n) <= 90; }
     function isValidLng(lng) { const n = Number(lng); return Number.isFinite(n) && n !== 0 && Math.abs(n) <= 180; }
     function hasValidCoords(lat, lng) { return isValidLat(lat) && isValidLng(lng); }
+
+    // ================= NORMALISASI KUNCI SUPIR (SINKRON DENGAN KPI) =================
+    function normalizeDriverKey(val) {
+      return String(val ?? '').trim().toLowerCase();
+    }
+
+    function getDriverCanonicalMap() {
+      const map = new Map();
+      (Array.isArray(allDriversList) ? allDriversList : []).forEach(d => {
+        const emailKey = normalizeDriverKey(d && d.email);
+        const nameKey = normalizeDriverKey(d && d.nama);
+        const canonical = emailKey || nameKey;
+        if (emailKey) map.set(emailKey, canonical);
+        if (nameKey) map.set(nameKey, canonical);
+      });
+      return map;
+    }
+
+    function resolveOrderDriverKey(order) {
+      const map = getDriverCanonicalMap();
+      const emailKey = normalizeDriverKey(order && (order.email_supir || order.supir_email || order.driver_email));
+      const nameKey = normalizeDriverKey(order && (order.nama_supir || order.supir || order.driver_name));
+      return map.get(emailKey) || map.get(nameKey) || emailKey || nameKey;
+    }
+
+    function matchesSelectedDriver(order, selectedValue) {
+      const sel = normalizeDriverKey(selectedValue);
+      if (!sel || sel === 'all') return true;
+      const map = getDriverCanonicalMap();
+      const selectedKey = map.get(sel) || sel;
+      return resolveOrderDriverKey(order) === selectedKey;
+    }
+
+    function resolveDriverDisplayName(keyOrOrder) {
+      const rawKey = typeof keyOrOrder === 'string' ? normalizeDriverKey(keyOrOrder) : resolveOrderDriverKey(keyOrOrder);
+      const map = getDriverCanonicalMap();
+      const canonical = map.get(rawKey) || rawKey;
+      const found = (Array.isArray(allDriversList) ? allDriversList : []).find(d => {
+        const ek = normalizeDriverKey(d && d.email);
+        const nk = normalizeDriverKey(d && d.nama);
+        return ek === canonical || nk === canonical;
+      });
+      if (found && found.nama) return found.nama;
+      if (typeof keyOrOrder === 'object' && keyOrOrder) {
+        return keyOrOrder.nama_supir || keyOrOrder.supir || keyOrOrder.email_supir || 'Tanpa Supir';
+      }
+      return canonical || 'Tanpa Supir';
+    }
+
+    function populateDriverSelects(drivers, orders) {
+      const byKey = new Map();
+      (Array.isArray(drivers) ? drivers : []).forEach(d => {
+        const ek = normalizeDriverKey(d && d.email);
+        const nk = normalizeDriverKey(d && d.nama);
+        const key = ek || nk;
+        if (!key) return;
+        byKey.set(key, { email: String(d.email || d.nama || key).trim(), nama: String(d.nama || d.email || key).trim() });
+      });
+      (Array.isArray(orders) ? orders : []).forEach(o => {
+        const key = resolveOrderDriverKey(o);
+        if (!key || byKey.has(key)) return;
+        const email = String(o.email_supir || o.nama_supir || key).trim();
+        const nama = String(o.nama_supir || o.supir || o.email_supir || key).trim();
+        byKey.set(key, { email, nama });
+      });
+      const list = Array.from(byKey.values()).sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
+      allDriversList = list;
+
+      const assignOpts = '<option value="">-- Pilih Supir --</option>' + list.map(d => `<option value="${escapeHtml(d.email)}">${escapeHtml(d.nama)} (${escapeHtml(d.email)})</option>`).join('');
+      const filterOpts = '<option value="ALL">Semua Supir</option>' + list.map(d => `<option value="${escapeHtml(d.email)}">${escapeHtml(d.nama)}</option>`).join('');
+
+      const prevSum = document.getElementById('summaryDriverFilter')?.value || 'ALL';
+      const prevMap = document.getElementById('mapDriverSelect')?.value || 'ALL';
+
+      document.getElementById('doSupirSelect').innerHTML = assignOpts;
+      document.getElementById('resendSupirSelect').innerHTML = assignOpts;
+      document.getElementById('summaryDriverFilter').innerHTML = filterOpts;
+      document.getElementById('mapDriverSelect').innerHTML = filterOpts;
+
+      if ([...document.getElementById('summaryDriverFilter').options].some(o => normalizeDriverKey(o.value) === normalizeDriverKey(prevSum))) {
+        document.getElementById('summaryDriverFilter').value = prevSum;
+      }
+      if ([...document.getElementById('mapDriverSelect').options].some(o => normalizeDriverKey(o.value) === normalizeDriverKey(prevMap))) {
+        document.getElementById('mapDriverSelect').value = prevMap;
+      }
+    }
+
+    // ================= ROUTING JALAN RAYA (OSRM) =================
+    function buildRouteCacheKey(waypoints) {
+      return waypoints.map(p => `${Number(p[0]).toFixed(5)},${Number(p[1]).toFixed(5)}`).join('|');
+    }
+
+    async function fetchRoadRoute(waypoints) {
+      const pts = (Array.isArray(waypoints) ? waypoints : [])
+        .filter(p => Array.isArray(p) && p.length >= 2 && hasValidCoords(p[0], p[1]))
+        .map(p => [Number(p[0]), Number(p[1])]);
+
+      if (pts.length < 2) {
+        return { latLngs: pts, distanceKm: null, durationMin: null, isRoad: false };
+      }
+
+      const key = buildRouteCacheKey(pts);
+      if (roadSnapCache.has(key)) return roadSnapCache.get(key);
+
+      // Chunking agar rute 10+ titik tidak gagal karena URL panjang
+      const chunkSize = 18;
+      const chunks = [];
+      for (let i = 0; i < pts.length - 1; i += chunkSize) {
+        chunks.push(pts.slice(i, Math.min(pts.length, i + chunkSize + 1)));
+      }
+
+      const mergedLatLngs = [];
+      let totalMeters = 0;
+      let totalSeconds = 0;
+      let allRoad = true;
+
+      for (const chunk of chunks) {
+        const coordStr = chunk.map(p => `${p[1].toFixed(6)},${p[0].toFixed(6)}`).join(';');
+        const url = `https://router.project-osrm.org/route/v1/driving/${coordStr}?overview=full&geometries=geojson`;
+        let chunkOk = false;
+
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 7000);
+          const resp = await fetch(url, { signal: ctrl.signal });
+          clearTimeout(timer);
+          if (resp.ok) {
+            const json = await resp.json();
+            const route = json && json.routes && json.routes[0];
+            const coords = route && route.geometry && route.geometry.coordinates;
+            if (Array.isArray(coords) && coords.length >= 2) {
+              const latLngs = coords.map(c => [Number(c[1]), Number(c[0])]);
+              if (mergedLatLngs.length) latLngs.shift();
+              mergedLatLngs.push(...latLngs);
+              totalMeters += Number(route.distance || 0);
+              totalSeconds += Number(route.duration || 0);
+              chunkOk = true;
+            }
+          }
+        } catch (e) {}
+
+        if (!chunkOk) {
+          allRoad = false;
+          const fallbackChunk = [...chunk];
+          if (mergedLatLngs.length) fallbackChunk.shift();
+          mergedLatLngs.push(...fallbackChunk);
+          for (let j = 1; j < chunk.length; j++) {
+            totalMeters += haversineKm(chunk[j - 1][0], chunk[j - 1][1], chunk[j][0], chunk[j][1]) * 1.3 * 1000;
+          }
+        }
+      }
+
+      const result = {
+        latLngs: mergedLatLngs,
+        distanceKm: Number((totalMeters / 1000).toFixed(2)),
+        durationMin: totalSeconds > 0 ? Math.max(1, Math.round(totalSeconds / 60)) : null,
+        isRoad: allRoad
+      };
+      roadSnapCache.set(key, result);
+      return result;
+    }
 
     function parseLatLngFromText(rawText) {
       const text = String(rawText || '').trim();
@@ -987,7 +1151,8 @@
       return {
         success: true, totalKm, avgSpeedKmh, durationMin: computeDurationFromKmAndSpeed(totalKm, avgSpeedKmh),
         orderedStores: ord,
-        routeLatLngs: [[Number(originLat), Number(originLng)], ...ord.map(s => [Number(s.lat), Number(s.lng)]), [Number(originLat), Number(originLng)]]
+        routeLatLngs: [[Number(originLat), Number(originLng)], ...ord.map(s => [Number(s.lat), Number(s.lng)]), [Number(originLat), Number(originLng)]],
+        isRoad: false
       };
     }
 
@@ -1321,15 +1486,9 @@
           document.getElementById('admTidakTerkirim').innerText = rawOrders.filter(o => normalizeOrderStatus(o.status) === 'TIDAK_TERKIRIM').length;
           document.getElementById('admTerkirim').innerText = rawOrders.filter(o => normalizeOrderStatus(o.status) === 'TERKIRIM').length;
 
-          allDriversList = data.drivers || [];
-          const opts = '<option value="">-- Pilih Supir --</option>' + allDriversList.map(d => `<option value="${escapeHtml(d.email)}">${escapeHtml(d.nama)} (${escapeHtml(d.email)})</option>`).join('');
-          document.getElementById('doSupirSelect').innerHTML = opts;
-          document.getElementById('resendSupirSelect').innerHTML = opts;
-          const filterOpts = '<option value="ALL">Semua Supir</option>' + allDriversList.map(d => `<option value="${escapeHtml(d.email)}">${escapeHtml(d.nama)}</option>`).join('');
-          document.getElementById('summaryDriverFilter').innerHTML = filterOpts;
-          document.getElementById('mapDriverSelect').innerHTML = filterOpts;
-
           allAdminOrders = rawOrders.map(enrichOrderWithCoords);
+          populateDriverSelects(data.drivers || [], allAdminOrders);
+
           latestGpsPositions = data.gpsPositions || [];
           populateCustomerMasterList(data.customers || []);
           applyWmsHandoffParamsToForm(false);
@@ -1393,8 +1552,13 @@
 
     function renderAdminOrderTable() {
       const s = document.getElementById('monStartDate')?.value || '', e = document.getElementById('monEndDate')?.value || '';
+      const selectedDriver = document.getElementById('mapDriverSelect')?.value || 'ALL';
       document.getElementById('monDateRangeInfo').innerText = `Rentang tanggal: ${s || 'Awal'} s/d ${e || 'Akhir'}`;
-      const list = allAdminOrders.filter(o => matchesOrderFilter(o.status, currentOrderFilter) && matchesMonitoringDateRange(o, s, e));
+      const list = allAdminOrders.filter(o =>
+        matchesOrderFilter(o.status, currentOrderFilter) &&
+        matchesMonitoringDateRange(o, s, e) &&
+        matchesSelectedDriver(o, selectedDriver)
+      );
       document.getElementById('admOrderTable').innerHTML = list.length ? list.map(o => {
         const st = normalizeOrderStatus(o.status);
         const fotos = (o.foto_urls || []).map(u => sanitizeUrl(u)).filter(Boolean).map((u, idx) => `<a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">Foto ${idx + 1}</a>`).join(', ');
@@ -1404,7 +1568,7 @@
         return `<tr>
           <td><b>${escapeHtml(o.id)}</b><br><small>${escapeHtml(o.no_so)}</small><br><small class="text-muted">${escapeHtml(o.tanggal)}</small></td>
           <td><b>${escapeHtml(o.customer)}</b><br><small>${escapeHtml(o.alamat)}</small></td>
-          <td>${escapeHtml(o.armada)}<br><small>${escapeHtml(o.email_supir)}</small><br><small class="fw-semibold">${formatRupiah(o.total_price)} / ${formatRupiah(o.biaya_pengiriman)}</small></td>
+          <td>${escapeHtml(o.armada)}<br><small>${escapeHtml(resolveDriverDisplayName(o))}</small><br><small class="fw-semibold">${formatRupiah(o.total_price)} / ${formatRupiah(o.biaya_pengiriman)}</small></td>
           <td>${getStatusBadgeHtml(st)}${actionBtn}</td>
           <td>${hasValidCoords(o.lat_toko, o.lng_toko) ? `${Number(o.lat_toko).toFixed(4)}, ${Number(o.lng_toko).toFixed(4)}` : '-'}<br><small>${fotos || '-'}</small></td>
         </tr>`;
@@ -1417,14 +1581,24 @@
       const periodLabel = currentSummaryPeriod === 'DAILY' ? 'Harian' : (currentSummaryPeriod === 'MONTHLY' ? 'Bulanan' : 'Mingguan');
       document.getElementById('summaryPeriodDesc').innerText = `Periode: ${periodLabel}`;
 
-      const filtered = allAdminOrders.filter(o => isDateInPeriod(o.tanggal, anchor, currentSummaryPeriod) && (supir === 'ALL' || o.email_supir === supir));
+      const filtered = allAdminOrders.filter(o =>
+        isDateInPeriod(o.tanggal, anchor, currentSummaryPeriod) &&
+        matchesSelectedDriver(o, supir)
+      );
       latestSummaryDetailRows = filtered;
       document.getElementById('summaryDetailCount').innerText = `${filtered.length} Item SO`;
 
       const groups = {};
       filtered.forEach(o => {
-        const key = o.email_supir || '-';
-        if (!groups[key]) groups[key] = { email: key, armada: o.armada || '-', nilai: 0, ongkir: 0, dibawa: 0, terkirim: 0, gagal: 0, km: 0, nilaiOk: 0, nilaiFail: 0 };
+        const key = resolveOrderDriverKey(o) || '-';
+        if (!groups[key]) {
+          groups[key] = {
+            key,
+            label: resolveDriverDisplayName(o),
+            armada: o.armada || '-',
+            nilai: 0, ongkir: 0, dibawa: 0, terkirim: 0, gagal: 0, km: 0, nilaiOk: 0, nilaiFail: 0
+          };
+        }
         const g = groups[key];
         const val = Number(o.total_price) || 0, ong = Number(o.biaya_pengiriman) || 0;
         g.nilai += val; g.ongkir += ong; g.dibawa++;
@@ -1446,7 +1620,7 @@
         const pct = computeRatioPct(g.nilai, g.ongkir);
         totNilai += g.nilai; totOngkir += g.ongkir; totDibawa += g.dibawa; totOk += g.terkirim; totFail += g.gagal; totKm += km; totLiter += liter; totSolar += solar;
         return `<tr>
-          <td><b>${escapeHtml(g.email)}</b><br><small class="text-muted">${escapeHtml(g.armada)}</small></td>
+          <td><b>${escapeHtml(g.label)}</b><br><small class="text-muted">${escapeHtml(g.armada)}</small></td>
           <td class="text-end">${formatRupiah(g.nilai)}</td>
           <td class="text-end">${formatRupiah(g.ongkir)} <small>(${pct.toFixed(2)}%)</small></td>
           <td class="text-center">${g.dibawa}</td>
@@ -1469,7 +1643,7 @@
 
       document.getElementById('driverSummaryDetailTable').innerHTML = filtered.map(o => `<tr>
         <td>${escapeHtml(o.id)}<br><small class="text-muted">${escapeHtml(o.tanggal)}</small></td>
-        <td>${escapeHtml(o.customer)}</td><td>${escapeHtml(o.no_so)}</td><td>${escapeHtml(o.email_supir)}</td>
+        <td>${escapeHtml(o.customer)}</td><td>${escapeHtml(o.no_so)}</td><td>${escapeHtml(resolveDriverDisplayName(o))}</td>
         <td class="text-end">${formatRupiah(o.total_price)}</td><td>${getStatusBadgeHtml(o.status)}</td>
       </tr>`).join('');
     }
@@ -1485,7 +1659,7 @@
 
     function exportSummaryCSV() {
       const lines = ['ID_DO,TANGGAL,CUSTOMER,NO_SO,SUPIR,TOTAL_PRICE,STATUS'];
-      (latestSummaryDetailRows || []).forEach(o => lines.push([o.id, o.tanggal, o.customer, o.no_so, o.email_supir, o.total_price, o.status].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')));
+      (latestSummaryDetailRows || []).forEach(o => lines.push([o.id, o.tanggal, o.customer, o.no_so, resolveDriverDisplayName(o), o.total_price, o.status].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')));
       const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'summary_tms.csv'; a.click();
     }
@@ -1493,14 +1667,28 @@
     function exportSummaryPDF() { window.print(); }
 
     // ================= MAP & ROUTE =================
+    function onAdminMapDriverChange() {
+      clearOptimalRoute();
+      renderAdminOrderTable();
+      loadMapRouteHistory();
+    }
+
     function loadMapRouteHistory() {
       if (!adminMap) return;
       const driver = document.getElementById('mapDriverSelect')?.value || 'ALL';
       const tanggal = document.getElementById('mapDateFilter')?.value || '';
       tmsBackend.getDriverGpsRouteHistory({ email_supir: driver, tanggal }, getSavedAuth())
         .withSuccessHandler(res => {
-          latestRouteTracks = (res && res.tracks) || [];
-          latestReportPoints = (res && res.reportPoints) || [];
+          const allTracks = (res && res.tracks) || [];
+          latestRouteTracks = allTracks.filter(tr => {
+            const fakeOrder = { email_supir: tr.email_supir || tr.driver_email || tr.email || '', nama_supir: tr.nama_supir || tr.nama || '' };
+            return matchesSelectedDriver(fakeOrder, driver);
+          });
+          const allReports = (res && res.reportPoints) || [];
+          latestReportPoints = allReports.filter(p => {
+            const fakeOrder = { email_supir: p.email_supir || p.email || '', nama_supir: p.nama_supir || p.nama || '' };
+            return matchesSelectedDriver(fakeOrder, driver);
+          });
           const sum = (res && res.overallSummary) || { totalKm: 0, durationMin: 0, avgSpeedKmh: DEFAULT_AVG_SPEED_KMH, totalLiters: 0, totalFuelCost: 0 };
           document.getElementById('mapTotalKmText').innerText = `${Number(sum.totalKm || 0).toFixed(2)} km`;
           document.getElementById('mapTotalFuelLiterText').innerText = `${Number(sum.totalLiters || 0).toFixed(2)} Liter`;
@@ -1514,6 +1702,7 @@
 
     function renderMapLayers() {
       if (!adminMap) return;
+      const selectedDriver = document.getElementById('mapDriverSelect')?.value || 'ALL';
       [routeLayerGroup, storeLayerGroup, reportLayerGroup, warehouseLayerGroup, markerGroup].forEach(g => g && g.clearLayers());
 
       L.circleMarker([warehouseCoords.lat, warehouseCoords.lng], { radius: 9, color: '#0f172a', fillColor: '#0f172a', fillOpacity: 0.9 })
@@ -1524,33 +1713,47 @@
 
       if (document.getElementById('toggleRouteLine')?.checked) {
         latestRouteTracks.forEach((tr, idx) => {
-          const coords = Array.isArray(tr.snappedLatLngs) && tr.snappedLatLngs.length ? tr.snappedLatLngs : (tr.points || []).map(p => [p.lat, p.lng]);
-          if (coords.length >= 2) {
-            L.polyline(coords, { color: ROUTE_PALETTE[idx % ROUTE_PALETTE.length], weight: 4, opacity: 0.85 }).addTo(routeLayerGroup);
-            routePts += coords.length;
-            coords.forEach(c => bounds.push(c));
+          const rawCoords = Array.isArray(tr.snappedLatLngs) && tr.snappedLatLngs.length
+            ? tr.snappedLatLngs
+            : (tr.points || []).map(p => [Number(p.lat), Number(p.lng)]).filter(c => hasValidCoords(c[0], c[1]));
+          if (rawCoords.length >= 2) {
+            const key = buildRouteCacheKey(rawCoords);
+            const cached = roadSnapCache.get(key);
+            const drawCoords = cached && cached.latLngs && cached.latLngs.length >= 2 ? cached.latLngs : rawCoords;
+            L.polyline(drawCoords, { color: ROUTE_PALETTE[idx % ROUTE_PALETTE.length], weight: 4, opacity: 0.85 }).addTo(routeLayerGroup);
+            routePts += drawCoords.length;
+            drawCoords.forEach(c => bounds.push(c));
+
+            if (!cached && !roadSnapInFlight.has(key)) {
+              roadSnapInFlight.add(key);
+              fetchRoadRoute(rawCoords).then(() => {
+                roadSnapInFlight.delete(key);
+                renderMapLayers();
+              });
+            }
           }
         });
       }
 
       if (document.getElementById('toggleStoreMarkers')?.checked) {
-        allAdminOrders.forEach(o => {
+        allAdminOrders.filter(o => matchesSelectedDriver(o, selectedDriver)).forEach(o => {
           if (!hasValidCoords(o.lat_toko, o.lng_toko)) return;
           L.circleMarker([o.lat_toko, o.lng_toko], { radius: 7, color: '#b45309', fillColor: '#f59e0b', fillOpacity: 0.9 })
-            .bindPopup(`<b>${escapeHtml(o.customer)}</b><br>${escapeHtml(o.id)}`).addTo(storeLayerGroup);
+            .bindPopup(`<b>${escapeHtml(o.customer)}</b><br>${escapeHtml(o.id)} • ${escapeHtml(resolveDriverDisplayName(o))}`).addTo(storeLayerGroup);
           storePts++; bounds.push([o.lat_toko, o.lng_toko]);
         });
       }
 
       if (document.getElementById('toggleReportMarkers')?.checked) {
         latestReportPoints.forEach(p => {
+          if (!hasValidCoords(p.lat, p.lng)) return;
           L.circleMarker([p.lat, p.lng], { radius: 6, color: '#15803d', fillColor: '#16a34a', fillOpacity: 0.9 })
             .bindPopup(`<b>${escapeHtml(p.nama)}</b><br>${escapeHtml(p.aktivitas)}`).addTo(reportLayerGroup);
           reportPts++;
         });
       }
 
-      latestGpsPositions.forEach(g => {
+      latestGpsPositions.filter(g => matchesSelectedDriver(g, selectedDriver)).forEach(g => {
         if (!hasValidCoords(g.lat, g.lng)) return;
         L.circleMarker([g.lat, g.lng], { radius: 8, color: '#991b1b', fillColor: '#dc2626', fillOpacity: 0.95 })
           .bindPopup(`<b>🚚 ${escapeHtml(g.nama)}</b><br>${escapeHtml(g.timestamp)}`).addTo(markerGroup);
@@ -1560,12 +1763,40 @@
       if (bounds.length > 1) adminMap.fitBounds(bounds, { padding: [24, 24] });
     }
 
-    function calculateEfficientStoreRoute() {
-      const stores = allAdminOrders.filter(o => hasValidCoords(o.lat_toko, o.lng_toko)).map(o => ({ id_do: o.id, no_so: o.no_so, customer: o.customer, alamat: o.alamat, lat: Number(o.lat_toko), lng: Number(o.lng_toko) }));
-      if (!stores.length) return alert('Belum ada titik GPS toko valid.');
+    async function calculateEfficientStoreRoute() {
+      const selectedDriver = document.getElementById('mapDriverSelect')?.value || 'ALL';
+      const filteredOrders = allAdminOrders.filter(o => matchesSelectedDriver(o, selectedDriver));
+      const activeStores = filteredOrders
+        .filter(o => normalizeOrderStatus(o.status) !== 'TERKIRIM' && hasValidCoords(o.lat_toko, o.lng_toko))
+        .map(o => ({ id_do: o.id, no_so: o.no_so, customer: o.customer, alamat: o.alamat, lat: Number(o.lat_toko), lng: Number(o.lng_toko) }));
+
+      const stores = activeStores.length
+        ? activeStores
+        : filteredOrders
+            .filter(o => hasValidCoords(o.lat_toko, o.lng_toko))
+            .map(o => ({ id_do: o.id, no_so: o.no_so, customer: o.customer, alamat: o.alamat, lat: Number(o.lat_toko), lng: Number(o.lng_toko) }));
+
+      if (!stores.length) return alert('Tidak ada titik GPS toko valid untuk filter supir ini.');
+
       const fallback = buildLocalOptimalRouteFallback(warehouseCoords.lat, warehouseCoords.lng, stores);
       latestOptimalRouteData = fallback;
       drawOptimalRouteOnAdminMap(fallback);
+
+      const road = await fetchRoadRoute(fallback.routeLatLngs);
+      if (road && Array.isArray(road.latLngs) && road.latLngs.length >= 2) {
+        const avgSpeedKmh = resolveTargetAvgSpeedKmh(stores.length);
+        const totalKm = road.distanceKm != null ? road.distanceKm : fallback.totalKm;
+        const durationMin = road.durationMin != null ? road.durationMin : computeDurationFromKmAndSpeed(totalKm, avgSpeedKmh);
+        const roadRoute = {
+          ...fallback,
+          routeLatLngs: road.latLngs,
+          totalKm,
+          durationMin,
+          isRoad: road.isRoad
+        };
+        latestOptimalRouteData = roadRoute;
+        drawOptimalRouteOnAdminMap(roadRoute);
+      }
     }
 
     function drawOptimalRouteOnAdminMap(routeData) {
@@ -1577,7 +1808,15 @@
       document.getElementById('btnClearOptimalRoute').classList.remove('d-none');
       document.getElementById('optRouteDistBadge').innerText = `${Number(routeData.totalKm || 0).toFixed(2)} km`;
       document.getElementById('optRouteTimeBadge').innerText = `${Number(routeData.durationMin || 0)} mnt`;
-      document.getElementById('optRouteOriginText').innerText = `Start & Finish: ${warehouseCoords.name}`;
+      const srcBadge = document.getElementById('optRouteSourceBadge');
+      if (srcBadge) {
+        srcBadge.classList.remove('d-none');
+        srcBadge.innerText = routeData.isRoad ? 'Rute Jalan Raya (OSRM)' : 'Estimasi Garis';
+      }
+      const driverLabel = document.getElementById('mapDriverSelect')?.value === 'ALL'
+        ? 'Semua Supir'
+        : resolveDriverDisplayName(document.getElementById('mapDriverSelect')?.value || '');
+      document.getElementById('optRouteOriginText').innerText = `Supir: ${driverLabel} • Start & Finish: ${warehouseCoords.name}`;
       document.getElementById('optRouteSequenceList').innerHTML = (routeData.orderedStores || []).map(s => `<li><b>${escapeHtml(s.customer)}</b> (${escapeHtml(s.id_do)})</li>`).join('');
     }
 
@@ -1727,16 +1966,21 @@
       });
     }
 
-    function calculateDriverEfficientRoute() {
+    async function calculateDriverEfficientRoute() {
       const stores = allDriverOrders.filter(o => hasValidCoords(o.lat_toko, o.lng_toko)).map(o => ({ id_do: o.id, customer: o.customer, lat: Number(o.lat_toko), lng: Number(o.lng_toko) }));
       if (!stores.length) return alert('Belum ada titik GPS toko.');
       const rt = buildLocalOptimalRouteFallback(warehouseCoords.lat, warehouseCoords.lng, stores);
       latestDriverOptimalRouteData = rt;
-      if (driverOptimalRouteLayerGroup) { driverOptimalRouteLayerGroup.clearLayers(); L.polyline(rt.routeLatLngs, { color: '#059669', weight: 4, dashArray: '6,6' }).addTo(driverOptimalRouteLayerGroup); }
+      const road = await fetchRoadRoute(rt.routeLatLngs);
+      const drawCoords = road && road.latLngs && road.latLngs.length >= 2 ? road.latLngs : rt.routeLatLngs;
+      const totalKm = road && road.distanceKm != null ? road.distanceKm : rt.totalKm;
+      const durationMin = road && road.durationMin != null ? road.durationMin : rt.durationMin;
+
+      if (driverOptimalRouteLayerGroup) { driverOptimalRouteLayerGroup.clearLayers(); L.polyline(drawCoords, { color: '#059669', weight: 4, dashArray: '6,6' }).addTo(driverOptimalRouteLayerGroup); }
       document.getElementById('drvOptimalRoutePanel').classList.remove('d-none');
       document.getElementById('btnClearDriverRoute').classList.remove('d-none');
-      document.getElementById('drvOptRouteDistBadge').innerText = `${rt.totalKm.toFixed(2)} km`;
-      document.getElementById('drvOptRouteTimeBadge').innerText = `${rt.durationMin} mnt`;
+      document.getElementById('drvOptRouteDistBadge').innerText = `${Number(totalKm).toFixed(2)} km`;
+      document.getElementById('drvOptRouteTimeBadge').innerText = `${Number(durationMin)} mnt`;
       document.getElementById('drvOptRouteOriginText').innerText = `Gudang: ${warehouseCoords.name}`;
       document.getElementById('drvOptRouteSequenceList').innerHTML = rt.orderedStores.map(s => `<li>${escapeHtml(s.customer)} (${escapeHtml(s.id_do)})</li>`).join('');
     }
@@ -1848,7 +2092,7 @@
 
     function setCustomerOrderFilter(f) { currentCustomerFilter = f; document.getElementById('custActiveFilterLabel').innerText = 'Filter: ' + f; renderCustomerOrderList(); }
 
-    function handleCustomerOrderSelectionChange() {
+    async function handleCustomerOrderSelectionChange() {
       const id = document.getElementById('customerActiveOrderSelect').value;
       const o = allCustomerOrders.find(x => x.id === id) || null;
       document.getElementById('custSelectedDoInfo').innerText = o ? `${o.id} / ${o.no_so || '-'}` : '-';
@@ -1858,7 +2102,9 @@
       if (!customerMap || !customerLayerGroup) return;
       customerLayerGroup.clearLayers();
       if (o && o.tampilkan_rute_map && hasValidCoords(o.lat_toko, o.lng_toko)) {
-        const coords = Array.isArray(o.route_lat_lngs) && o.route_lat_lngs.length ? o.route_lat_lngs : [[warehouseCoords.lat, warehouseCoords.lng], [o.lat_toko, o.lng_toko]];
+        const rawCoords = Array.isArray(o.route_lat_lngs) && o.route_lat_lngs.length ? o.route_lat_lngs : [[warehouseCoords.lat, warehouseCoords.lng], [o.lat_toko, o.lng_toko]];
+        const road = await fetchRoadRoute(rawCoords);
+        const coords = road && road.latLngs && road.latLngs.length >= 2 ? road.latLngs : rawCoords;
         L.polyline(coords, { color: '#2563eb', weight: 4 }).addTo(customerLayerGroup);
         L.circleMarker([o.lat_toko, o.lng_toko], { radius: 8, color: '#15803d', fillColor: '#16a34a', fillOpacity: 0.9 }).addTo(customerLayerGroup);
         customerMap.fitBounds(coords, { padding: [24, 24] });
